@@ -1,8 +1,10 @@
 # sha256 of locked tests. Changing a locked test needs approval + tests/UNLOCKS.md.
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  tests/locked/.gitkeep
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  tests/locked/__init__.py
+2cdda48f9223bc0801fa31a64eba695a6136fc199e63785fb3df808733db0701  tests/locked/data/dupnames.dis
 fa053573d3b992e062b02761abb52b6bf26d66eb3d631be906f0d48656167159  tests/locked/data/funcs.dis
 a918ed48d85a147582f63a2a0dabb2860ae0e71408abc16395278e369c3ac303  tests/locked/data/libcrypto.dis
 176b2911078f12a8eb486c4114ef52c3789ae5ff9206dadfde8f5ed2f21e40dc  tests/locked/test_cfg.py
 4794e8bfde36c48d5d30142abb53e8e1da23710dfbe6faf8b3d8c8fa39cbdedf  tests/locked/test_corpus_roundtrip.py
+ed5aa519831bdce70b6ace5dad4e3b06312255ec7a7a7b9f666bfd0af150ccd3  tests/locked/test_duplicate_symbols.py
 83d084d1ee67caa2924145adf5850973b2c67c0412ff078895d53f629796d9c5  tests/locked/test_parse_table.py

@@ -1,0 +1,74 @@
+# contiguous disassembly of 4 function(s): bio_core_new bio_core_free bio_core_new bio_core_free
+# source: objdump -d --no-show-raw-insn /nix/store/47nd7c3lwnkh87v5d6ks88113931igcp-openssl-3.6.5/lib/libcrypto.so.3
+0000000000144030 <bio_core_new>:
+  144030:	push   %rbp
+  144031:	mov    $0x1,%esi
+  144036:	mov    %rsp,%rbp
+  144039:	call   139730 <BIO_set_init>
+  14403e:	mov    $0x1,%eax
+  144043:	pop    %rbp
+  144044:	xor    %esi,%esi
+  144046:	xor    %edi,%edi
+  144048:	ret
+  144049:	nopl   0x0(%rax)
+
+0000000000144050 <bio_core_free>:
+  144050:	push   %rbp
+  144051:	mov    $0x11,%esi
+  144056:	mov    %rsp,%rbp
+  144059:	push   %r12
+  14405b:	push   %rbx
+  14405c:	mov    %rdi,%rbx
+  14405f:	mov    (%rdi),%rdi
+  144062:	call   293a30 <ossl_lib_ctx_get_data>
+  144067:	mov    %rax,%r12
+  14406a:	xor    %eax,%eax
+  14406c:	test   %r12,%r12
+  14406f:	je     144093 <bio_core_free+0x43>
+  144071:	xor    %esi,%esi
+  144073:	mov    %rbx,%rdi
+  144076:	call   139730 <BIO_set_init>
+  14407b:	mov    %rbx,%rdi
+  14407e:	mov    0x30(%r12),%r12
+  144083:	call   139720 <BIO_get_data>
+  144088:	mov    %rax,%rdi
+  14408b:	call   *%r12
+  14408e:	mov    $0x1,%eax
+  144093:	pop    %rbx
+  144094:	pop    %r12
+  144096:	pop    %rbp
+  144097:	xor    %esi,%esi
+  144099:	xor    %edi,%edi
+  14409b:	ret
+  14409c:	nopl   0x0(%rax)
+
+000000000043a5f0 <bio_core_new>:
+  43a5f0:	push   %rbp
+  43a5f1:	mov    $0x1,%esi
+  43a5f6:	mov    %rsp,%rbp
+  43a5f9:	call   139730 <BIO_set_init>
+  43a5fe:	mov    $0x1,%eax
+  43a603:	pop    %rbp
+  43a604:	xor    %esi,%esi
+  43a606:	xor    %edi,%edi
+  43a608:	ret
+  43a609:	nopl   0x0(%rax)
+
+000000000043a9b0 <bio_core_free>:
+  43a9b0:	push   %rbp
+  43a9b1:	xor    %esi,%esi
+  43a9b3:	mov    %rsp,%rbp
+  43a9b6:	sub    $0x10,%rsp
+  43a9ba:	mov    %rdi,-0x8(%rbp)
+  43a9be:	call   139730 <BIO_set_init>
+  43a9c3:	mov    -0x8(%rbp),%rdi
+  43a9c7:	call   139720 <BIO_get_data>
+  43a9cc:	mov    %rax,%rdi
+  43a9cf:	call   43a990 <ossl_prov_bio_free>
+  43a9d4:	mov    $0x1,%eax
+  43a9d9:	leave
+  43a9da:	xor    %esi,%esi
+  43a9dc:	xor    %edi,%edi
+  43a9de:	ret
+  43a9df:	nop
+

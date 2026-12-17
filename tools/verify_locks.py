@@ -16,6 +16,11 @@ LOCKED = ROOT / "tests" / "locked"
 MANIFEST = ROOT / "tests" / "LOCKS.sha256"
 
 
+def _ignored(p: Path) -> bool:
+    """Build artefacts are not tests. Locking them makes the tripwire cry wolf."""
+    return "__pycache__" in p.parts or p.suffix in {".pyc", ".pyo"}
+
+
 def digest(p: Path) -> str:
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
@@ -24,7 +29,7 @@ def current() -> dict[str, str]:
     return {
         str(p.relative_to(ROOT)): digest(p)
         for p in sorted(LOCKED.rglob("*"))
-        if p.is_file()
+        if p.is_file() and not _ignored(p)
     }
 
 

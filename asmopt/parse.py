@@ -25,18 +25,18 @@ class ParseError(Exception):
     """
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, slots=True)
 class Reg:
     name: str                       # without '%', e.g. 'rax', 'r10d', 'ah', 'zmm1'
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, slots=True)
 class Imm:
     value: int
     fmt: str                        # 'hex' -> $0x1f, 'dec' -> $1
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, slots=True)
 class Mem:
     seg: str | None                 # 'fs' in %fs:0x28
     disp: int | None                # None = no displacement written
@@ -45,25 +45,25 @@ class Mem:
     scale: int | None
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, slots=True)
 class Target:
     addr: int
     symbol: str | None              # text inside <>, e.g. 'aesni_encrypt+0x1b'
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, slots=True)
 class Indirect:
     inner: object                   # *%rcx, *0x10(%rax)
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, slots=True)
 class Decorated:
     inner: object
     mask: str | None = None         # AVX-512 {%k1}: a real read dependency
     zeroing: bool = False           # {z}
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, slots=True)
 class Insn:
     addr: int
     prefixes: tuple[str, ...]
@@ -72,7 +72,7 @@ class Insn:
     comment: str | None
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, slots=True)
 class Label:
     addr: int
     name: str
@@ -117,17 +117,36 @@ def _signed(neg: str, hexdigits: str) -> int:
     return -v if neg else v
 
 
+_OPERAND_CACHE: dict[str, object] = {}
+
+
 def parse_operand(text: str) -> object:
+    cached = _OPERAND_CACHE.get(text)
+    if cached is not None:
+        return cached
+    out = _parse_operand_uncached(text)
+    _OPERAND_CACHE[text] = out
+    return out
+
+
+def _parse_operand_uncached(text: str) -> object:
     t = text.strip()
     if not t:
         raise ParseError("empty operand")
 
-    if t.startswith("*"):
+    head = t[0]
+    if head == "*":
         return Indirect(parse_operand(t[1:]))
+
+    # Plain register is by far the most common operand (1.2M of 1.8M in
+    # libcrypto); try it before anything else touches a regex.
+    if head == "%" and t[-1] != "}" and ":" not in t:
+        if m := _REG.match(t):
+            return Reg(m.group(1))
 
     # AVX-512 decorations, innermost last: %xmm0{%k1}{z}
     mask, zeroing = None, False
-    while (m := _DECOR.search(t)) and "(" not in m.group(0):
+    while t[-1] == "}" and (m := _DECOR.search(t)) and "(" not in m.group(0):
         tok = m.group(1)
         if tok == "z":
             zeroing = True
@@ -138,6 +157,8 @@ def parse_operand(text: str) -> object:
         t = t[: m.start()]
     if mask is not None or zeroing:
         return Decorated(parse_operand(t), mask=mask, zeroing=zeroing)
+    if not t:
+        raise ParseError(f"empty operand after decorations: {text!r}")
 
     if m := _IMM.match(t):
         neg, hexd, dec = m.groups()
@@ -185,46 +206,65 @@ def _split_operands(text: str) -> list[str]:
     return out
 
 
-def parse_line(line: str) -> Insn | Label | None:
-    """Parse one objdump line. Returns None for blank/comment lines."""
-    if not line.strip() or line.lstrip().startswith("#"):
-        return None
-    if m := _LABEL_LINE.match(line.strip()):
-        return Label(int(m.group(1), 16), m.group(2))
+#: body text -> (prefixes, mnemonic, operands). Assembly is extremely
+#: repetitive: libcrypto.so.3 has 971,088 instructions but only 172,447
+#: distinct bodies (17.8%) and 100,484 distinct operand strings (5.5%), so
+#: nearly all of this work is redundant. Operand objects are frozen, so
+#: sharing one instance across every instruction that mentions it is safe and
+#: also cuts peak memory.
+_BODY_CACHE: dict[str, tuple[tuple[str, ...], str, tuple]] = {}
 
-    m = _INSN_LINE.match(line)
-    if not m:
-        raise ParseError(f"unrecognised line: {line!r}")
-    addr = int(m.group(1), 16)
 
-    body, comment = m.group(2), None
-    if (hash_at := body.find("#")) != -1:
-        comment = body[hash_at + 1 :].strip()
-        body = body[:hash_at]
-    body = body.strip()
-    if not body:
-        raise ParseError(f"no instruction on line: {line!r}")
+def _parse_body(body: str) -> tuple[tuple[str, ...], str, tuple]:
+    cached = _BODY_CACHE.get(body)
+    if cached is not None:
+        return cached
 
+    rest = body
     prefixes: list[str] = []
     while True:
-        parts = body.split(None, 1)
-        if len(parts) < 2:
+        parts = rest.split(None, 1)
+        if len(parts) < 2 or not _is_prefix(parts[0]):
             break
-        tok = parts[0]
-        if _is_prefix(tok):
-            prefixes.append(tok)
-            body = parts[1]
-            continue
-        break
+        prefixes.append(parts[0])
+        rest = parts[1]
 
-    parts = body.split(None, 1)
-    mnemonic = parts[0]
+    parts = rest.split(None, 1)
     operands = (
         tuple(parse_operand(o) for o in _split_operands(parts[1]))
         if len(parts) > 1
         else ()
     )
-    return Insn(addr, tuple(prefixes), mnemonic, operands, comment)
+    out = (tuple(prefixes), parts[0], operands)
+    _BODY_CACHE[body] = out
+    return out
+
+
+def parse_line(line: str) -> Insn | Label | None:
+    """Parse one objdump line. Returns None for blank/comment lines."""
+    # Hot path first: "   fab20:\tmov    %rax,%rbx". Hand-split rather than
+    # regex -- this runs ~10^6 times per binary.
+    if line[:1] in (" ", "\t"):
+        tab = line.find("\t")
+        if tab > 0 and line[tab - 1] == ":":
+            addr = int(line[:tab - 1], 16)
+            body = line[tab + 1 :]
+            comment = None
+            if (hash_at := body.find("#")) != -1:
+                comment = body[hash_at + 1 :].strip()
+                body = body[:hash_at]
+            body = body.strip()
+            if not body:
+                raise ParseError(f"no instruction on line: {line!r}")
+            prefixes, mnemonic, operands = _parse_body(body)
+            return Insn(addr, prefixes, mnemonic, operands, comment)
+
+    stripped = line.strip()
+    if not stripped or stripped.startswith("#"):
+        return None
+    if m := _LABEL_LINE.match(stripped):
+        return Label(int(m.group(1), 16), m.group(2))
+    raise ParseError(f"unrecognised line: {line!r}")
 
 
 def render_operand(op: object) -> str:

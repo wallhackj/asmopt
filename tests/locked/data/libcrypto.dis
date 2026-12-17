@@ -1,0 +1,2548 @@
+# corpus: 2546 instruction lines, 372 distinct mnemonics
+# source: objdump -d --no-show-raw-insn /nix/store/47nd7c3lwnkh87v5d6ks88113931igcp-openssl-3.6.5/lib/libcrypto.so.3
+   ef000:	endbr64
+   ef004:	sub    $0x8,%rsp
+   ef008:	mov    0x58fed1(%rip),%rax        # 67eee0 <__gmon_start__>
+   ef00f:	test   %rax,%rax
+   ef012:	je     ef016 <_init+0x16>
+   ef014:	call   *%rax
+   ef016:	call   2953c0 <OPENSSL_cpuid_setup>
+   ef01b:	add    $0x8,%rsp
+   ef01f:	ret
+   ef020:	push   0x58f992(%rip)        # 67e9b8 <_GLOBAL_OFFSET_TABLE_+0x8>
+   ef026:	jmp    *0x58f994(%rip)        # 67e9c0 <_GLOBAL_OFFSET_TABLE_+0x10>
+   ef02c:	nopl   0x0(%rax)
+   ef030:	jmp    *0x58f992(%rip)        # 67e9c8 <chmod@GLIBC_2.2.5>
+   ef036:	push   $0x0
+   ef03b:	jmp    ef020 <_init+0x20>
+   ef046:	push   $0x1
+   efa06:	xchg   %ax,%ax
+   efa0e:	xchg   %ax,%ax
+   efa16:	xchg   %ax,%ax
+   efa40:	mov    0xc,%eax
+   efa47:	ud2
+   efa49:	movb   $0x0,0x0
+   efa51:	ud2
+   efa53:	mov    0xc,%eax
+   efa5a:	ud2
+   efa5c:	movl   $0x2,-0x50(%rbp)
+   efa68:	xor    %eax,%eax
+   efa6a:	xor    %edx,%edx
+   efa6c:	xor    %esi,%esi
+   efa70:	ret
+   efa71:	lea    0x489558(%rip),%r14        # 578fd0 <ossl_der_oid_sha512_224WithRSAEncryption>
+   efa83:	cs nopw 0x0(%rax,%rax,1)
+   efa8d:	nopl   (%rax)
+   efa90:	lea    0x5919e9(%rip),%rdi        # 681480 <completed.0>
+   efa97:	lea    0x5919e2(%rip),%rax        # 681480 <completed.0>
+   efa9e:	cmp    %rdi,%rax
+   efaa1:	je     efab8 <deregister_tm_clones+0x28>
+   efaaa:	test   %rax,%rax
+   efaad:	je     efab8 <deregister_tm_clones+0x28>
+   efab1:	nopl   0x0(%rax)
+   efab8:	ret
+   eface:	sub    %rdi,%rsi
+   efad4:	shr    $0x3f,%rsi
+   efad8:	sar    $0x3,%rax
+   efadc:	add    %rax,%rsi
+   efadf:	sar    $1,%rsi
+   efaeb:	test   %rax,%rax
+   efaf2:	nopw   0x0(%rax,%rax,1)
+   efb00:	endbr64
+   efb04:	cmpb   $0x0,0x591975(%rip)        # 681480 <completed.0>
+   efb0b:	jne    efb38 <__do_global_dtors_aux+0x38>
+   efb0e:	cmpq   $0x0,0x58f432(%rip)        # 67ef48 <__cxa_finalize@GLIBC_2.2.5>
+   efb22:	call   efa08 <__cxa_finalize@plt>
+   efb2c:	movb   $0x1,0x59194d(%rip)        # 681480 <completed.0>
+   efb33:	pop    %rbp
+   efb40:	endbr64
+   efb49:	cs nopw 0x0(%rax,%rax,1)
+   efb53:	cs nopw 0x0(%rax,%rax,1)
+   efb8c:	and    $0x40030000,%ecx
+   efb92:	cmp    $0x40030000,%ecx
+   efb98:	jne    efbaf <ossl_aes_cfb128_vaes_eligible+0x2f>
+   efba0:	and    $0x200,%ecx
+   efba6:	cmp    $0x200,%ecx
+   efbac:	cmove  %ecx,%eax
+   efbaf:	repz ret
+   efbb1:	nop
+   efbb5:	data16 cs nopw 0x0(%rax,%rax,1)
+   efbdf:	sub    %r11,%rcx
+   efbe5:	cmova  %rdx,%rcx
+   efbf0:	shl    %cl,%rax
+   efbf3:	dec    %rax
+   efbf6:	kmovq  %rax,%k1
+   efbfe:	add    %rcx,%rax
+   efc01:	and    $0xf,%al
+   efc07:	vmovdqu8 (%r11),%xmm0{%k1}{z}
+   efc0d:	vmovdqu8 (%rdi),%xmm1{%k1}{z}
+   efc13:	vpxor  %xmm0,%xmm1,%xmm2
+   efc17:	vmovdqu8 %xmm2,(%rsi){%k1}
+   efca4:	vmovdqu (%r8),%xmm2
+   efcad:	jb     efd7d <ossl_aes_cfb128_vaes_enc+0x1bd>
+   efcb5:	data16 cs nopw 0x0(%rax,%rax,1)
+   efcc4:	vmovdqu (%rdi),%xmm3
+   efccc:	vpxord %xmm17,%xmm2,%xmm2
+   efcd2:	vaesenc %xmm18,%xmm2,%xmm2
+   efcd8:	vaesenc %xmm19,%xmm2,%xmm2
+   efcde:	vaesenc %xmm20,%xmm2,%xmm2
+   efd0c:	ja     efd20 <ossl_aes_cfb128_vaes_enc+0x160>
+   efd0e:	vaesenclast %xmm27,%xmm2,%xmm2
+   efd30:	ja     efd40 <ossl_aes_cfb128_vaes_enc+0x180>
+   efd32:	vaesenclast %xmm29,%xmm2,%xmm2
+   efd3a:	nopw   0x0(%rax,%rax,1)
+   efd40:	vaesenc %xmm29,%xmm2,%xmm2
+   efd4c:	vaesenclast %xmm31,%xmm2,%xmm2
+   efd55:	data16 cs nopw 0x0(%rax,%rax,1)
+   efd60:	vpxor  %xmm3,%xmm2,%xmm2
+   efd68:	vmovdqu %xmm2,(%rsi)
+   efd70:	jae    efcc0 <ossl_aes_cfb128_vaes_enc+0x100>
+   efd86:	vpxord %xmm17,%xmm2,%xmm2
+   efdc6:	ja     efde0 <ossl_aes_cfb128_vaes_enc+0x220>
+   efdfa:	nopw   0x0(%rax,%rax,1)
+   efe2c:	shl    %cl,%r11
+   efe2f:	dec    %r11
+   efe32:	kmovq  %r11,%k1
+   efe3d:	vpxor  %xmm2,%xmm1,%xmm0
+   efe4d:	vpxord %xmm17,%xmm17,%xmm17
+   efeba:	vzeroupper
+   efebd:	repz ret
+   efebf:	nop
+   efee5:	cmova  %rdx,%rcx
+   efef0:	shl    %cl,%rax
+   efef3:	dec    %rax
+   efef6:	kmovq  %rax,%k1
+   eff33:	vbroadcasti32x4 (%rcx),%zmm17
+   eff39:	vbroadcasti32x4 0x10(%rcx),%zmm18
+   eff40:	vbroadcasti32x4 0x20(%rcx),%zmm19
+   effaf:	jb     f0242 <ossl_aes_cfb128_vaes_dec+0x382>
+   effc7:	vmovdqu32 (%rdi),%zmm3
+   effcd:	vmovdqu32 0x40(%rdi),%zmm5
+   effd4:	vmovdqu32 0x80(%rdi),%zmm1
+   effe2:	valignq $0x6,%zmm2,%zmm3,%zmm2
+   effe9:	valignq $0x6,%zmm3,%zmm5,%zmm4
+   efff0:	valignq $0x6,%zmm5,%zmm1,%zmm0
+   f0227:	jae    effc0 <ossl_aes_cfb128_vaes_dec+0x100>
+   f022d:	vextracti64x2 $0x3,%zmm16,%xmm2
+   f0234:	vinserti32x4 $0x3,%xmm2,%zmm2,%zmm2
+   f0246:	jb     f032e <ossl_aes_cfb128_vaes_dec+0x46e>
+   f02bf:	nop
+   f031a:	jae    f0260 <ossl_aes_cfb128_vaes_dec+0x3a0>
+   f0320:	vextracti64x2 $0x3,%zmm2,%xmm2
+   f04c7:	vpblendmb %xmm1,%xmm2,%xmm2{%k1}
+   f055d:	vzeroupper
+   f0563:	repz ret
+   f0590:	movzbl %al,%esi
+   f0593:	movzbl %bl,%edi
+   f0596:	movzbl %cl,%ebp
+   f05bf:	shr    $0x10,%ecx
+   f05ca:	shr    $0x10,%edx
+   f063b:	jne    f0590 <_x86_64_AES_encrypt+0x20>
+   f08f2:	rol    $0x18,%eax
+   f08fa:	rol    $0x18,%ebx
+   f090b:	ror    $0x10,%r10d
+   f0911:	ror    $0x10,%r11d
+   f0926:	ror    $0x8,%r10d
+   f096f:	rol    $0x18,%ecx
+   f09ec:	neg    %rcx
+   f0db4:	or     %rbx,%rax
+   f0db7:	or     %rdx,%rcx
+   f0f7c:	neg    %rcx
+   f113b:	jl     f10dc <_x86_64_AES_set_encrypt_key+0x8c>
+   f113d:	movl   $0xa,0x50(%rdi)
+   f11db:	movl   $0xc,0x48(%rdi)
+   f12a9:	xor    0x14(%rdi),%eax
+   f151e:	pushf
+   f1529:	cld
+   f153f:	cmove  %r10,%r14
+   f1564:	bt     $0x1c,%r10d
+   f1636:	rep movsq (%rsi),(%rdi)
+   f181c:	cmpl   $0x0,0x140(%rsp)
+   f1837:	rep stos %rax,(%rdi)
+   f1853:	neg    %r10
+   f195f:	rep movsb (%rsi),(%rdi)
+   f1aa0:	popf
+   f1ac3:	pop    %rax
+   f1ac4:	pop    %rdx
+   f1ac5:	leave
+   f1af5:	leave
+   f1b25:	leave
+   f1beb:	movdqu 0x10(%r8),%xmm0
+   f1c14:	movdqu (%r15),%xmm1
+   f1c2b:	pxor   %xmm1,%xmm0
+   f1c2f:	movaps %xmm0,-0x50(%rbp)
+   f1c3c:	movdqu -0x10(%r13),%xmm2
+   f1c4a:	pxor   %xmm2,%xmm0
+   f1c4e:	movups %xmm0,-0x10(%r13)
+   f1c6f:	movups %xmm0,(%rcx)
+   f1c77:	movups %xmm0,0x10(%rcx)
+   f1cfb:	pxor   %xmm3,%xmm0
+   f1dc8:	movdqa -0x50(%rbp),%xmm0
+   f1e48:	movaps %xmm0,-0x50(%rbp)
+   f1e4c:	movq   %xmm0,%r8
+   f1e5b:	movq   %xmm0,-0x58(%rbp)
+   f1e7f:	movdqa -0x50(%rbp),%xmm0
+   f1f77:	jbe    f2503 <AES_bi_ige_encrypt+0x603>
+   f2542:	jbe    f2503 <AES_bi_ige_encrypt+0x603>
+   f2681:	xor    %dl,0x3(%r15)
+   f270c:	movaps %xmm0,-0x50(%rbp)
+   f2865:	movdqa -0x60(%rbp),%xmm0
+   f29da:	cmovg  %ecx,%edx
+   f29e8:	cmovle %rsp,%r8
+   f29f9:	cmovg  %ecx,%edx
+   f2a07:	cmovle %rsp,%r9
+   f2a17:	cmovg  %ecx,%edx
+   f2a25:	cmovle %rsp,%r10
+   f2ad1:	aesenc %xmm1,%xmm2
+   f2ad6:	prefetcht0 0x1f(%r8,%rbx,1)
+   f2adc:	prefetcht0 0x1f(%r9,%rbx,1)
+   f2ae2:	aesenc %xmm1,%xmm3
+   f2ae7:	prefetcht0 0x1f(%r10,%rbx,1)
+   f2af3:	aesenc %xmm1,%xmm4
+   f2b14:	cmovge %rbp,%r8
+   f2b38:	cmovge %rbp,%r9
+   f2b5c:	cmovge %rbp,%r10
+   f2bd0:	pcmpgtd %xmm12,%xmm11
+   f2be0:	paddd  %xmm11,%xmm10
+   f2c9f:	aesenclast %xmm0,%xmm2
+   f2caf:	aesenclast %xmm0,%xmm3
+   f2cbf:	aesenclast %xmm0,%xmm4
+   f2e91:	aesdec %xmm1,%xmm2
+   f2ea2:	aesdec %xmm1,%xmm3
+   f2eb3:	aesdec %xmm1,%xmm4
+   f2f90:	pcmpgtd %xmm12,%xmm11
+   f2fa0:	paddd  %xmm11,%xmm10
+   f3070:	aesdeclast %xmm6,%xmm2
+   f3075:	aesdeclast %xmm7,%xmm3
+   f3088:	aesdeclast %xmm8,%xmm4
+   f315d:	vzeroupper
+   f3180:	cmp    %edx,%ecx
+   f32c7:	vmovups -0x68(%rsi),%xmm1
+   f32cc:	vmovups -0x58(%rsi),%xmm0
+   f338b:	vmovups -0x48(%rsi),%xmm1
+   f3723:	vpcmpgtd %xmm15,%xmm14,%xmm15
+   f3732:	vpaddd %xmm14,%xmm15,%xmm15
+   f375b:	vmovdqa %xmm15,0x20(%rsp)
+   f3770:	vpcmpgtd %xmm15,%xmm14,%xmm15
+   f377f:	vpaddd %xmm15,%xmm14,%xmm14
+   f3793:	vmovdqa %xmm14,0x30(%rsp)
+   f3ae0:	vaesdec %xmm1,%xmm2,%xmm2
+   f3ae9:	vaesdec %xmm1,%xmm3,%xmm3
+   f3af3:	vaesdec %xmm1,%xmm4,%xmm4
+   f3d22:	vaesdec %xmm0,%xmm9,%xmm9
+   f3ed3:	vpcmpgtd %xmm15,%xmm14,%xmm15
+   f3ee2:	vpaddd %xmm14,%xmm15,%xmm15
+   f3f06:	vaesdeclast %xmm0,%xmm2,%xmm2
+   f3f0b:	vmovdqa %xmm15,0x20(%rsp)
+   f3f16:	vaesdeclast %xmm0,%xmm3,%xmm3
+   f3f20:	vaesdeclast %xmm0,%xmm4,%xmm4
+   f408e:	bt     $0x3d,%r11
+   f40a7:	or     %r11d,%r10d
+   f4140:	pshufb %xmm3,%xmm4
+   f4145:	pshufb %xmm3,%xmm5
+   f414a:	pshufb %xmm3,%xmm6
+   f4153:	paddd  %xmm13,%xmm4
+   f416c:	psubd  %xmm13,%xmm4
+   f4177:	psubd  %xmm13,%xmm5
+   f4182:	psubd  %xmm13,%xmm6
+   f41a8:	xorps  %xmm15,%xmm14
+   f41ac:	xorps  %xmm14,%xmm2
+   f41ba:	pshufd $0xee,%xmm4,%xmm8
+   f41d1:	punpcklqdq %xmm5,%xmm8
+   f41dd:	psrldq $0x4,%xmm12
+   f4230:	pslldq $0xc,%xmm3
+   f4240:	psrld  $0x1f,%xmm12
+   f4256:	psrld  $0x1e,%xmm3
+   f4260:	por    %xmm12,%xmm8
+   f4277:	pslld  $0x2,%xmm13
+   f429c:	pshufd $0xee,%xmm5,%xmm9
+   f42b4:	punpcklqdq %xmm6,%xmm9
+   f42c0:	psrldq $0x4,%xmm13
+   f4311:	pslldq $0xc,%xmm12
+   f4322:	psrld  $0x1f,%xmm13
+   f434d:	por    %xmm13,%xmm9
+   f435a:	pslld  $0x2,%xmm3
+   f437f:	pshufd $0xee,%xmm6,%xmm10
+   f43a0:	punpcklqdq %xmm7,%xmm10
+   f43ac:	psrldq $0x4,%xmm3
+   f43fe:	pslldq $0xc,%xmm13
+   f442f:	por    %xmm3,%xmm10
+   f443c:	pslld  $0x2,%xmm12
+   f45a8:	xorps  %xmm15,%xmm14
+   f4737:	ror    $0x7,%ebx
+   f4f73:	rol    $0x5,%ecx
+   f5254:	vzeroall
+   f52c3:	vpshufb %xmm6,%xmm0,%xmm0
+   f52cc:	vpshufb %xmm6,%xmm1,%xmm1
+   f52d1:	vpshufb %xmm6,%xmm2,%xmm2
+   f5320:	shrd   $0x2,%ebx,%ebx
+   f5341:	vpalignr $0x8,%xmm0,%xmm1,%xmm4
+   f5352:	shld   $0x5,%eax,%eax
+   f5356:	vpsrldq $0x4,%xmm3,%xmm8
+   f536b:	shrd   $0x7,%eax,%eax
+   f537e:	shld   $0x5,%ebp,%ebp
+   f5397:	vpsrld $0x1f,%xmm4,%xmm8
+   f53a0:	shrd   $0x7,%ebp,%ebp
+   f53a6:	vpslldq $0xc,%xmm4,%xmm9
+   f53b7:	shld   $0x5,%edx,%edx
+   f53bb:	vpor   %xmm8,%xmm4,%xmm4
+   f53c0:	vpsrld $0x1e,%xmm9,%xmm8
+   f53ce:	vpslld $0x2,%xmm9,%xmm9
+   f5409:	vpalignr $0x8,%xmm1,%xmm2,%xmm5
+   f541f:	vpsrldq $0x4,%xmm4,%xmm8
+   f545f:	vpsrld $0x1f,%xmm5,%xmm8
+   f546e:	vpslldq $0xc,%xmm5,%xmm9
+   f5483:	vpor   %xmm8,%xmm5,%xmm5
+   f54a1:	vpslld $0x2,%xmm9,%xmm9
+   f54d7:	vpalignr $0x8,%xmm2,%xmm3,%xmm6
+   f54f7:	vpsrldq $0x4,%xmm5,%xmm8
+   f5547:	vpslldq $0xc,%xmm6,%xmm9
+   f555c:	vpor   %xmm8,%xmm6,%xmm6
+   f556f:	vpslld $0x2,%xmm9,%xmm9
+   f5824:	shrd   $0x7,%ecx,%ecx
+   f609b:	add    0x2c(%rsp),%ebp
+   f6349:	vzeroall
+   f638a:	movd   0x10(%r9),%xmm9
+   f6429:	sha1rnds4 $0x0,%xmm9,%xmm8
+   f642f:	sha1nexte %xmm4,%xmm10
+   f643d:	sha1msg1 %xmm4,%xmm3
+   f645a:	sha1rnds4 $0x0,%xmm10,%xmm8
+   f6460:	sha1nexte %xmm5,%xmm9
+   f6469:	sha1msg1 %xmm5,%xmm4
+   f647a:	sha1rnds4 $0x0,%xmm9,%xmm8
+   f6480:	sha1nexte %xmm6,%xmm10
+   f648e:	sha1msg2 %xmm6,%xmm3
+   f6496:	sha1msg1 %xmm6,%xmm5
+   f64bc:	sha1msg2 %xmm3,%xmm4
+   f6527:	sha1msg2 %xmm4,%xmm5
+   f688e:	movd   %xmm9,0x10(%r9)
+   f68d9:	bt     $0x3d,%r10
+   f6988:	vzeroall
+   f6a98:	vprotd $0xe,%xmm4,%xmm5
+   f6acc:	vprotd $0xb,%xmm5,%xmm6
+   f6aea:	vprotd $0xd,%xmm3,%xmm7
+   f6b26:	mov    %r8d,%r12d
+   f709b:	vpand  %xmm12,%xmm11,%xmm8
+   f71b3:	vpand  %xmm13,%xmm11,%xmm11
+   f726d:	vpand  %xmm14,%xmm11,%xmm11
+   f7287:	cmpb   $0x0,0x83(%rbp)
+   f7453:	ror    $0x6,%r13d
+   f7af5:	vpshufd $0xfa,%xmm3,%xmm7
+   f7b66:	vpsrlq $0x11,%xmm7,%xmm7
+   f7b90:	vpsrlq $0x2,%xmm7,%xmm7
+   f7baf:	vpshufd $0x84,%xmm6,%xmm6
+   f7be8:	vpshufd $0x50,%xmm0,%xmm7
+   f7c06:	vpsrlq $0x11,%xmm7,%xmm7
+   f7db0:	vpxor  %xmm7,%xmm6,%xmm6
+   f8367:	cmpb   $0x0,0x83(%rbp)
+   f8737:	shrd   $0xb,%r14d,%r14d
+   f8ad3:	vpinsrq $0x1,%rsi,%xmm15,%xmm15
+   f8b24:	cmove  %rsp,%r12
+   f8b74:	vinserti128 $0x1,(%r12),%ymm0,%ymm0
+   f8b7b:	vinserti128 $0x1,0x10(%r12),%ymm1,%ymm1
+   f8b88:	vinserti128 $0x1,0x20(%r12),%ymm2,%ymm2
+   f8c06:	vpinsrq $0x0,%r13,%xmm15,%xmm15
+   f8c2b:	rorx   $0x19,%r8d,%r13d
+   f8c37:	rorx   $0xb,%r8d,%r15d
+   f8c4a:	andn   %r10d,%r8d,%r12d
+   f8c52:	rorx   $0x6,%r8d,%r14d
+   f8cdf:	andn   %r9d,%edx,%r12d
+   f8d6d:	andn   %r8d,%ecx,%r12d
+   f91d1:	rorx   $0x2,%r11d,%r13d
+   f95a1:	vmovq  %xmm15,%r13
+   f95a6:	vpextrq $0x1,%xmm15,%r15
+   f95d7:	vpinsrq $0x0,%r13,%xmm15,%xmm15
+   f9c9d:	vaesenclast %xmm10,%xmm9,%xmm11
+   f9cb7:	vpextrq $0x1,%xmm15,%r12
+   f9cbd:	vmovq  %xmm15,%r13
+   fa41b:	vmovq  %xmm15,%r13
+   fa420:	vpextrq $0x1,%xmm15,%r15
+   fa4b1:	jbe    f8b50 <aesni_cbc_sha256_enc_avx2+0xd0>
+   fa54c:	palignr $0x8,%xmm2,%xmm1
+   fa5ac:	sha256rnds2 %xmm0,%xmm1,%xmm2
+   fa5be:	sha256rnds2 %xmm0,%xmm2,%xmm1
+   fa5df:	sha256rnds2 %xmm0,%xmm1,%xmm2
+   fa605:	sha256msg1 %xmm11,%xmm10
+   fa621:	palignr $0x4,%xmm12,%xmm3
+   fa643:	sha256msg2 %xmm13,%xmm10
+   fa648:	sha256msg1 %xmm12,%xmm11
+   fa66d:	palignr $0x4,%xmm13,%xmm3
+   fa686:	sha256msg2 %xmm10,%xmm11
+   fa68b:	sha256msg1 %xmm13,%xmm12
+   fa711:	sha256msg2 %xmm11,%xmm12
+   fa776:	palignr $0x4,%xmm12,%xmm3
+   faaf0:	punpckhqdq %xmm2,%xmm1
+   fb2b6:	movdqu 0x70(%rdi),%xmm9
+   fb85c:	paddq  %xmm9,%xmm6
+   fb912:	paddq  %xmm9,%xmm6
+   fb997:	paddq  %xmm9,%xmm6
+   fbaa9:	bswap  %r8d
+   fbadb:	bswap  %eax
+   fbadd:	bswap  %edx
+   fbae3:	pinsrd $0x3,%eax,%xmm3
+   fbaf3:	pinsrd $0x3,%edx,%xmm4
+   fbb0d:	pinsrd $0x3,%eax,%xmm5
+   fbbd9:	movbe  %eax,0xc(%rsp)
+   fbbea:	movbe  %eax,0x1c(%rsp)
+   fbc00:	movbe  %eax,0x2c(%rsp)
+   fbdf5:	bswap  %r9d
+   fc3fa:	psrad  $0x1f,%xmm14
+   fc405:	pand   %xmm8,%xmm14
+   fc423:	psrad  $0x1f,%xmm14
+   fc42e:	pand   %xmm8,%xmm14
+   fc44c:	psrad  $0x1f,%xmm14
+   fc457:	pand   %xmm8,%xmm14
+   fc9f8:	jmp    fca00 <aesni_xts_encrypt+0x690>
+   fcb32:	setne  %al
+   fd02c:	pcmpgtd %xmm15,%xmm14
+   fd328:	bsf    %r8,%r12
+   fd36d:	bsf    %r12,%r12
+   fd371:	bsf    %r13,%r13
+   fd529:	lea    (%rax),%rsp
+   fe0c7:	pxor   %xmm0,%xmm7
+   fe0fd:	adc    $0x0,%rbp
+   fe44a:	jle    fe7c0 <aesni_cbc_encrypt+0x8f0>
+   fe602:	jle    fe7c0 <aesni_cbc_encrypt+0x8f0>
+   fe86f:	aesimc %xmm0,%xmm0
+   fe874:	aesimc %xmm1,%xmm1
+   fe891:	aesimc %xmm0,%xmm0
+   fe91d:	aeskeygenassist $0x1,%xmm0,%xmm1
+   fe928:	aeskeygenassist $0x2,%xmm0,%xmm1
+   fe933:	aeskeygenassist $0x4,%xmm0,%xmm1
+   fea90:	movq   0x10(%rdi),%xmm2
+   fec9e:	pslldq $0x4,%xmm0
+   fed57:	shufps $0x10,%xmm0,%xmm4
+   fed5e:	shufps $0x8c,%xmm0,%xmm4
+   fed65:	shufps $0xff,%xmm1,%xmm1
+   feedd:	jl     ffb40 <aesni_xts_128_encrypt_avx512+0xce0>
+   feee3:	vpbroadcastq %r10,%zmm25
+   feef0:	jge    ff58d <aesni_xts_128_encrypt_avx512+0x72d>
+   feefd:	jge    ff8a9 <aesni_xts_128_encrypt_avx512+0xa49>
+   fef11:	jge    fef5c <aesni_xts_128_encrypt_avx512+0xfc>
+   fef5c:	movabs $0xffffffffffff,%r8
+   fef82:	vpternlogq $0x96,%zmm0,%zmm9,%zmm1
+   fef89:	vpternlogq $0x96,%zmm0,%zmm10,%zmm2
+   ff04e:	vpxorq %zmm9,%zmm1,%zmm1
+   ff054:	vpxorq %zmm10,%zmm2,%zmm2
+   ff06b:	vextracti32x4 $0x2,%zmm2,%xmm8
+   ff072:	vextracti32x4 $0x3,%zmm10,%xmm0
+   ff09f:	vpternlogq $0x96,%zmm0,%zmm9,%zmm1
+   ff16b:	vpxorq %zmm9,%zmm1,%zmm1
+   ff188:	vextracti32x4 $0x1,%zmm2,%xmm8
+   ff36b:	vmovdqa64 %xmm10,%xmm0
+   ff5b0:	vpsllvq 0x40bd36(%rip),%zmm0,%zmm4        # 50b2f0 <const_dq3210>
+   ff5ba:	vpsrlvq 0x40bd6c(%rip),%zmm1,%zmm2        # 50b330 <const_dq5678>
+   ff5c4:	vpclmullqlqdq %zmm25,%zmm2,%zmm3
+   ff5d7:	vpsllvq 0x40bd8f(%rip),%zmm0,%zmm5        # 50b370 <const_dq7654>
+   ff5e1:	vpsrlvq 0x40bdc5(%rip),%zmm1,%zmm6        # 50b3b0 <const_dq1234>
+   ff5eb:	vpclmullqlqdq %zmm25,%zmm6,%zmm7
+   ff605:	vpclmullqlqdq %zmm25,%zmm13,%zmm14
+   ff846:	vmovdqa32 %zmm15,%zmm9
+   ff84c:	vmovdqa32 %zmm16,%zmm10
+   ff852:	vmovdqa32 %zmm17,%zmm11
+   ff8cc:	vpsllvq 0x40ba1a(%rip),%zmm0,%zmm4        # 50b2f0 <const_dq3210>
+   ff8d6:	vpsrlvq 0x40ba50(%rip),%zmm1,%zmm2        # 50b330 <const_dq5678>
+   ffac2:	vpblendvb %xmm10,%xmm2,%xmm3,%xmm3
+   ffb3b:	vzeroupper
+   ffb40:	vpbroadcastq %r10,%zmm25
+   ffbff:	movabs $0xffffffffffff,%r8
+  10014e:	movabs $0xffffffffffff,%r8
+  100483:	vpbroadcastq %r10,%zmm25
+  100583:	vpsllq $0x3f,%xmm9,%xmm13
+  100589:	vpsraq $0x3f,%xmm13,%xmm14
+  100590:	vpandq %xmm25,%xmm14,%xmm5
+  1005a2:	vpshrdq $0x1,%xmm10,%xmm9,%xmm0
+  1005f3:	vinserti32x4 $0x2,%xmm13,%zmm10,%zmm10
+  10083e:	vinserti32x4 $0x1,%xmm13,%zmm10,%zmm10
+  100ac3:	vaesdec %zmm0,%zmm2,%zmm2
+  101972:	vpxor  0x409966(%rip),%xmm10,%xmm10        # 50b2e0 <mask1>
+  10197f:	vpblendvb %xmm10,%xmm2,%xmm3,%xmm3
+  101a5e:	adc    %rbx,%rbx
+  101a61:	cmovb  %r10,%r11
+  101a83:	adc    %rbx,%rbx
+  101a86:	cmovb  %r10,%r11
+  101aab:	cmovb  %r10,%r11
+  101b5e:	vmovdqa64 %xmm15,%xmm16
+  101d8a:	vmovdqa64 %xmm16,%xmm0
+  102580:	vmovdqu (%rcx),%xmm0
+  1031d5:	vaesdec %xmm0,%xmm1,%xmm1
+  103301:	jl     1041f0 <aesni_xts_256_encrypt_avx512+0xf90>
+  10414e:	vpblendvb %xmm10,%xmm2,%xmm3,%xmm3
+  104186:	vaesenc 0x80(%rcx),%xmm8,%xmm8
+  104e3b:	vpsllq $0x3f,%xmm9,%xmm13
+  104e41:	vpsraq $0x3f,%xmm13,%xmm14
+  104e48:	vpandq %xmm25,%xmm14,%xmm5
+  104e5a:	vpshrdq $0x1,%xmm10,%xmm9,%xmm0
+  10513b:	vpxorq %zmm9,%zmm1,%zmm1
+  105fc8:	vaesdec %xmm0,%xmm1,%xmm1
+  106dcb:	vaesdec %xmm0,%xmm6,%xmm6
+  107a34:	mov    %rax,0x20(%rsp)
+  1086b7:	psrlq  $0x1,%xmm5
+  1086c1:	psrlq  $0x1,%xmm3
+  1086da:	psllq  $0x1,%xmm5
+  1086e3:	psllq  $0x1,%xmm3
+  1086f7:	psrlq  $0x1,%xmm1
+  108714:	pand   %xmm7,%xmm15
+  10871d:	psllq  $0x1,%xmm1
+  109365:	pxor   %xmm15,%xmm11
+  1097ec:	pcmpeqd %xmm5,%xmm5
+  10982e:	pcmpeqb %xmm0,%xmm8
+  10983d:	pcmpeqb %xmm1,%xmm9
+  109856:	pcmpeqb %xmm2,%xmm10
+  10a039:	cmp    $0x4,%r14
+  10a0c5:	inc    %eax
+  10a973:	setne  %al
+  10ace4:	movdqa %xmm6,%xmm3
+  10b16d:	pandn  %xmm0,%xmm1
+  10b22a:	pandn  %xmm0,%xmm1
+  10b2c6:	pandn  %xmm0,%xmm1
+  10b4d2:	movhlps %xmm4,%xmm6
+  10b5ca:	movhlps %xmm1,%xmm6
+  10b8e5:	movdqu %xmm0,(%rsi,%rdi,1)
+  10b949:	sete   %al
+  10b94f:	sete   %dl
+  10bcd3:	subl   $0x2,-0x34(%rbp)
+  10bd07:	jg     10bb30 <ossl_aria_encrypt+0x1f0>
+  10bd3f:	movzwl %r12w,%r12d
+  10bd82:	movzwl %dx,%edx
+  10bdd8:	movzwl %r14w,%r14d
+  10bf8d:	sar    $0x6,%ecx
+  10bf96:	movslq %ecx,%rcx
+  10c10b:	cmpl   $0x80,-0x50(%rbp)
+  10c12b:	cmpl   $0x80,-0x6c(%rbp)
+  10c190:	mov    -0x38(%rbp),%r14d
+  10c7d9:	movd   %edi,%xmm0
+  10c801:	punpckldq %xmm5,%xmm0
+  10c834:	punpckldq %xmm4,%xmm1
+  10c87d:	punpckldq %xmm7,%xmm0
+  10ca64:	rol    $0x10,%ecx
+  10cc80:	jle    10cd00 <ossl_i2c_ASN1_BIT_STRING+0x90>
+  10ccba:	movslq %eax,%rdx
+  10cd10:	movb   $0x0,(%rdx)
+  10cd37:	movslq %edx,%rdx
+  10cf0b:	jg     10d080 <ossl_c2i_ASN1_BIT_STRING+0x1a0>
+  10cf3a:	jg     10d000 <ossl_c2i_ASN1_BIT_STRING+0x120>
+  10d0d2:	js     10d240 <ASN1_BIT_STRING_set_bit+0x170>
+  10d0e3:	not    %ecx
+  10d0f7:	cmovne %r11d,%eax
+  10d10a:	andq   $0xfffffffffffffff0,0x10(%rdi)
+  10d129:	not    %r11d
+  10d264:	js     10d295 <ASN1_BIT_STRING_get_bit+0x35>
+  10d283:	not    %esi
+  10d28f:	setb   %al
+  10d2e0:	xor    %eax,%eax
+  10d30c:	sete   %al
+  10d41e:	jns    10d43b <asn1_d2i_read_bio+0x11b>
+  10d489:	addl   $0x1,-0x5c(%rbp)
+  10d4db:	cltq
+  10d53f:	jns    10d937 <asn1_d2i_read_bio+0x617>
+  10d55f:	jns    10d964 <asn1_d2i_read_bio+0x644>
+  10d67b:	cmovne %esi,%eax
+  10d77b:	cmovbe %rax,%r14
+  10d7a0:	cltq
+  10d817:	cmovae %rdi,%rax
+  10d8fd:	cmovae %rdi,%rax
+  10d92e:	cmovns %rdx,%r15
+  10da24:	js     10da70 <ASN1_d2i_bio+0x80>
+  10dc9d:	lea    0x3fedcc(%rip),%rdx        # 50ca70 <__func__.1>
+  10de51:	cmpq   $0x0,-0x40(%rbp)
+  10e37b:	setne  %al
+  10e596:	call   13aeb0 <BIO_ctrl>
+  10e8ed:	movsbl %dil,%eax
+  10e99d:	punpckhbw %xmm3,%xmm0
+  10e9a1:	punpcklbw %xmm3,%xmm1
+  10e9a9:	punpcklwd %xmm2,%xmm1
+  10e9ad:	punpckhwd %xmm2,%xmm4
+  10e9b9:	punpcklwd %xmm2,%xmm0
+  10e9bd:	punpckhwd %xmm2,%xmm4
+  10ea31:	punpcklbw %xmm0,%xmm2
+  10ea35:	punpcklbw %xmm0,%xmm1
+  10ea4a:	punpcklwd %xmm3,%xmm0
+  10eb77:	cmovns %edx,%eax
+  10ee4c:	and    $0xfffffffffffffff0,%r8
+  10ee6d:	punpckhbw %xmm3,%xmm0
+  10ee7d:	punpckhwd %xmm2,%xmm4
+  10f0e0:	cmovne %edx,%eax
+  10f16d:	punpckhbw %xmm3,%xmm0
+  10f839:	neg    %rax
+  10fce1:	cmovns %eax,%ebx
+  10fd3c:	orl    $0x102,0x4(%r12)
+  10fe2e:	testb  $0x1,0x5(%rbx)
+  110215:	jne    110258 <ASN1_ENUMERATED_get+0x68>
+  11030c:	orl    $0x102,0x4(%r12)
+  1103fe:	testb  $0x1,0x5(%rbx)
+  110a33:	cmovae %rbx,%rdi
+  110bcf:	cmp    %rbx,%rax
+  110c3e:	addl   $0x1,(%rsi)
+  110c5b:	addq   $0x1,(%rsi)
+  110c81:	addq   $0x2,(%rsi)
+  110c9c:	addq   $0x4,(%rsi)
+  110cd0:	cltq
+  110d10:	cmovbe %r13,%rdi
+  110fff:	cmpq   $0x0,0x10(%rbp)
+  111099:	cmovbe %r9,%rax
+  1115d9:	mov    -0x68(%rbp),%rdx
+  112058:	movsbl (%rdx),%esi
+  11207e:	lea    -0x50(%rbp),%rax
+  112082:	movsbl 0x1(%rdx),%ebx
+  112356:	imul   $0xffffffff92492493,%r10,%r10
+  112a76:	testb  $0x1,0x20(%rbx)
+  112a7a:	jne    112a8f <ossl_c2i_ASN1_OBJECT+0x16f>
+  112ae3:	orl    $0x8,0x20(%rbx)
+  112b4f:	andl   $0xfffffffb,0x20(%rbx)
+  112f2a:	setle  %sil
+  112fd1:	setg   %al
+  1133bd:	mov    %rsi,-0x138(%rbp)
+  11360b:	sbb    %r15d,%r15d
+  1136d1:	testw  $0xc1f0,(%rax)
+  113ecb:	cmp    $0x1,%eax
+  114a26:	mov    %rsi,%r15
+  114a79:	sbb    %r12d,%r12d
+  115522:	cmp    $0x1,%rax
+  115c59:	sbb    %r12d,%r12d
+  116026:	mov    %eax,-0x68(%rbp)
+  116c9c:	cmp    %r12d,%r13d
+  117480:	pcmpeqd %xmm0,%xmm0
+  11770c:	add    $0x2,%r14d
+  117889:	imul   $0x51eb851f,%r8,%rax
+  11789b:	imul   $0x64,%eax,%r11d
+  1178ee:	cmovs  %r11d,%eax
+  117a9e:	cmovl  %edi,%eax
+  117f7c:	seta   %r12b
+  118152:	test   %eax,%eax
+  118570:	setg   %al
+  1185d1:	setg   %al
+  1189fb:	xor    %edi,%edi
+  119300:	xor    %eax,%eax
+  119ce0:	xor    %edx,%edx
+  11a648:	call   3ebea0 <OPENSSL_sk_new_null>
+  11ab6b:	cmova  -0x298(%rbp),%eax
+  11b233:	mov    $0xd,%edi
+  11bbdc:	movzbl (%rdx),%eax
+  11c421:	pop    %rbp
+  11cd6f:	mov    -0x48(%rbp),%rax
+  11d813:	jne    11da48 <asn1_parse2.constprop.4+0x378>
+  11e255:	jle    11e29e <asn1_parse2.constprop.4+0xbce>
+  11ec6b:	cmp    $0x1f,%al
+  11f685:	call   13a8c0 <BIO_puts>
+  1200af:	mov    -0x48(%rbp),%rcx
+  120aba:	nopw   0x0(%rax,%rax,1)
+  121439:	xor    %ecx,%ecx
+  1215c4:	cmpw   $0x2d2d,(%rbx)
+  121ed9:	nopl   0x0(%rax)
+  122958:	call   231360 <ERR_set_debug>
+  122d28:	addl   $0x1,-0x44c(%rbp)
+  1231fe:	pcmpgtb %xmm4,%xmm3
+  123202:	pcmpgtb %xmm1,%xmm0
+  123218:	paddb  %xmm2,%xmm6
+  12321e:	paddb  %xmm1,%xmm2
+  123227:	paddb  %xmm5,%xmm4
+  1233a5:	mov    %rbx,%rdx
+  123a74:	orq    $0x0,(%rsp)
+  123e87:	mov    -0x38(%rbp),%rcx
+  1247f5:	je     1248f0 <asn1_bio_ctrl+0x180>
+  1250c3:	movlpd 0x18(%rbx),%xmm0
+  125105:	mov    %rax,-0x48(%rbp)
+  125a76:	call   128f20 <PKCS8_PRIV_KEY_INFO_free>
+  1263ba:	mov    %esi,-0x28(%rbp)
+  126d06:	movzbl (%r12,%rax,1),%edi
+  1276ab:	mov    %rdi,-0x58(%rbp)
+  128096:	xor    %esi,%esi
+  128b30:	js     128da0 <PKCS5_v2_scrypt_keyivgen_ex+0x2e0>
+  1293c6:	xor    %esi,%esi
+  129d21:	mov    %rax,%rdx
+  12a80e:	mov    -0xb8(%rbp),%r13
+  12b434:	jmp    12b1ac <asn1_d2i_ex_primitive+0x121c>
+  12bed8:	call   *%r11
+  12c969:	mov    %rbx,%rdi
+  12cf58:	setbe  %r11b
+  12d259:	setbe  %r11b
+  12d34e:	mov    -0x54(%rbp),%r10d
+  12dd0d:	nopl   (%rax)
+  12de4d:	andl   $0x10,-0x90(%rbp)
+  12e6f2:	pop    %r12
+  12ebf0:	testw  $0x306,(%rsi)
+  12ec31:	testw  $0x306,(%rsi)
+  12efc5:	mov    (%rbx),%rdi
+  12f92a:	mov    0x0(%r13),%rdi
+  1303a6:	cs nopw 0x0(%rax,%rax,1)
+  130df0:	call   130d40 <ASN1_SET_ANY_it>
+  130efd:	lock xadd %edx,(%rax)
+  130f85:	lock xadd %edx,(%rax)
+  131668:	xor    %esi,%esi
+  131b10:	cmovs  %edx,%eax
+  131e4a:	js     131e60 <uint32_i2c+0x30>
+  13247b:	cmovs  %rax,%rsi
+  1327e0:	lea    0x4cfdf9(%rip),%rax        # 6025e0 <local_it.0>
+  133171:	mov    %rsp,%rbp
+  133c06:	xor    %esi,%esi
+  133e9b:	subq   $0x1,0x8(%rcx)
+  13449c:	mov    %edx,%r9d
+  134e2a:	lea    -0x1(%rax),%rdx
+  13559d:	movss  %xmm2,%xmm0
+  135787:	pop    %r14
+  135991:	movss  %xmm2,%xmm0
+  136150:	pop    %r14
+  1369c8:	xor    %edi,%edi
+  137222:	mov    %eax,0xc(%rcx)
+  137870:	movss  %xmm2,%xmm0
+  137a8a:	cmpw   $0x0,(%rsi)
+  137b1e:	ret
+  137d20:	cmpw   $0x1,(%rdi)
+  13843f:	pop    %rbp
+  138eb1:	cmovs  %eax,%r11d
+  138ed3:	cltd
+  138ed8:	idiv   %r15d
+  138ee3:	setl   %dl
+  13960a:	lock xadd %eax,0x58(%rdi)
+  139826:	ret
+  13a181:	je     13a232 <BIO_write_ex+0x1e2>
+  13ab28:	call   231360 <ERR_set_debug>
+  13b3c7:	lea    -0x18(%rbp),%rdx
+  13bc16:	mov    $0x8,%esi
+  13c509:	div    %rsi
+  13c563:	add    %eax,%r12d
+  13c56c:	cmovl  %r8d,%r12d
+  13c9bd:	cmovl  %r12,%rax
+  13ca41:	comisd %xmm0,%xmm1
+  13ca73:	comisd %xmm1,%xmm0
+  13ca83:	movsd  0x3d0b9d(%rip),%xmm4        # 50d628 <__func__.6+0x98>
+  13ca8b:	movapd %xmm0,%xmm1
+  13ca8f:	mulsd  %xmm4,%xmm1
+  13ca93:	ucomisd %xmm1,%xmm0
+  13ca97:	jp     13ce90 <fmtfp+0x480>
+  13cb85:	movsd  0x3d0a53(%rip),%xmm2        # 50d5e0 <__func__.6+0x50>
+  13cba0:	cvtsi2sd %rcx,%xmm1
+  13cba5:	subsd  %xmm1,%xmm0
+  13cbc5:	mulsd  %xmm2,%xmm0
+  13cbc9:	cvttsd2si %xmm0,%rdx
+  13cbce:	cvtsi2sd %rdx,%xmm1
+  13cbd3:	subsd  %xmm1,%xmm0
+  13cbd7:	comisd %xmm4,%xmm0
+  13cc0a:	mul    %r11
+  13cc6e:	mul    %rcx
+  13cd70:	ucomisd %xmm0,%xmm0
+  13cd74:	jp     13cf00 <fmtfp+0x4f0>
+  13cd83:	movsd  0x3d08a5(%rip),%xmm1        # 50d630 <__func__.6+0xa0>
+  13cd95:	cvttsd2si %xmm0,%rcx
+  13cdb0:	movapd %xmm0,%xmm3
+  13cdb4:	xorpd  0x3d2d24(%rip),%xmm3        # 50fae0 <oct_prefix.0+0x8>
+  13cdc4:	movapd %xmm3,%xmm1
+  13cdc8:	mulsd  %xmm4,%xmm1
+  13cdcc:	ucomisd %xmm3,%xmm1
+  13cdd0:	jp     13cdd8 <fmtfp+0x3c8>
+  13ce66:	cvttsd2si %xmm0,%rcx
+  13cfe3:	mul    %rcx
+  13d06a:	movsbl -0x90(%rbp,%rax,1),%esi
+  13d18b:	cvtsi2sd %rdx,%xmm1
+  13d190:	addsd  %xmm1,%xmm1
+  13d663:	setae  %al
+  13d690:	divsd  %xmm1,%xmm0
+  13d6e3:	subsd  %xmm1,%xmm2
+  13d6ec:	btc    $0x3f,%rcx
+  13d7a5:	btc    $0x3f,%rcx
+  13d7bc:	btc    $0x3f,%rcx
+  13da57:	movhps -0x70(%rbp),%xmm0
+  13dbb4:	mov    0x4(%r13),%eax
+  13e11a:	setb   %dl
+  13e67d:	nopl   (%rax)
+  13e828:	movhlps %xmm0,%xmm2
+  13e9fa:	movsbq (%rax),%rsi
+  13ea19:	movswq (%rax),%rsi
+  13f17a:	call   13f060 <BIO_vsnprintf>
+  13fb6e:	call   ef9b0 <time@plt>
+  140604:	push   %rbp
+  1410a1:	mov    -0x10(%rbp),%r10
+  1410d0:	andl   $0xffffffdf,0x8(%r9)
+  14194d:	jne    14195d <bio_ctrl+0x4d>
+  14231d:	xor    %edx,%edx
+  142dab:	leave
+  143813:	test   %r14,%r14
+  144178:	pop    %r13
+  1445f4:	orq    $0x0,(%rsp)
+  144b1c:	jne    144b60 <dgram_free+0x60>
+  144b94:	orq    $0x0,(%rsp)
+  14569b:	nopl   0x0(%rax,%rax,1)
+  1458d3:	movsbq 0x104(%r10),%rdx
+  145f18:	setbe  %al
+  146220:	div    %rcx
+  14622b:	div    %rsi
+  1462b2:	xor    %edx,%edx
+  146c60:	jne    146d49 <dgram_pair_write_inner+0x189>
+  147413:	andb   $0xf7,0x58(%rcx)
+  14772e:	movq   $0x0,0x28(%rbx)
+  1477b4:	andb   $0xfb,0x58(%rbx)
+  1477b8:	orb    $0x4,0x58(%r9)
+  147a32:	orb    $0x8,0x58(%rbx)
+  148314:	nopl   0x0(%rax)
+  148b71:	setb   %al
+  148c64:	push   %r13
+  14959e:	mov    %rax,%r13
+  149e3c:	jmp    149c50 <mem_ctrl+0x90>
+  14a7d3:	movslq 0x2c(%rdi),%rax
+  14b097:	mulq   -0x20(%rdi)
+  14b0af:	mulq   -0x18(%rdi)
+  14b0c8:	mulq   -0x10(%rdi)
+  14b123:	xor    %r9d,%r9d
+  14b96e:	adc    %rdx,%r11
+  14c207:	mov    %ebx,%ecx
+  14c6d0:	psubq  %xmm3,%xmm0
+  14caa9:	call   231750 <ERR_set_error>
+  14d438:	je     14d347 <BN_bn2dec+0xd7>
+  14dd33:	sub    %ecx,%eax
+  14e4da:	subq   $0x8,-0x48(%rbp)
+  14e62c:	jmp    14e1b4 <bn_div_fixed_top+0x34>
+  14f015:	mov    %r15,%rdi
+  14f964:	pcmpeqd %xmm1,%xmm1
+  14faa5:	mov    %rbx,%rsi
+  150587:	movslq %eax,%rcx
+  1508ae:	cltd
+  1508af:	idivl  -0x90(%rbp)
+  150e86:	jo     151141 <BN_mod_exp_mont_word+0x421>
+  150eaf:	jo     151177 <BN_mod_exp_mont_word+0x457>
+  150f60:	divq   (%rcx)
+  150fbf:	mov    $0x66,%esi
+  1511ba:	jno    151110 <BN_mod_exp_mont_word+0x3f0>
+  15124e:	jno    151260 <BN_mod_exp_mont_word+0x540>
+  151a37:	mov    0x30(%rbp),%r8
+  152546:	mov    %eax,%r15d
+  152a9a:	negl   -0x90(%rbp)
+  152d3f:	negl   -0x98(%rbp)
+  153021:	test   %eax,%eax
+  15396a:	xor    %r9d,%r9d
+  154295:	mov    0x8(%rbx),%eax
+  154b54:	movabs $0x8000000000000000,%rdx
+  155107:	setae  %dl
+  15510d:	setae  %al
+  1554b3:	test   %rax,%rax
+  155d0c:	mov    -0x68(%rbp),%rax
+  155f10:	cqto
+  156604:	or     %r8d,%ecx
+  156dd1:	mov    %rsp,%rbp
+  157665:	jle    15767d <BN_copy+0x5d>
+  157a4e:	seta   %dl
+  157c0e:	seta   %dl
+  157f37:	shr    %cl,%rax
+  158821:	jne    158800 <bn_mod_sub_fixed_top+0x190>
+  159010:	pop    %r12
+  159899:	mov    0x48(%rsi),%rax
+  159939:	orb    $0x80,0x4(%r13)
+  15a12b:	xor    %r11d,%r11d
+  15aa6d:	push   (%r9)
+  15b399:	lea    0x4a7e50(%rip),%rdx        # 6031f0 <ossl_bignum_nist_p_521>
+  15b574:	andq   $0x1ff,0x40(%rbx)
+  15bd04:	movhps -0x98(%rbp),%xmm0
+  15bd76:	movhps -0xa0(%rbp),%xmm1
+  15bd7d:	shufps $0x88,%xmm1,%xmm0
+  15c784:	test   %rax,%rax
+  15cfe8:	setle  -0x33(%rbp)
+  15d174:	jne    15d150 <BN_generate_prime_ex2+0x240>
+  15dbd9:	call   156470 <BN_value_one>
+  15e55e:	mov    %r14,%rsi
+  15ef07:	jle    15f008 <BN_rand_ex+0x1f8>
+  15f772:	test   %r12d,%r12d
+  15fe30:	addb   $0x1,-0x121(%rbp)
+  15fea0:	subl   $0x1,-0x18c(%rbp)
+  1601a3:	je     1601f8 <BN_RECP_CTX_free+0x58>
+  160a7f:	mov    %rdi,-0x50(%rbp)
+  16139f:	mov    %rsi,%r11
+  161ccd:	je     1621ae <BN_mod_sqrt+0x75e>
+  162674:	test   %edx,%edx
+  162ea9:	mov    %rax,%rbx
+  162f6c:	mulx   %r13,%r13,%r12
+  162f8e:	mulx   %r13,%r13,%r12
+  162fa4:	vpmadd52luq (%rsi),%ymm1,%ymm3
+  162faa:	vpmadd52luq 0x20(%rsi),%ymm1,%ymm16
+  162fb1:	vpmadd52luq 0x40(%rsi),%ymm1,%ymm17
+  163013:	vpmadd52huq (%rsi),%ymm1,%ymm3
+  163019:	vpmadd52huq 0x20(%rsi),%ymm1,%ymm16
+  163020:	vpmadd52huq 0x40(%rsi),%ymm1,%ymm17
+  163064:	mulx   %r13,%r13,%r12
+  163351:	vpblendd $0x3,%ymm0,%ymm3,%ymm3
+  16339f:	vpandq 0x3b3b77(%rip),%ymm3,%ymm3        # 516f20 <bn_group_1024_value+0x80>
+  1633d1:	vpaddq %ymm0,%ymm3,%ymm3
+  1633d5:	vpaddq %ymm1,%ymm16,%ymm16
+  1633db:	vpaddq %ymm2,%ymm17,%ymm17
+  1633ed:	vpcmpnleuq 0x3b3b28(%rip),%ymm3,%k1        # 516f20 <bn_group_1024_value+0x80>
+  1633f8:	vpcmpnleuq 0x3b3b1d(%rip),%ymm16,%k2        # 516f20 <bn_group_1024_value+0x80>
+  163403:	vpcmpnleuq 0x3b3b12(%rip),%ymm17,%k3        # 516f20 <bn_group_1024_value+0x80>
+  163424:	kmovb  %k1,%r14d
+  163428:	kmovb  %k2,%r13d
+  16342c:	kmovb  %k3,%r12d
+  163438:	vpcmpequq 0x3b3add(%rip),%ymm3,%k1        # 516f20 <bn_group_1024_value+0x80>
+  163443:	vpcmpequq 0x3b3ad2(%rip),%ymm16,%k2        # 516f20 <bn_group_1024_value+0x80>
+  16344e:	vpcmpequq 0x3b3ac7(%rip),%ymm17,%k3        # 516f20 <bn_group_1024_value+0x80>
+  1634d9:	vpsubq 0x3b3a3d(%rip),%ymm3,%ymm3{%k1}        # 516f20 <bn_group_1024_value+0x80>
+  1634e3:	vpsubq 0x3b3a33(%rip),%ymm16,%ymm16{%k2}        # 516f20 <bn_group_1024_value+0x80>
+  1634ed:	vpsubq 0x3b3a29(%rip),%ymm17,%ymm17{%k3}        # 516f20 <bn_group_1024_value+0x80>
+  16353d:	vmovdqu64 %ymm3,(%rdi)
+  163543:	vmovdqu64 %ymm16,0x20(%rdi)
+  16354a:	vmovdqu64 %ymm17,0x40(%rdi)
+  163831:	vpblendd $0x3,%ymm0,%ymm3,%ymm3
+  163a23:	vpblendd $0x3,%ymm0,%ymm4,%ymm4
+  163d00:	vpcmpeqq %ymm21,%ymm22,%k1
+  163d07:	vpcmpeqq %ymm21,%ymm23,%k2
+  163d14:	vpblendmq %ymm20,%ymm0,%ymm0{%k1}
+  163d21:	vpblendmq %ymm20,%ymm1,%ymm1{%k1}
+  163d2e:	vpblendmq %ymm20,%ymm2,%ymm2{%k1}
+  163d6f:	vpblendmq %ymm20,%ymm17,%ymm17{%k2}
+  163e32:	vmovapd %ymm0,%ymm3
+  163e36:	vmovapd %ymm0,%ymm5
+  163e3a:	vmovapd %ymm0,%ymm6
+  163eaf:	{vex} vpmadd52luq (%rsi),%ymm1,%ymm3
+  163eb4:	{vex} vpmadd52luq 0x20(%rsi),%ymm1,%ymm5
+  163eba:	{vex} vpmadd52luq 0x40(%rsi),%ymm1,%ymm6
+  164340:	vpermq $0x90,%ymm14,%ymm14
+  164346:	vpermq $0x3,%ymm13,%ymm15
+  16434c:	vblendpd $0x1,%ymm15,%ymm14,%ymm14
+  164352:	vpermq $0x90,%ymm13,%ymm13
+  16435e:	vblendpd $0x1,%ymm15,%ymm13,%ymm13
+  164370:	vblendpd $0x1,%ymm15,%ymm2,%ymm2
+  1643d4:	vpcmpgtq 0x3b2ba3(%rip),%ymm3,%ymm0        # 516f80 <bn_group_1024_value+0xe0>
+  1643dd:	vpcmpgtq 0x3b2b9a(%rip),%ymm5,%ymm1        # 516f80 <bn_group_1024_value+0xe0>
+  1643e6:	vpcmpgtq 0x3b2b91(%rip),%ymm6,%ymm2        # 516f80 <bn_group_1024_value+0xe0>
+  164401:	vmovmskpd %ymm0,%r14d
+  164405:	vmovmskpd %ymm1,%r13d
+  164409:	vmovmskpd %ymm2,%r12d
+  164417:	vpcmpeqq 0x3b2b60(%rip),%ymm3,%ymm0        # 516f80 <bn_group_1024_value+0xe0>
+  1644af:	vblendvpd %ymm2,%ymm0,%ymm3,%ymm3
+  1644cf:	vblendvpd %ymm2,%ymm0,%ymm5,%ymm5
+  1644ee:	vblendvpd %ymm2,%ymm0,%ymm6,%ymm6
+  164b88:	vpand  0x3b23f0(%rip),%ymm12,%ymm12        # 516f80 <bn_group_1024_value+0xe0>
+  165a15:	kmovb  %r11d,%k7
+  1669c0:	mov    %r12,%r10
+  1672f6:	vmovupd %ymm3,(%rsp)
+  167387:	vmovupd (%rsp),%ymm3
+  16791d:	vmovq  %r9,%xmm0
+  16795d:	vmovupd %ymm3,(%rsp)
+  1687c3:	vpmadd52huq 0xa0(%rcx),%ymm2,%ymm8
+  169758:	adc    %r12b,%r12b
+  16a799:	mov    (%rcx),%rdx
+  16b72b:	shl    $0x5,%r9
+  16c58b:	vpmuludq -0x80(%rsi),%ymm10,%ymm0
+  16c59b:	vpmuludq %ymm10,%ymm1,%ymm1
+  16c5a7:	vpmuludq %ymm10,%ymm2,%ymm2
+  16c67c:	vpaddq 0x20(%rbx),%ymm7,%ymm7
+  16c982:	vmovd  %eax,%xmm12
+  16c9e0:	vmovd  %eax,%xmm13
+  16ca18:	addr32 add %rax,%r11
+  16ca1c:	addr32 mov %rdx,%rax
+  16ca74:	vmovd  %eax,%xmm12
+  16cadc:	addr32 mov %rax,%r12
+  16d340:	vpaddq %ymm0,%ymm1,%ymm1
+  16de28:	vpermd %ymm0,%ymm5,%ymm0
+  16de38:	dec    %eax
+  16de93:	vpbroadcastd %xmm4,%ymm4
+  16de9c:	vpcmpeqd %ymm4,%ymm0,%ymm0
+  16dea4:	vpcmpeqd %ymm4,%ymm1,%ymm1
+  16deb4:	vpcmpeqd %ymm4,%ymm2,%ymm2
+  16e04c:	vextracti128 $0x1,%ymm4,%xmm5
+  16e056:	vpermd %ymm5,%ymm7,%ymm5
+  16e564:	adcx   %rcx,%r9
+  16e573:	adcx   %rax,%r10
+  16e582:	adcx   %rcx,%r11
+  16e5b7:	adox   %r8,%r8
+  16e5c3:	adox   %rbp,%rcx
+  16e5e1:	adox   %rax,%r10
+  16e9d5:	mov    -0x30(%rax),%r15
+  16f0ba:	inc    %rcx
+  16f597:	mov    %r8,%rdx
+  16f90a:	ds mulx 0x20(%rsi),%rax,%r12
+  16f966:	inc    %rcx
+  170083:	mov    %rbx,%rsi
+  170aab:	je     170a49 <from_words52+0x109>
+  171238:	subl   $0x1,-0x80(%rbp)
+  1714df:	mov    %r15,%rcx
+  171a1d:	pclmullqlqdq %xmm1,%xmm0
+  171a2b:	pclmullqlqdq %xmm3,%xmm2
+  171a31:	pclmullqlqdq %xmm5,%xmm4
+  171b47:	rex.RXB
+  171b48:	rex.RX sub %r14b,(%rdx)
+  171b4c:	insl   (%dx),(%rdi)
+  171b4f:	rex.WRB jne 171bbe <bn_mul_mont+0x1e>
+  171b54:	jo     171bc2 <bn_mul_mont+0x22>
+  171b64:	ss pop %rdi
+  171b66:	ss xor $0x2c,%al
+  171b6f:	rex.WRXB
+  171b70:	rex.RXB
+  171b71:	rex.B
+  171b72:	rex.WRB push %r11
+  171b80:	(bad)
+  171b8a:	insl   (%dx),(%rdi)
+  171b8b:	(bad)
+  171b8c:	outsl  %fs:(%rsi),(%dx)
+  171b90:	(bad)
+  171b93:	ds add %dl,0x1f0f2e66(%rax)
+  171eb7:	mov    (%rsi),%rax
+  172938:	adox   %r15,%r11
+  172abb:	rex.WRB outsl (%rsi),(%dx)
+  172abd:	outsb  (%rsi),(%dx)
+  172ac0:	outsl  (%rsi),(%dx)
+  172ac1:	insl   (%dx),(%rdi)
+  172ac2:	gs jb  172b3e <bn_mulx4x_mont+0x59e>
+  172ac8:	insb   (%dx),(%rdi)
+  172adb:	ss pop %rdi
+  172ae6:	rex.WRXB
+  172ae7:	rex.RXB
+  172ae8:	rex.B
+  172b03:	outsl  %fs:(%rsi),(%dx)
+  172b0a:	ds add %dl,0x66001f0f(%rax)
+  1734e0:	movdqa (%r12),%xmm4
+  173edf:	add    %r13,%r11
+  174947:	adcx   %rax,%r11
+  175550:	jrcxz  175580 <bn_sqrx8x_internal+0x620>
+  175621:	adox   %r10,%r9
+  1760aa:	call   ef0a0 <memset@plt>
+  1769e7:	xor    0x0(%rbp,%rsi,8),%edx
+  177057:	loop   177040 <Camellia_cbc_encrypt+0x60>
+  177142:	pushf
+  177143:	cld
+  177150:	popf
+  177274:	pushf
+  177275:	cld
+  177283:	popf
+  1772b2:	rex.XB (bad)
+  1772b5:	gs insb (%dx),(%rdi)
+  1772b7:	insb   (%dx),(%rdi)
+  177347:	nopw   0x0(%rax,%rax,1)
+  177bab:	sub    (%rdx,%rcx,4),%r10d
+  1784ab:	jne    178480 <CAST_ofb64_encrypt+0xc0>
+  1785e4:	setle  %al
+  178f5d:	punpckhdq %xmm3,%xmm2
+  178f85:	punpckhdq %xmm3,%xmm2
+  178faf:	punpckhdq %xmm3,%xmm2
+  178fcb:	movdqa %xmm2,%xmm1
+  179b70:	movdqa %xmm7,-0x10(%rcx)
+  179fbb:	punpckhqdq %xmm10,%xmm9
+  179fc0:	punpckhqdq %xmm7,%xmm11
+  17a7f8:	vpunpckldq %xmm9,%xmm8,%xmm14
+  17a7fd:	vpunpckldq %xmm11,%xmm10,%xmm15
+  17a802:	vpunpckhdq %xmm9,%xmm8,%xmm8
+  17a807:	vpunpckhdq %xmm11,%xmm10,%xmm10
+  17a80c:	vpunpcklqdq %xmm15,%xmm14,%xmm9
+  17a811:	vpunpckhqdq %xmm15,%xmm14,%xmm14
+  17a816:	vpunpcklqdq %xmm10,%xmm8,%xmm11
+  17a81b:	vpunpckhqdq %xmm10,%xmm8,%xmm8
+  17a84b:	vpunpckldq %xmm1,%xmm0,%xmm10
+  17a853:	vpunpckhdq %xmm1,%xmm0,%xmm0
+  17a85b:	vpunpcklqdq %xmm15,%xmm10,%xmm1
+  17a860:	vpunpckhqdq %xmm15,%xmm10,%xmm10
+  17abf1:	vbroadcasti128 0x3a0286(%rip),%ymm11        # 51ae80 <CAST_S_table0+0x5c0>
+  17abfa:	vbroadcasti128 (%rcx),%ymm3
+  17abff:	vbroadcasti128 0x10(%rcx),%ymm15
+  17b067:	vperm2i128 $0x20,%ymm1,%ymm9,%ymm15
+  17b06d:	vperm2i128 $0x31,%ymm1,%ymm9,%ymm1
+  17b073:	vperm2i128 $0x20,%ymm10,%ymm14,%ymm9
+  17b55b:	vpxor  0xa0(%rsi),%ymm13,%ymm13
+  17b7ec:	vprold $0x10,%zmm3,%zmm3
+  17b7ff:	vprold $0xc,%zmm1,%zmm1
+  17b812:	vprold $0x8,%zmm3,%zmm3
+  17bbf5:	vextracti128 $0x1,%ymm0,%xmm4
+  17bbfb:	vextracti128 $0x1,%ymm1,%xmm5
+  17be00:	vpbroadcastd (%r10),%zmm0
+  17be06:	vpbroadcastd 0x4(%r10),%zmm1
+  17c198:	vshufi32x4 $0x44,%zmm5,%zmm1,%zmm19
+  17c19f:	vshufi32x4 $0xee,%zmm5,%zmm1,%zmm5
+  17c1a6:	vshufi32x4 $0x44,%zmm2,%zmm18,%zmm1
+  17c44d:	cmp    $0x80,%rdx
+  17d09f:	push   %r13
+  17d412:	idiv   %r14d
+  17da35:	data16 cs nopw 0x0(%rax,%rax,1)
+  17e3f9:	pop    %rbp
+  17ec41:	add    $0x10,%rsp
+  17f50e:	call   3ebf50 <OPENSSL_sk_num>
+  17fe91:	mov    %rsp,%rbp
+  1807b7:	xor    %r8d,%r8d
+  181217:	mov    $0x4,%edi
+  181ca1:	call   18d250 <ossl_cmp_pkisi_get_status>
+  182708:	test   %rax,%rax
+  183195:	lea    0x398ca4(%rip),%rdx        # 51be40 <__func__.69>
+  183c06:	pop    %rbx
+  184546:	test   %rsi,%rsi
+  184e70:	xor    %eax,%eax
+  185798:	add    $0x10,%rsp
+  186088:	xor    %edi,%edi
+  186a7a:	xor    %r14d,%r14d
+  187478:	mov    $0x3a,%edi
+  187c78:	nopl   0x0(%rax,%rax,1)
+  188645:	lea    0x393d54(%rip),%rdx        # 51c3a0 <__func__.23>
+  18903e:	call   3eb930 <OPENSSL_sk_push>
+  189a4a:	xor    %edx,%edx
+  18a2d2:	mov    0x8(%rbx),%rax
+  18ab85:	jmp    10db40 <ASN1_item_d2i_bio_ex>
+  18b5c0:	test   %rdi,%rdi
+  18c013:	mov    %r12,%rdi
+  18c9b0:	call   188580 <OSSL_CMP_MSG_get_bodytype>
+  18d3f9:	cmp    $0x1,%r12d
+  18d858:	bts    %ebx,%eax
+  18dcf7:	jmp    2abe60 <OSSL_trace_set_channel>
+  18e6bf:	push   %r14
+  18eff1:	xor    %edi,%edi
+  18f95b:	jne    18f843 <check_msg_all_certs+0x23>
+  1903a6:	mov    0xb0(%rbx),%rdi
+  190e0f:	xor    %ecx,%ecx
+  191741:	mov    -0x34(%rbp),%ecx
+  1921f5:	lea    -0x88(%rbp),%rsi
+  192d70:	call   231230 <ERR_new>
+  1939ac:	xor    %eax,%eax
+  194396:	mov    %r14d,%esi
+  194c50:	mov    $0x1dd,%esi
+  195634:	lea    -0x78(%rbp),%rdx
+  1960ed:	pop    %r14
+  196b09:	mov    %rax,%r12
+  197453:	jne    197488 <CMS_ReceiptRequest_get0_values+0x48>
+  197e89:	mov    %rax,%rdi
+  198767:	test   %rcx,%rcx
+  199161:	lea    -0x190(%rbp),%rdi
+  199c0b:	je     199bd0 <ossl_cms_RecipientInfo_kemri_init+0xb0>
+  19a4d6:	mov    %rax,%rcx
+  19a93f:	andq   $0xffffffffffffffdf,0x10(%rax)
+  19ad8d:	movq   $0x0,(%rdx)
+  19b691:	call   3ebf50 <OPENSSL_sk_num>
+  19bf27:	lea    -0x50(%rbp),%rsi
+  19ca71:	call   25aa90 <EVP_CIPHER_free>
+  19d579:	mov    $0x11f,%esi
+  19def5:	mov    0x40(%rdi),%rax
+  19e94a:	mov    %rax,%rsi
+  19f3fb:	mov    -0x84(%rbp),%edx
+  19fe16:	call   260180 <EVP_MD_is_a>
+  1a0a00:	call   139840 <BIO_method_type>
+  1a13b5:	mov    %r9,-0x70(%rbp)
+  1a1ee7:	and    $0xffffffbe,%r9d
+  1a27f6:	je     1a2863 <CMS_decrypt+0x153>
+  1a307d:	call   1395f0 <BIO_free>
+  1a3915:	call   3ebf70 <OPENSSL_sk_value>
+  1a3e60:	movsbq (%rsi),%rdx
+  1a41d0:	movzbl (%rbx),%esi
+  1a4c1f:	xor    %r15d,%r15d
+  1a573f:	jne    1a554e <def_load_bio+0xbce>
+  1a6187:	xor    %edx,%edx
+  1a6a2d:	call   1395f0 <BIO_free>
+  1a7422:	lea    -0x779(%rip),%rsi        # 1a6cb0 <do_init_module_list_lock_ossl_>
+  1a7ec9:	call   293c30 <OSSL_LIB_CTX_get_conf_diagnostics>
+  1a8892:	nopl   (%rax)
+  1a91d4:	call   1a87b0 <OSSL_CRMF_POPO_it>
+  1a9a40:	test   %rsi,%rsi
+  1aa1c0:	xor    %edi,%edi
+  1aab38:	mov    %r10,-0xb8(%rbp)
+  1ab52a:	mov    $0x38,%edi
+  1abf49:	xor    %edx,%edx
+  1aca3a:	test   %eax,%eax
+  1ad3e8:	movzbl 0x1(%rbx),%eax
+  1adda6:	mov    %r13,%rdi
+  1ae6e5:	jmp    1ae57c <SCT_print+0x21c>
+  1aef61:	xor    %edx,%edx
+  1af90c:	xor    %ecx,%ecx
+  1b026c:	movzbl %sil,%esi
+  1b0c19:	lea    0x4(%r14),%r8
+  1b153b:	mov    %r10b,-0x1(%rax)
+  1b16e0:	shlb   %cl,-0x50(%rbp)
+  1b16e3:	shlb   %cl,-0x4f(%rbp)
+  1b16e6:	shlb   %cl,-0x4e(%rbp)
+  1b1e5f:	call   ef6e0 <__stack_chk_fail@plt>
+  1b282e:	xchg   %ax,%ax
+  1b319c:	xor    0x500(%rax,%rdi,4),%ecx
+  1b3b91:	and    $0x3f,%edx
+  1b4596:	mov    %r9d,%edi
+  1b4fba:	mov    %ebx,%edx
+  1b58a0:	movq   (%r14),%xmm1
+  1b620c:	xor    %r10d,%r10d
+  1b6bb6:	mov    %r15d,%edi
+  1b74f6:	shr    $0x1a,%edx
+  1b7e00:	shl    %cl,%esi
+  1b86b0:	xor    %ecx,%ecx
+  1b86ef:	psrlw  $0x4,%xmm2
+  1b870e:	psrlw  $0x2,%xmm1
+  1b8728:	psrlw  $0x1,%xmm1
+  1b87fe:	packuswb %xmm1,%xmm0
+  1b8f99:	movzbl %sil,%esi
+  1b9890:	mov    $0x1000,%esi
+  1ba1f6:	mov    %rdi,%r15
+  1bab3c:	mov    %rdi,%rdx
+  1bb441:	cmp    $0x2710,%eax
+  1bbe0f:	sete   %al
+  1bc710:	test   %rdi,%rdi
+  1bd0f9:	mov    %r12,%rdi
+  1bdaba:	add    $0x8,%rsp
+  1be3aa:	call   ef720 <__isoc23_strtol@plt>
+  1becb3:	mov    0x98(%r13),%r12
+  1bf540:	pop    %r12
+  1bfec8:	mov    %edx,%r13d
+  1c07dd:	pop    %r13
+  1c10d6:	xor    %esi,%esi
+  1c19c0:	mov    0x8(%rdi),%rdi
+  1c22e8:	jmp    1c228e <dsa_sign_setup.isra.0+0x8e>
+  1c2cd7:	mov    $0x96,%esi
+  1c3599:	mov    %r14,%rcx
+  1c3e1b:	mov    $0xffffffff,%r12d
+  1c4727:	xor    %esi,%esi
+  1c507d:	lea    0x35aeac(%rip),%rdx        # 51ff30 <__func__.2>
+  1c5a2b:	mulq   -0x48(%rbp)
+  1c5d04:	tzcnt  %edx,%ecx
+  1c5d84:	tzcnt  %esi,%ecx
+  1c5e5f:	psubq  0x30(%rdi),%xmm2
+  1c5e78:	psubq  0x20(%rdi),%xmm0
+  1c5edc:	shufpd $0x1,%xmm1,%xmm1
+  1c5ee9:	shufpd $0x1,%xmm2,%xmm3
+  1c5efe:	shufpd $0x1,%xmm5,%xmm2
+  1c65a6:	call   1c5240 <ossl_gf_mul>
+  1c72e7:	movdqu 0xc8(%rbx),%xmm5
+  1c7e7d:	call   1cc120 <gf_sub>
+  1c8ad0:	mov    %rax,%rcx
+  1c96b5:	mov    -0x218(%rbp),%rax
+  1ca3c5:	movdqa 0xb0(%rsi),%xmm0
+  1ca54e:	andb   $0xfc,-0x60(%rbp)
+  1cb0be:	xor    %ecx,%ecx
+  1cbb20:	push   %rbp
+  1cc4e2:	and    $0x1,%eax
+  1cd008:	mov    %rdx,%r15
+  1cd945:	movabs $0xc000000000000001,%rsi
+  1ce2a0:	xor    %edx,%edx
+  1ced12:	mov    -0x58(%rbp),%r12
+  1cf7c0:	mov    0x28(%r12),%eax
+  1d017f:	mov    %rdx,%rax
+  1d0c5d:	sar    $0x15,%r13
+  1d16bb:	mov    %rbx,%r10
+  1d22ce:	mov    %r14,%rdi
+  1d2de8:	xor    %edi,%edi
+  1d3947:	mov    %rbx,%rsi
+  1d451d:	add    %r11,%r8
+  1d5259:	imul   $0x9fb67,%rax,%r9
+  1d5f91:	mov    %rsp,%rbp
+  1d6cec:	mov    %r14,%rdx
+  1d7b6a:	mov    $0x40,%esi
+  1d8229:	addb   $0x1,(%rbx)
+  1d8526:	mov    %rbx,%rdi
+  1d8df8:	call   156b40 <BN_num_bits>
+  1d96e8:	mov    %r14,%rdx
+  1d9fe0:	mov    $0x1,%ebx
+  1da8d4:	call   1e36e0 <EC_GROUP_order_bits>
+  1db20b:	nopl   0x0(%rax,%rax,1)
+  1dbb6a:	call   1e36e0 <EC_GROUP_order_bits>
+  1dc5c8:	mov    %rax,0x10(%r15)
+  1dd0b6:	cs nopw 0x0(%rax,%rax,1)
+  1ddb84:	mov    0x18(%r12),%rdi
+  1de55f:	xor    %edx,%edx
+  1dee1a:	mov    %rax,%r15
+  1df7c0:	jmp    1df738 <ossl_ec_key_dup+0x158>
+  1e0135:	xor    %r14d,%r14d
+  1e0c32:	jle    1e0e90 <ossl_ec_curve_nid_from_params+0x420>
+  1e1594:	je     1e15d5 <EC_KEY_copy+0x145>
+  1e1ebc:	mov    $0x230,%esi
+  1e279c:	xor    %ebx,%ebx
+  1e300c:	mov    (%rcx),%rax
+  1e38f0:	mov    $0x233,%esi
+  1e42a4:	je     1e42b8 <EC_GROUP_set_generator+0x38>
+  1e4c06:	jmp    *%rcx
+  1e5595:	je     1e55f0 <EC_POINTs_mul+0x70>
+  1e5e47:	ret
+  1e69f5:	xor    %esi,%esi
+  1e73d0:	call   231230 <ERR_new>
+  1e7f78:	jae    1e800f <ossl_ec_wNAF_mul+0xa5f>
+  1e8a4c:	mov    $0x36a,%esi
+  1e93b3:	cmp    $0xfffffffe,%r8d
+  1e9d2e:	mov    $0x10,%edi
+  1ea6a9:	lea    0x347cf0(%rip),%rdx        # 5323a0 <__func__.0>
+  1eb0b3:	xor    %edi,%edi
+  1ebadd:	call   ef780 <memcmp@plt>
+  1ebdf0:	cltd
+  1ebdf1:	idiv   %r8d
+  1ec4d2:	rep stos %rax,(%rdi)
+  1ecec0:	movq   $0x0,0x80(%rbx)
+  1ed7bc:	nopl   0x0(%rax)
+  1ee114:	xor    %r9d,%r9d
+  1eeb22:	add    $0x100,%rax
+  1ef5cf:	mov    %r14,%rax
+  1f0059:	add    %rcx,%rax
+  1f0b00:	mul    %rdi
+  1f15de:	add    %rax,%rsi
+  1f21af:	add    %rax,%rsi
+  1f2daa:	mov    %rdx,%rdi
+  1f38e1:	pand   %xmm14,%xmm0
+  1f45e7:	mov    %rdx,%rax
+  1f512f:	mov    %rax,%r11
+  1f5cf8:	mov    %rcx,%r9
+  1f678c:	mov    %rbx,%rsi
+  1f67ad:	shll   $1,-0x448(%rbp)
+  1f6c60:	btr    $0x3f,%r10
+  1f7175:	add    %rax,%r8
+  1f7a81:	mov    %r15,0x8(%rdi)
+  1f876e:	pop    %r14
+  1f900c:	btr    $0x3f,%r9
+  1f9302:	sub    -0x370(%rbp),%r8
+  1f9bac:	btr    $0x3f,%rdi
+  1f9e88:	mov    %r11,-0xb8(%rbp)
+  1fa885:	mov    %rcx,%r10
+  1fb484:	movdqa -0x260(%rbp),%xmm2
+  1fc114:	mov    %rsi,0x20(%rbx)
+  1fce82:	mov    %rbx,-0x1e0(%rbp)
+  1fdc29:	mov    %r11,-0x2b8(%rbp)
+  1fe9a6:	mov    -0x2c8(%rbp),%rsi
+  1ff71c:	mov    $0x20,%esi
+  1ffb6e:	shll   $1,-0x688(%rbp)
+  200338:	mov    0x10(%rsi),%rax
+  200d44:	shr    $0x8,%rbx
+  2017d9:	and    %r11,%rcx
+  202576:	add    $0x448,%rsp
+  202f6f:	cqto
+  2033a2:	add    $0xffffffffffffff00,%rax
+  20418c:	pxor   %xmm2,%xmm4
+  204dea:	pand   %xmm2,%xmm15
+  205a47:	or     %rsi,%rcx
+  2065b1:	mov    %r12,%rax
+  2071e1:	mov    %rax,-0x70(%rbp)
+  207a3f:	shll   $1,-0x3d0(%rbp)
+  207e2e:	mov    0x10(%rsi),%rax
+  20877b:	mul    %r13
+  208e6d:	cqto
+  20901e:	call   14da90 <BN_CTX_free>
+  209696:	adcq   $0x0,-0x158(%rbp)
+  2096a5:	adcq   $0x0,-0x148(%rbp)
+  2096b4:	adcq   $0x0,-0x138(%rbp)
+  209d53:	movaps %xmm1,-0x110(%rbp)
+  20a9cf:	mov    %rax,-0x548(%rbp)
+  20b864:	sbb    %rdi,%r11
+  20c586:	lea    0x1(%r12),%ebx
+  20d3ba:	movdqa %xmm3,%xmm11
+  20e13a:	mov    -0x70(%rbp),%r8
+  20ece7:	call   20a8c0 <point_add>
+  20f969:	mov    $0x42,%esi
+  2103d6:	sub    (%rsi),%r8
+  210d6e:	adcx   %rcx,%r10
+  2117ae:	shlx   %r14,%r8,%rbp
+  2117b6:	shrx   %r14,%r8,%rcx
+  21182c:	shlx   %r14,%r9,%rcx
+  211837:	shrx   %r14,%r9,%rbp
+  2118b9:	shlx   %r14,%r10,%rcx
+  2118c4:	shrx   %r14,%r10,%rbp
+  211f0b:	vpermd %ymm1,%ymm2,%ymm1
+  212371:	mov    %r12,%rax
+  212862:	jne,pt 212880 <ecp_nistz256_point_add+0x340>
+  2130a4:	movdqa %xmm4,%xmm0
+  2139a8:	jne,pt 2139e0 <ecp_nistz256_point_addx+0x340>
+  213d00:	movdqa %xmm4,%xmm2
+  214930:	movq   $0x0,-0x68(%rbp)
+  2154b9:	call   211260 <ecp_nistz256_mul_mont>
+  2160a5:	jne    215fc0 <ecp_nistz256_points_mul+0xa50>
+  216be8:	xor    %ecx,%ecx
+  2176a7:	call   231230 <ERR_new>
+  21804c:	mov    %eax,0x70(%r13)
+  2189d5:	mov    %r15,%rdi
+  219342:	pop    %rbx
+  219c1c:	call   *%r13
+  21a5c4:	push   %r15
+  21af34:	test   %eax,%eax
+  21b823:	call   231750 <ERR_set_error>
+  21c1eb:	ret
+  21ca1e:	leave
+  21d2ce:	push   %r12
+  21db57:	pop    %r12
+  21e4c2:	mulx   %r14,%rax,%rbx
+  21e6d5:	outsw  (%rsi),(%dx)
+  21e6e6:	rex.WRXB
+  21e6e8:	rex.B
+  21e70e:	rex
+  21ee06:	cs nopw 0x0(%rax,%rax,1)
+  21f7c4:	sub    $0xa8,%rsp
+  220280:	call   21ff60 <OSSL_DECODER_from_bio>
+  220b7c:	xor    %ecx,%ecx
+  22158a:	je     2215b8 <OSSL_DECODER_gettable_params+0x38>
+  221e34:	xor    %edi,%edi
+  222901:	lea    0x465f8(%rip),%rsi        # 268f00 <EVP_KEYMGMT_free>
+  2233dd:	lea    0x33870c(%rip),%rdx        # 55baf0 <__func__.4>
+  223ec0:	call   231230 <ERR_new>
+  2247d9:	pop    %rbp
+  225255:	mov    %r14,%rdi
+  225b30:	mov    %rsi,0x18(%r8)
+  2265e0:	test   %rax,%rax
+  226fdd:	xor    %edx,%edx
+  227b43:	movdqu 0x60(%rbx),%xmm0
+  228581:	mov    %rsp,%rbp
+  228e8a:	xor    %edi,%edi
+  2298e0:	mov    %rcx,0x457ca1(%rip)        # 681588 <engine_list_tail>
+  22a296:	je     22a153 <openssl_ciphers+0x103>
+  22ac80:	pop    %r14
+  22b611:	mov    %rsp,%rbp
+  22bf1f:	xor    %edi,%edi
+  22c897:	mov    $0x1,%eax
+  22d2d8:	pop    %r12
+  22ded0:	mov    0x100(%rax,%rdx,8),%rcx
+  22eb6b:	cmp    %edi,%ecx
+  22f7c0:	test   %rbx,%rbx
+  230421:	call   2991d0 <CRYPTO_free>
+  230ed1:	nopl   0x0(%rax)
+  231a9c:	mov    %edx,0x380(%rbx)
+  2324c8:	xor    %edi,%edi
+  2330e6:	mov    %rsp,%rbp
+  233af4:	xor    %edx,%edx
+  2345ed:	pop    %rbx
+  234fc0:	test   %r14,%r14
+  235988:	mov    0x20(%rbx),%rdi
+  2363f2:	add    $0x18,%rsp
+  236cf6:	jle    236d50 <enc_write+0x1c0>
+  237588:	jle    2375b0 <md_gets+0x60>
+  237dff:	mov    %rax,%rdi
+  238916:	call   2549f0 <EVP_rc2_ecb>
+  2394a8:	nopl   0x0(%rax,%rax,1)
+  239e7d:	lea    0x32278c(%rip),%rdx        # 55c610 <__func__.18>
+  23a17e:	testl  $0xfffffffd,(%rbx)
+  23a7fc:	nopl   0x0(%rax)
+  23afdb:	pop    %rbx
+  23b84d:	mov    %rax,0x20(%rbx)
+  23c178:	mov    0x30(%rbx),%rax
+  23ca98:	pop    %r14
+  23d3fe:	je     23d538 <fix_ec_paramgen_curve_nid+0x1e8>
+  23de10:	je     23de25 <fix_hkdf_mode+0x275>
+  23e843:	mov    0x8(%r12),%rsi
+  23f322:	lea    0x3c9d17(%rip),%rdx        # 609040 <str_value_map.13>
+  23fd35:	jmp    23fc36 <fix_md+0x196>
+  2407c3:	cmp    $0x1,%ecx
+  241374:	cmp    $0xfffffffe,%eax
+  241d1a:	nopw   0x0(%rax,%rax,1)
+  2426dc:	ret
+  24326d:	xor    %edx,%edx
+  243ba7:	xor    %edx,%edx
+  244685:	xor    %edi,%edi
+  244fc9:	mov    %rcx,-0x78(%rbp)
+  245689:	addb   $0x1,-0x1(%rdx,%rax,1)
+  2459c8:	add    $0x28,%rbx
+  24640c:	mov    %rbx,%rax
+  246e46:	mov    -0x58(%rbp),%rdi
+  24780d:	push   %r12
+  24830f:	ret
+  248e4e:	movups %xmm0,0x1c4(%r15)
+  249b56:	mov    %rax,-0x6f0(%rbp)
+  24a7dc:	pop    %r14
+  24b387:	je     24b510 <aesni_cbc_hmac_sha256_cipher+0x780>
+  24b9c8:	movw   $0x0,-0x2(%rdi,%rdx,1)
+  24bfe4:	movl   $0x80,-0x578(%rbp)
+  24cd7c:	jne    24cffc <tls1_1_multi_block_encrypt+0x14ec>
+  24d873:	cmp    %r12,-0x38(%rbp)
+  24e150:	jmp    24e019 <aria_gcm_ctrl+0x69>
+  24eba5:	sub    0x128(%rcx),%eax
+  24f5cb:	mov    %rsi,%r14
+  24fee5:	lea    (%rsi,%rax,1),%r14
+  250782:	jbe    2507b8 <camellia_init_key+0x88>
+  2510a7:	mov    %ebx,%r12d
+  251b67:	jne    251c20 <chacha20_poly1305_tls_cipher+0x340>
+  2525e7:	mov    %rsi,-0x58(%rbp)
+  252f31:	mov    %rsp,%rbp
+  253836:	test   %eax,%eax
+  254221:	mov    %rsp,%rbp
+  254af0:	mov    %rdx,%rbx
+  2555cc:	cmp    %rdx,%rcx
+  255e85:	pop    %rbx
+  256a11:	jne    256a00 <OSSL_EC_curve_nid2name+0x20>
+  257337:	jg     2574c0 <EVP_EncodeUpdate+0x1d0>
+  257c60:	jne    257bf0 <alg_module_init+0x50>
+  2585fa:	js     2586c0 <EVP_EncryptUpdate+0xe0>
+  259084:	mov    $0x4a7,%esi
+  259c34:	lea    0x2a0e5b(%rip),%rsi        # 4faa96 <_fini+0x1c7b2>
+  25a845:	mov    (%rdx),%rax
+  25b227:	xor    %eax,%eax
+  25bd78:	movq   $0x0,(%r14)
+  25c770:	cmpq   $0x0,0x120(%r13)
+  25d110:	movzbl %dil,%edi
+  25dcfa:	movq   $0x0,-0xc8(%rbp)
+  25e670:	cmove  %rdx,%rax
+  25f1e1:	mov    %rax,-0x8(%rbp)
+  25fba0:	mov    -0x90(%rbp),%rax
+  260517:	je     260520 <EVP_MD_meth_set_init+0x10>
+  260ed0:	lea    0x2886aa(%rip),%rsi        # 4e9581 <_fini+0xb29d>
+  261a37:	lea    -0xb0(%rbp),%rdi
+  26249b:	mov    $0x50,%esi
+  262ea7:	je     262eb0 <EVP_PKEY_get0_provider+0x10>
+  2638f6:	cs nopw 0x0(%rax,%rax,1)
+  264151:	mov    -0x90(%rbp),%rax
+  2649c2:	mov    %r15d,(%r12)
+  2653fd:	nopl   (%rax)
+  265e38:	movdqu -0x50(%rbp),%xmm0
+  266800:	lock addl $0x1,0x20(%rdi)
+  26714c:	nopl   0x0(%rax)
+  267bc3:	je     267bd8 <EVP_PKEY_auth_decapsulate_init+0x18>
+  2684da:	pop    %r12
+  268e51:	mov    -0x8(%rbp),%rsi
+  269857:	mov    %rdx,%r14
+  26a11a:	mov    %rax,%rdi
+  26aba5:	je     26a8a3 <do_sigver_init+0xc3>
+  26b6c5:	mov    -0x10(%rbp),%r8
+  26c1ac:	xor    %r10d,%r10d
+  26cc20:	mov    0x70(%rcx),%rax
+  26d698:	lea    0x2f07b1(%rip),%rdx        # 55de50 <__func__.0>
+  26dfe7:	mov    %rbx,%rdx
+  26ea09:	mov    %rsi,(%r11,%rdx,1)
+  26f490:	xor    %r15d,%r15d
+  26fd0b:	mov    %rax,-0x20(%rbp)
+  270678:	xor    %r8d,%r8d
+  270f3e:	movaps %xmm0,-0x70(%rbp)
+  271938:	call   228760 <ENGINE_finish>
+  272296:	movq   $0x0,-0xa0(%rbp)
+  272dcd:	mov    $0x87,%edx
+  2737cd:	xor    %r8d,%r8d
+  274132:	xor    %edx,%edx
+  274b19:	mov    %rax,-0x28(%rbp)
+  2754cc:	call   25aad0 <EVP_CIPHER_CTX_reset>
+  275f88:	cmp    $0xffffffff,%eax
+  2769e9:	jmp    *%rdx
+  277336:	leave
+  277c64:	xor    %eax,%eax
+  2787ce:	xchg   %ax,%ax
+  2791fa:	pop    %rbp
+  279b22:	call   231360 <ERR_set_debug>
+  27a6a3:	xor    %r9d,%r9d
+  27b247:	ret
+  27bc1e:	jmp    27b920 <EVP_PKEY_CTX_md>
+  27c491:	mov    %rax,-0x8(%rbp)
+  27cdea:	cmp    %al,%dl
+  27da55:	mov    %rdi,%rbx
+  27e4fb:	xor    %edx,%edx
+  27ef34:	lea    0x26aa58(%rip),%rdi        # 4e9993 <_fini+0xb6af>
+  27f8c0:	ret
+  2800b7:	setl   %dl
+  280151:	nopl   0x0(%rax)
+  28098b:	call   1576a0 <BN_dup>
+  281351:	pop    %r14
+  282004:	sub    %r10d,%eax
+  282c24:	mov    0x30(%rbx),%r12d
+  2836d0:	xor    %edx,%edx
+  2840eb:	movups %xmm0,0x40(%rbx)
+  284aac:	prefetcht0 (%rsi)
+  28512c:	subq   $0x1,0x48(%rbx)
+  2854fa:	movaps %xmm1,-0x130(%rbp)
+  285e78:	je     286270 <hpke_do_middle+0x590>
+  286a3c:	xor    %edi,%edi
+  28749a:	test   %r15,%r15
+  287f7d:	lea    0x2d69ac(%rip),%rdx        # 55e930 <__func__.3>
+  288591:	pextrw $0x0,%xmm0,%edi
+  2885ad:	pextrw $0x1,%xmm0,%edi
+  2889fc:	mov    $0x437,%esi
+  289712:	mov    %r10,-0xd8(%rbp)
+  28a157:	lea    -0x100(%rbp),%rcx
+  28ab8c:	xor    %eax,%eax
+  28b5a8:	call   231230 <ERR_new>
+  28c07c:	lea    0x25ddc7(%rip),%rdi        # 4e9e4a <_fini+0xbb66>
+  28cb86:	mov    $0x67,%esi
+  28d5e8:	je     28d628 <OSSL_HTTP_exchange+0x88>
+  28e064:	xor    %esi,%esi
+  28ea46:	je     28ea50 <OSSL_parse_url+0x80>
+  28f574:	mov    %rdi,-0x70(%rbp)
+  28fe86:	xor    %rdx,%rcx
+  2907e7:	nopw   0x0(%rax,%rax,1)
+  29110f:	shl    $0x9,%edx
+  29198f:	cs nopw 0x0(%rax,%rax,1)
+  2920a0:	shrl   $1,0x3c(%rbx)
+  292246:	add    $0x18,%rsp
+  2929dd:	push   %r12
+  29338f:	test   %rax,%rax
+  293c64:	push   %rbx
+  29449e:	pop    %rbp
+  294e7d:	xor    %edi,%edi
+  2957c3:	mov    %rax,%rbx
+  2960eb:	mov    %esi,%r12d
+  296b00:	call   ef6e0 <__stack_chk_fail@plt>
+  297406:	mov    $0x1,%eax
+  297e60:	movl   $0x1,0x3e9e6a(%rip)        # 681cd4 <ossl_init_load_ssl_strings_ossl_ret_>
+  29899a:	mov    0x3e939f(%rip),%rax        # 681d40 <glob_tevent_reg>
+  29925e:	test   %rax,%rax
+  299b08:	mov    $0x167,%edx
+  29a196:	bsr    %rdi,%rdi
+  29a5ff:	mov    %rsp,%rbp
+  29af59:	pop    %rbp
+  29b768:	mov    $0x1,%eax
+  29c133:	xor    %edi,%edi
+  29c9d1:	cmp    %rax,%rdx
+  29d2ae:	mov    $0x1,%eax
+  29dbe1:	lea    0x24cc29(%rip),%rdi        # 4ea811 <_fini+0xc52d>
+  29e4e3:	test   %eax,%eax
+  29ee26:	add    $0x1,%r15d
+  29f6e6:	xor    %r8d,%r8d
+  29fec6:	cvtsi2sdl -0x4(%rbp),%xmm0
+  2a00a1:	mov    %rsp,%rbp
+  2a0b49:	test   %rdi,%rdi
+  2a0dbb:	addsd  %xmm1,%xmm1
+  2a1599:	nopl   0x0(%rax)
+  2a16cc:	cvtsi2sdl (%rdx),%xmm0
+  2a19a8:	addsd  %xmm1,%xmm1
+  2a2022:	movq   $0x0,0x20(%rdi)
+  2a293e:	call   231360 <ERR_set_debug>
+  2a33fc:	call   13efa0 <BIO_printf>
+  2a399b:	notb   (%rdx)
+  2a39a6:	notb   0x1(%rdx)
+  2a39b3:	notb   0x2(%rdx)
+  2a3da6:	pop    %rbx
+  2a47d5:	data16 cs nopw 0x0(%rax,%rax,1)
+  2a5046:	cmpb   $0x0,0x1(%rbx)
+  2a5ae4:	mov    %rbx,%rdi
+  2a6561:	lea    0x2443ef(%rip),%rdi        # 4ea957 <_fini+0xc673>
+  2a6f5d:	lea    -0x1364(%rip),%rsi        # 2a5c00 <ossl_provider_child_cb_free>
+  2a78c2:	mov    %rbx,0x28(%r12)
+  2a8201:	test   %rbx,%rbx
+  2a8bfd:	jle    2a8c68 <ossl_provider_doall_activated+0x288>
+  2a94c0:	mov    -0x38(%rbp),%eax
+  2a9dc8:	movq   %rsi,%xmm1
+  2aa1b0:	xorb   $0x1,(%r8)
+  2aa870:	mov    (%r8),%edi
+  2ab217:	je     2ab403 <ossl_rcu_read_lock+0x443>
+  2abbf0:	mov    %esi,%eax
+  2ac084:	rdtsc
+  2ac09d:	cpuid
+  2ac0f9:	cpuid
+  2ac10a:	cpuid
+  2ac126:	movzbq %cl,%r10
+  2ac280:	xgetbv
+  2ac3ad:	rdtsc
+  2ac3b8:	clflush (%r10)
+  2ac3d0:	rdtsc
+  2ac3dd:	clflush (%r10)
+  2ac41d:	clflush (%r10)
+  2ac484:	rdrand %r10
+  2ac4f4:	rdseed %r10
+  2ac4f8:	jb     2ac510 <OPENSSL_ia32_rdseed_bytes+0x30>
+  2acd86:	mov    -0x4(%r12,%rax,1),%edx
+  2ad694:	or     %eax,%r11d
+  2adfa0:	call   2addc0 <ossl_md5_sha1_init>
+  2ae911:	mov    %r10,(%r8)
+  2af1ef:	xor    %r10d,%r10d
+  2afacb:	pop    %r15
+  2b04b8:	xor    $0x7fe001,%r8d
+  2b0e25:	add    $0x2,%r10
+  2b181e:	movups %xmm1,0x40(%r12)
+  2b21c6:	and    $0x1fff,%esi
+  2b2a57:	xor    %r8d,%r8d
+  2b345f:	mov    %rbx,%rdi
+  2b4089:	add    $0x2,%rdi
+  2b4b3b:	mov    %rcx,-0x178(%rbp)
+  2b532e:	pmulhuw %xmm5,%xmm2
+  2b5332:	pmullw %xmm5,%xmm0
+  2b5379:	pmuludq %xmm4,%xmm2
+  2b5382:	pmuludq %xmm4,%xmm1
+  2b5386:	pmuludq %xmm4,%xmm9
+  2b53d8:	pmullw %xmm7,%xmm1
+  2b53dc:	psubw  %xmm1,%xmm0
+  2b53e4:	paddw  %xmm6,%xmm2
+  2b53f0:	psraw  $0xf,%xmm1
+  2b5401:	psubw  %xmm1,%xmm3
+  2b5405:	paddw  %xmm1,%xmm2
+  2b540d:	paddw  %xmm7,%xmm3
+  2b5423:	psraw  $0xf,%xmm1
+  2b543a:	psraw  $0xf,%xmm0
+  2b568a:	sar    $0xf,%r9w
+  2b5ba4:	pmullw %xmm9,%xmm0
+  2b5ba9:	psubw  %xmm0,%xmm11
+  2b60f1:	jbe    2b64d0 <scalar_mult+0x410>
+  2b61cf:	pmulhuw %xmm9,%xmm11
+  2b61d4:	pmulhuw %xmm2,%xmm10
+  2b6acb:	psubb  %xmm0,%xmm3
+  2b6b0b:	pshufd $0x0,%xmm6,%xmm6
+  2b770f:	punpckldq %xmm0,%xmm9
+  2b80e1:	psubb  %xmm0,%xmm7
+  2b8300:	movaps %xmm7,-0x2f0(%rbp)
+  2b90ee:	movlhps %xmm11,%xmm2
+  2b9104:	movlhps %xmm6,%xmm11
+  2b9135:	movlhps %xmm10,%xmm4
+  2b9173:	punpckhqdq %xmm9,%xmm12
+  2b9c07:	mov    $0xf,%edi
+  2ba717:	paddd  %xmm4,%xmm0
+  2bae7b:	packuswb %xmm9,%xmm8
+  2bae89:	packuswb %xmm13,%xmm14
+  2baeb9:	psllw  $0x7,%xmm14
+  2bb08c:	psllw  $0x4,%xmm8
+  2bb1a8:	psllw  $0x5,%xmm8
+  2bb670:	punpcklwd -0x620(%rbp),%xmm4
+  2bc2bf:	shl    $0x9,%rdx
+  2bcba1:	je     2bcc40 <ossl_ml_kem_parse_private_key+0x220>
+  2bd763:	mov    %r9,%rdi
+  2be31b:	mov    $0x800,%esi
+  2be99a:	vpsllq $0x1,%xmm16,%xmm16
+  2be9b4:	vporq  %xmm2,%xmm16,%xmm16
+  2be9e7:	vpclmulhqhqdq %ymm4,%ymm3,%ymm0
+  2be9f3:	vpclmulhqlqdq %ymm4,%ymm3,%ymm2
+  2be9f9:	vpclmullqhqdq %ymm4,%ymm3,%ymm3
+  2bea25:	vpclmulhqlqdq %ymm3,%ymm2,%ymm1
+  2bea41:	vpclmullqhqdq %ymm3,%ymm2,%ymm3
+  2bea5a:	vinserti64x2 $0x1,%xmm16,%ymm3,%ymm4
+  2bea67:	vpclmulhqhqdq %ymm3,%ymm4,%ymm0
+  2bea73:	vpclmulhqlqdq %ymm3,%ymm4,%ymm2
+  2bea79:	vpclmullqhqdq %ymm3,%ymm4,%ymm4
+  2beada:	vinserti64x4 $0x1,%ymm5,%zmm4,%zmm4
+  2beae1:	vshufi64x2 $0x0,%zmm4,%zmm4,%zmm3
+  2beaee:	vpclmulhqhqdq %zmm3,%zmm4,%zmm0
+  2beb75:	vshufi64x2 $0x0,%zmm4,%zmm4,%zmm3
+  2bed54:	vshufi64x2 $0x0,%zmm9,%zmm9,%zmm9
+  2bf11a:	vmovdqu64 %zmm10,0x40(%rsp)
+  2bf489:	vextracti64x4 $0x1,%zmm6,%ymm1
+  2bf4a3:	vextracti64x4 $0x1,%zmm8,%ymm9
+  2bf9a3:	vextracti64x4 $0x1,%zmm6,%ymm1
+  2bfee6:	vinserti64x2 $0x2,0x150(%rsi),%zmm15,%zmm15
+  2c023b:	vpxorq %zmm12,%zmm7,%zmm7
+  2c04e5:	vinserti64x2 $0x2,0x150(%rsi),%zmm15,%zmm15
+  2c1297:	vmovdqa64 %zmm0,0x140(%rsp)
+  2c23a5:	vpclmullqlqdq %zmm15,%zmm5,%zmm10
+  2c3449:	vmovdqu64 0x130(%rdi),%ymm15
+  2c37b3:	kmovw  (%r12,%r10,2),%k1
+  2c38b4:	kmovw  (%r12,%r11,2),%k1
+  2c39ba:	vbroadcastf64x2 (%rdi),%zmm6
+  2c39d8:	vbroadcastf64x2 0x10(%rdi),%zmm6
+  2c39f7:	vbroadcastf64x2 0x20(%rdi),%zmm6
+  2c4455:	vaesenc %zmm30,%zmm3,%zmm3
+  2c549d:	vpxorq %xmm31,%xmm3,%xmm3
+  2c64e4:	vpternlogq $0x96,%xmm0,%xmm5,%xmm14
+  2c7548:	vmovdqu64 0x80(%rsp,%rbx,1),%zmm1
+  2c85c4:	vmovdqu64 0x80(%rsp,%rbx,1),%zmm1
+  2c9665:	vpternlogq $0x96,%zmm5,%zmm19,%zmm31
+  2ca6cd:	vbroadcastf64x2 0x30(%rdi),%zmm31
+  2cb704:	vmovdqu64 0x110(%rsi),%zmm1
+  2cc75d:	vmovdqa64 0x380(%rsp),%zmm8
+  2cd7c8:	vmovdqa64 0x3c0(%rsp),%zmm22
+  2ce850:	lea    0x292069(%rip),%r10        # 5608c0 <byte64_len_to_mask_table>
+  2cf8fd:	add    $0xf,%r10d
+  2d0934:	vpslldq $0x4,%xmm14,%xmm14
+  2d198e:	vpclmulhqhqdq %zmm1,%zmm8,%zmm17
+  2d29f4:	vpxorq %zmm30,%zmm0,%zmm0
+  2d3a87:	vpxorq %xmm4,%xmm3,%xmm4
+  2d4b09:	vaesenc %zmm31,%zmm3,%zmm3
+  2d5b73:	vpternlogq $0x96,%zmm20,%zmm15,%zmm10
+  2d6bb5:	vaesenc %zmm31,%zmm0,%zmm0
+  2d7c14:	vpclmullqhqdq %zmm1,%zmm19,%zmm31
+  2d8c84:	sub    $0xc0,%r8
+  2d9d14:	vpclmullqhqdq %zmm1,%zmm8,%zmm20
+  2dad14:	vaesenc %xmm15,%xmm3,%xmm3
+  2dbd41:	vpclmullqlqdq %xmm4,%xmm20,%xmm5
+  2dcda0:	vbroadcastf64x2 0xa0(%rdi),%zmm15
+  2dde39:	vpternlogq $0x96,%zmm5,%zmm7,%zmm19
+  2ddf73:	kmovw  (%r12,%r10,2),%k1
+  2dee94:	vpaddd %zmm5,%zmm0,%zmm3
+  2dfed7:	or     %r8,%r8
+  2e0f28:	vextracti64x4 $0x1,%zmm0,%ymm30
+  2e1f86:	vaesenc %zmm31,%zmm3,%zmm3
+  2e2ff5:	vpshufb %zmm29,%zmm0,%zmm0
+  2e408c:	vpclmulhqlqdq %zmm1,%zmm21,%zmm4
+  2e5130:	vpxorq %zmm3,%zmm25,%zmm25
+  2e6129:	sub    $0x40,%rax
+  2e717e:	jl     2e7297 <ossl_aes_gcm_encrypt_avx512+0x23b77>
+  2e81dc:	sub    $0x10,%r8
+  2e9263:	vaesenc %zmm31,%zmm3,%zmm3
+  2ea2f3:	vpclmulhqhqdq %zmm12,%zmm13,%zmm6
+  2eb343:	vpxorq %zmm5,%zmm4,%zmm4
+  2ec388:	vmovdqu64 0x200(%rsp),%zmm1
+  2ed3f2:	vmovdqa64 0x273384(%rip),%zmm5        # 560780 <ddq_add_4444>
+  2ee477:	vpslldq $0x8,%zmm30,%zmm5
+  2ef4eb:	vpxorq %zmm30,%zmm5,%zmm5
+  2f056b:	vpxorq 0x300(%rsp),%zmm14,%zmm8
+  2f15bc:	vaesenc %zmm30,%zmm0,%zmm0
+  2f260f:	vextracti64x4 $0x1,%zmm0,%ymm30
+  2f366d:	vmovdqu64 0x140(%rsi),%ymm1
+  2f46d6:	movq   $0x0,(%rdx)
+  2f573f:	vpaddd 0x26af69(%rip),%xmm2,%xmm0        # 5606b0 <ONE>
+  2f672c:	vpxorq %xmm4,%xmm3,%xmm4
+  2f7761:	vmovdqa64 0x268e55(%rip),%xmm20        # 5605c0 <POLY2>
+  2f87e7:	vpshufb %zmm29,%zmm3,%zmm3
+  2f981f:	vmovdqa64 0x267017(%rip),%zmm27        # 560840 <ddq_addbe_4444>
+  2fa8b5:	vpternlogq $0x96,%zmm16,%zmm11,%zmm10
+  2fb8e6:	vaesenc %zmm30,%zmm0,%zmm0
+  2fc91a:	vpshufb %zmm29,%zmm2,%zmm2
+  2fd993:	vaesenc %zmm30,%zmm3,%zmm3
+  2fe9fe:	kmovq  (%r10,%rax,8),%k1
+  2ffa76:	vaesenclast %zmm30,%zmm4,%zmm4
+  300b0c:	vaesenc %zmm30,%zmm3,%zmm3
+  301b32:	vaesenc %zmm30,%zmm0,%zmm0
+  302b79:	vpslldq $0x4,%xmm14,%xmm14
+  303bd4:	vpclmullqhqdq %xmm4,%xmm1,%xmm14
+  304c40:	vpxorq %zmm30,%zmm4,%zmm4
+  305cb0:	vpclmullqhqdq %zmm18,%zmm22,%zmm15
+  306d26:	vpxorq %xmm13,%xmm7,%xmm7
+  307d65:	vpaddd %zmm28,%zmm2,%zmm0
+  308dc4:	vmovdqa64 0x2579b2(%rip),%zmm5        # 560780 <ddq_add_4444>
+  309e3b:	vpclmullqlqdq %zmm1,%zmm19,%zmm22
+  30aeaf:	vpxorq %zmm30,%zmm0,%zmm0
+  30bf33:	vaesenc %zmm30,%zmm3,%zmm3
+  30cf91:	vpclmulhqhqdq %zmm18,%zmm22,%zmm12
+  30dfbc:	vpxorq 0x300(%rsp),%zmm14,%zmm8
+  30f029:	vaesenc %zmm31,%zmm0,%zmm0
+  310083:	jmp    3100c9 <ossl_aes_gcm_encrypt_avx512+0x4c9a9>
+  3110f6:	mov    %r9,%r10
+  312112:	vbroadcastf64x2 0xb0(%rdi),%zmm15
+  31312a:	vpslldq $0x4,%xmm14,%xmm14
+  31415d:	vmovdqu64 0x130(%rsi),%ymm20
+  3151be:	vmovdqa64 0x24b3f8(%rip),%xmm20        # 5605c0 <POLY2>
+  3161a7:	vaesenc %zmm6,%zmm12,%zmm12
+  317262:	vpternlogq $0x96,%zmm15,%zmm26,%zmm10
+  31828e:	vpclmullqhqdq %zmm1,%zmm17,%zmm31
+  3192e8:	vpternlogq $0x96,%zmm20,%zmm15,%zmm10
+  31a355:	vaesenclast %zmm30,%zmm3,%zmm3
+  31b3e1:	vaesenc %zmm31,%zmm3,%zmm3
+  31c488:	cmp    $0xf0,%r15b
+  31d4b3:	vpclmullqhqdq %zmm1,%zmm8,%zmm11
+  31e4f6:	vpclmulhqhqdq %zmm1,%zmm8,%zmm14
+  31f55e:	vmovdqu8 %zmm0,(%r10,%r11,1)
+  3205d5:	vaesenc %zmm31,%zmm4,%zmm4
+  321659:	vpclmulhqhqdq %zmm1,%zmm8,%zmm14
+  3226d4:	vextracti64x4 $0x1,%zmm3,%ymm31
+  323737:	vmovdqa64 0x23ce7f(%rip),%xmm16        # 5605c0 <POLY2>
+  324799:	vpxorq %zmm19,%zmm3,%zmm3
+  325802:	vbroadcastf64x2 0x60(%rdi),%zmm30
+  326899:	vpclmulhqhqdq %zmm1,%zmm20,%zmm17
+  327950:	vmovdqu64 0x238c66(%rip),%zmm10        # 5605c0 <POLY2>
+  328954:	vpclmulhqlqdq %zmm1,%zmm8,%zmm10
+  3299b2:	vmovdqu64 0x130(%rsi),%ymm1
+  32aa21:	vpxorq %zmm5,%zmm4,%zmm4
+  32ba9c:	vpxorq %xmm30,%xmm0,%xmm0
+  32caea:	vextracti32x4 $0x1,%ymm3,%xmm19
+  32daee:	vaesenc %zmm15,%zmm0,%zmm0
+  32eb35:	vaesenc %zmm15,%zmm4,%zmm4
+  32fbad:	vpclmulhqhqdq %zmm20,%zmm6,%zmm0
+  330bf2:	vaesenc %zmm6,%zmm10,%zmm10
+  331ca2:	vpshufb %zmm29,%zmm17,%zmm0
+  332ccf:	vpxorq %zmm26,%zmm4,%zmm4
+  333d2a:	vpternlogq $0x96,%zmm12,%zmm14,%zmm24
+  334d90:	vbroadcastf64x2 0xa0(%rdi),%zmm30
+  335e0c:	vpclmullqlqdq %zmm18,%zmm22,%zmm13
+  336ea1:	vpsrldq $0x4,%xmm5,%xmm5
+  337eea:	vpclmulhqlqdq %ymm1,%ymm17,%ymm4
+  338f25:	cmp    $0x10,%r8
+  339f89:	vpsrldq $0x8,%zmm30,%zmm4
+  33afed:	vmovdqu64 0xf0(%rsi),%zmm1
+  33c067:	vaesenc %zmm30,%zmm5,%zmm5
+  33d0e3:	vpternlogq $0x96,%zmm20,%zmm15,%zmm10
+  33e13e:	vpternlogq $0x96,%zmm19,%zmm13,%zmm7
+  33f1a1:	vaesenc %zmm31,%zmm3,%zmm3
+  3401fe:	vmovdqu64 0x2c0(%rsp),%zmm18
+  341284:	vpxorq %xmm30,%xmm0,%xmm0
+  3422f8:	vbroadcastf64x2 0x20(%rdi),%zmm30
+  343360:	jmp    347d8e <ossl_aes_gcm_decrypt_avx512+0x31f6e>
+  3443ae:	vpxorq %xmm30,%xmm0,%xmm0
+  345402:	vpclmullqhqdq %zmm18,%zmm22,%zmm15
+  346467:	vpshufb %xmm29,%xmm5,%xmm5
+  3474f8:	vpclmullqlqdq %zmm1,%zmm21,%zmm3
+  348501:	vpxorq %zmm19,%zmm3,%zmm3
+  34951b:	vpxorq %zmm15,%zmm0,%zmm15
+  34a56a:	vaesenc %zmm15,%zmm0,%zmm0
+  34b5d9:	vaesenc %zmm15,%zmm0,%zmm0
+  34c60d:	vpclmullqhqdq %zmm3,%zmm5,%zmm5
+  34d6b5:	je     352a1a <ossl_aes_gcm_decrypt_avx512+0x3cbfa>
+  34e6c7:	vpshufb %zmm29,%zmm0,%zmm0
+  34f733:	vaesenclast %zmm30,%zmm3,%zmm3
+  350797:	vaesenc %zmm31,%zmm3,%zmm3
+  351804:	vextracti32x4 $0x1,%zmm5,%xmm2
+  352881:	vpshufb %zmm29,%zmm19,%zmm19
+  3538d3:	jmp    3538eb <ossl_aes_gcm_decrypt_avx512+0x3dacb>
+  354910:	jae    354920 <ossl_aes_gcm_decrypt_avx512+0x3eb00>
+  355979:	vaesenc %zmm30,%zmm0,%zmm0
+  3569c9:	vbroadcastf64x2 0x30(%rdi),%zmm31
+  357a42:	vpclmullqlqdq %xmm4,%xmm1,%xmm5
+  358ad0:	vbroadcastf64x2 0x50(%rdi),%zmm31
+  359b04:	vmovdqu64 0x200(%rsp),%zmm1
+  35ab75:	vpternlogq $0x96,%zmm16,%zmm11,%zmm10
+  35bbd5:	vmovdqa64 0x5c0(%rsp),%zmm22
+  35cc45:	vextracti32x4 $0x1,%ymm3,%xmm31
+  35dcae:	vbroadcastf64x2 (%rdi),%zmm30
+  35ed55:	cmp    $0xf,%r10d
+  35fd6c:	vbroadcastf64x2 0x10(%rdi),%zmm31
+  360dc8:	vmovdqu8 %zmm19,%zmm19{%k1}{z}
+  361e24:	vaesenc %zmm31,%zmm0,%zmm0
+  362e90:	vpxorq %zmm30,%zmm4,%zmm4
+  363efd:	vmovdqu64 0x70(%rsi),%zmm1
+  364ee9:	vpclmullqhqdq %zmm20,%zmm6,%zmm19
+  365f11:	vpxorq %zmm15,%zmm0,%zmm0
+  366f6b:	vpaddd 0x1f978b(%rip),%zmm2,%zmm0        # 560700 <ddq_add_1234>
+  367fda:	vextracti32x4 $0x1,%ymm3,%xmm19
+  368713:	vpaddb %xmm2,%xmm1,%xmm10
+  368717:	vpaddb %xmm2,%xmm10,%xmm11
+  36871b:	vpaddb %xmm2,%xmm11,%xmm12
+  368db1:	nop
+  36924d:	vxorps 0x10(%rsp),%xmm7,%xmm7
+  369264:	vxorps %xmm14,%xmm8,%xmm8
+  3692a5:	vxorps %xmm7,%xmm14,%xmm14
+  3698d4:	mov    %rcx,-0x70(%rbp)
+  36a27f:	call   *%r12
+  36ac4b:	mov    %r14,%rsi
+  36b626:	movzbl %dil,%edi
+  36bf6d:	mov    0x10(%rbp),%eax
+  36c894:	mov    %r12,%rsi
+  36d163:	lea    0xe(%r14),%eax
+  36daa3:	sub    $0x38,%rsp
+  36e435:	movzbl -0x4b(%rbp),%edx
+  36ede1:	lea    (%rax,%rdx,1),%rdi
+  36f830:	xor    %dl,0x48(%r12)
+  370300:	mov    %rdx,-0x10(%r14)
+  370d90:	je     370c78 <CRYPTO_gcm128_encrypt_ctr32+0x338>
+  371810:	mov    %eax,%ecx
+  371915:	movzbq 0xf(%rdi),%r8
+  371d4e:	movzbq (%rsp,%rbx,1),%r12
+  371d87:	movzwq (%r11,%r12,2),%r12
+  371dd2:	movzwq (%r11,%r13,2),%r13
+  371e20:	movzwq (%r11,%r12,2),%r12
+  37213b:	shr    $0x8,%r9
+  37227d:	pclmulhqhqdq %xmm2,%xmm1
+  372338:	pclmulhqhqdq %xmm2,%xmm1
+  3723d1:	pclmulhqhqdq %xmm2,%xmm1
+  3725fd:	pclmullqhqdq %xmm7,%xmm12
+  3726ab:	pclmullqhqdq %xmm7,%xmm8
+  37277f:	pclmullqhqdq %xmm7,%xmm4
+  372d2a:	jne    372c00 <gcm_init_avx+0x60>
+  373853:	lea    (%rax,%rax,1),%edi
+  3740f9:	shl    $0x4,%ecx
+  374733:	bsr    %rsi,%rsi
+  374b0b:	mov    %dl,0x7(%r12)
+  374c43:	bsr    %rsi,%rsi
+  375511:	xor    %eax,%eax
+  375e7e:	je     375de8 <ossl_siv128_decrypt+0x28>
+  3767dc:	mov    -0x48(%rbp),%r11
+  377251:	movups %xmm0,-0x10(%r14)
+  377d2e:	jne    377ce8 <OBJ_NAME_new_index+0xa8>
+  378662:	lea    (%rdx,%rdx,2),%edx
+  379098:	lea    -0x30(%rbp),%rcx
+  379ab3:	call   162760 <BN_add_word>
+  37a427:	xor    %edi,%edi
+  37ae38:	leave
+  37b6e0:	push   %rbp
+  37c05e:	xor    %ecx,%ecx
+  37c862:	xor    %edi,%edi
+  37d1d1:	mov    %rsp,%rbp
+  37dab4:	pop    %rbx
+  37e45b:	call   37dd10 <ocsp_match_issuerid>
+  37ecc4:	xor    %edi,%edi
+  37f472:	push   $0x0
+  37fc47:	call   223570 <OSSL_ENCODER_CTX_get_num_encoders>
+  380620:	mov    %r8,%r13
+  380f61:	mov    %rax,-0x4a0(%rbp)
+  3819dc:	call   2ac2d0 <OPENSSL_cleanse>
+  382423:	nopl   0x0(%rax,%rax,1)
+  382e6d:	mov    %eax,%edx
+  38388b:	mov    %rsi,%rcx
+  3841a0:	cmove  %rax,%rcx
+  384bd1:	je     384c1b <PEM_write_bio_PrivateKey_ex+0xcb>
+  385430:	call   231230 <ERR_new>
+  385edf:	mov    %r15d,%edx
+  3869ad:	mov    %r13,%rdi
+  387448:	mov    $0x9,%edi
+  387e46:	xor    %eax,%eax
+  38876a:	mov    %rax,%rsi
+  38908d:	mov    %r15,%rcx
+  38997d:	je     3897c7 <PKCS12_create_ex2+0xf7>
+  38a3e0:	movslq -0x2c(%rbp),%rsi
+  38addb:	nopl   0x0(%rax,%rax,1)
+  38b7f6:	mov    %rax,%rdi
+  38c1f7:	mov    0x8(%rax),%rsi
+  38cd08:	mov    0x8(%rax),%rcx
+  38d80c:	mov    $0x21d,%esi
+  38e2d2:	jmp    38e283 <PKCS8_set0_pbe_ex+0x73>
+  38eb61:	lea    0x16544b(%rip),%rdi        # 4f3fb3 <_fini+0x15ccf>
+  38f420:	push   %rbp
+  38fcc9:	mov    -0x8(%rbp),%rdx
+  390582:	call   231230 <ERR_new>
+  390f7c:	jmp    390c8a <PKCS7_dataInit+0xda>
+  391b90:	lea    0x162719(%rip),%r12        # 4f42b0 <_fini+0x15fcc>
+  3926ee:	mov    (%rax),%rdi
+  3931c9:	mov    %rax,%rsi
+  393b70:	pop    %r15
+  3943c9:	mov    %r12,-0x28(%rbp)
+  394cfd:	nopl   (%rax)
+  395688:	call   38f890 <PKCS7_new_ex>
+  39605d:	call   3ebf70 <OPENSSL_sk_value>
+  396a68:	mov    %rbx,0x8(%rdi)
+  39753c:	vmovdqa %xmm0,(%r11)
+  39804c:	vpermq $0x2,%ymm2,%ymm9
+  39845e:	vporq  %zmm10,%zmm9,%zmm9
+  3984ca:	vporq  %zmm30,%zmm6,%zmm6
+  398eec:	nopw   0x0(%rax,%rax,1)
+  399a7f:	insb   (%dx),(%rdi)
+  399abc:	.byte 0
+  399c5f:	sub    %r9,%r10
+  39a5ac:	nopl   0x0(%rax)
+  39aead:	pop    %rbp
+  39b7ef:	test   %eax,%eax
+  39bf74:	negq   0x10(%r13)
+  39c1b5:	call   295950 <ossl_ctype_check>
+  39cba9:	mov    $0x172,%esi
+  39d4e2:	mov    %rdx,-0x48(%rbp)
+  39de6c:	je     39deb0 <ossl_property_value+0xb0>
+  39e75e:	xor    %ecx,%ecx
+  39f154:	push   %r15
+  39fa53:	mov    %r14,%rdi
+  3a0273:	cmpq   $0x0,0x8(%rax)
+  3a0b2c:	mov    %r8,-0x28(%rbp)
+  3a1441:	jb     3a1468 <ossl_rand_pool_add_end+0x38>
+  3a1505:	divq   0x8(%rdi)
+  3a1ddd:	test   %rax,%rax
+  3a2712:	mov    $0x0,%edx
+  3a2fe1:	or     %rdx,%rax
+  3a39d2:	jmp    3a3980 <RC2_ofb64_encrypt+0x80>
+  3a3bcf:	pinsrw $0x1,(%rdi,%rax,4),%xmm0
+  3a3c09:	pinsrw $0x1,(%rdi,%rbx,4),%xmm1
+  3a3c43:	pinsrw $0x2,(%rdi,%rax,4),%xmm0
+  3a426e:	xor    %r11d,%r12d
+  3a4b7f:	mov    %edx,(%rdi,%r10,4)
+  3a5253:	movsxd 0x61(%rax),%ebp
+  3a526a:	outsw  (%rsi),(%dx)
+  3a5419:	mov    %r12d,%eax
+  3a5bd1:	add    -0x34(%rbp),%r15d
+  3a63a6:	xor    %esi,%ecx
+  3a6bfb:	mov    %ecx,%esi
+  3a7513:	jne    3a7540 <rsa_pub_decode+0x60>
+  3a7e7e:	lea    -0x50(%rbp),%rdi
+  3a884e:	cmp    $0x390,%eax
+  3a91c8:	test   %rax,%rax
+  3a9bde:	mov    %rdx,%rdi
+  3aa580:	push   %rbp
+  3ab000:	jmp    3b8be0 <ossl_rsa_sp800_56b_check_public>
+  3ab99b:	je     3abc16 <ossl_rsa_multiprime_derive+0x6a6>
+  3ac3be:	movq   $0x0,-0x78(%rbp)
+  3acea8:	call   156fa0 <BN_clear_free>
+  3ad7e0:	test   %rsi,%rsi
+  3ae0ce:	mov    -0x38(%rbp),%r15
+  3aead5:	mov    -0xb0(%rbp),%rax
+  3af589:	movups %xmm0,-0x48(%rbp)
+  3afe4e:	mov    %rax,-0xb8(%rbp)
+  3b08a3:	je     3b08d2 <RSA_padding_check_PKCS1_OAEP_mgf1+0x2c2>
+  3b12b8:	test   %rax,%rax
+  3b1d47:	movslq %edx,%rdi
+  3b28af:	add    $0x48,%rsp
+  3b331a:	mov    %rbx,%rcx
+  3b3d25:	sub    $0x1,%esi
+  3b4606:	call   ef6e0 <__stack_chk_fail@plt>
+  3b5083:	jmp    3b4fef <pkey_rsa_ctrl+0x27f>
+  3b5ac7:	call   26f7c0 <EVP_PKEY_get0_RSA>
+  3b6486:	mov    $0x4,%edi
+  3b6eb4:	mov    -0x40(%rbp),%rdx
+  3b6f26:	xorb   $0x1,(%rsi)
+  3b77b0:	add    $0x10,%rbx
+  3b816a:	mov    (%r12),%rax
+  3b89fb:	setne  %al
+  3b93aa:	pop    %rbx
+  3b9ca0:	mov    $0xffffffff,%ebx
+  3ba67d:	movzbl %dl,%edx
+  3bb153:	movzbl %dil,%r12d
+  3bbb85:	movzbl %r10b,%r11d
+  3bc619:	movzbl %dh,%ebx
+  3bca95:	notq   -0x5c(%rdi)
+  3bca99:	notq   -0x54(%rdi)
+  3bca9d:	notq   -0x24(%rdi)
+  3bd013:	movdqa %xmm12,%xmm7
+  3bdccd:	movdqa %xmm14,%xmm6
+  3be93c:	movdqa %xmm10,%xmm6
+  3bf5ab:	por    %xmm9,%xmm8
+  3bfe57:	vpinsrd $0x1,(%r10),%xmm0,%xmm0
+  3bfe61:	vpinsrd $0x1,(%r11),%xmm2,%xmm2
+  3bfe80:	vpinsrd $0x1,-0x3c(%r10),%xmm1,%xmm1
+  3bfe99:	vpandn %xmm13,%xmm11,%xmm7
+  3bff03:	vpandn %xmm12,%xmm10,%xmm7
+  3bff6d:	vpandn %xmm11,%xmm14,%xmm7
+  3c01de:	vpaddd %xmm15,%xmm11,%xmm11
+  3c0e50:	vpor   %xmm7,%xmm12,%xmm12
+  3c1a7e:	vpxor  %xmm11,%xmm13,%xmm6
+  3c26bf:	vpinsrd $0x1,-0xc(%r14),%xmm13,%xmm13
+  3c32ed:	vpor   %ymm8,%ymm7,%ymm7
+  3c3ee7:	vpaddd %ymm15,%ymm1,%ymm1
+  3c48a7:	mov    %r13d,%ecx
+  3c5159:	xor    0x30(%rsp),%r14d
+  3c5a9a:	add    %esi,%eax
+  3c6248:	mov    %eax,(%r8)
+  3c6a55:	and    %ecx,%esi
+  3c7263:	vpxor  %ymm8,%ymm5,%ymm5
+  3c7c7e:	and    %edi,%ecx
+  3c85d5:	xor    %edx,%ebx
+  3c8a56:	rex.W
+  3c8a63:	outsb  (%rsi),(%dx)
+  3c8ee3:	mov    -0x18(%rbp),%rdx
+  3c99c6:	pandn  %xmm9,%xmm0
+  3ca5c2:	pxor   %xmm7,%xmm1
+  3cb167:	movdqa %xmm11,%xmm4
+  3cbd43:	sha256rnds2 %xmm0,%xmm13,%xmm12
+  3cc970:	vpslld $0x1e,%xmm11,%xmm1
+  3cd5d0:	vpxor  %xmm1,%xmm4,%xmm7
+  3ce1c4:	vpxor  %xmm2,%xmm7,%xmm7
+  3cede1:	vmovd  0x20(%r13),%xmm1
+  3cfa65:	vmovdqu -0x40(%rax),%ymm0
+  3d0655:	vpsrld $0x12,%ymm5,%ymm1
+  3d0f7b:	ror    $0x2,%r14d
+  3d1828:	xor    %edi,%edx
+  3d21ec:	ror    $0xe,%r13d
+  3d2aae:	mov    %r14d,%r9d
+  3d3404:	xor    %r9d,%edi
+  3d3d4c:	vpslld $0xe,%ymm4,%ymm5
+  3d4826:	lea    (%rbx,%r12,1),%ebx
+  3d523b:	shl    $0x6,%rdx
+  3d5bb2:	ret
+  3d6494:	mov    %r9,%r13
+  3d6d61:	add    %r14,%rdx
+  3d7161:	vprotq $0x38,%xmm8,%xmm9
+  3d718c:	vprotq $0x7,%xmm9,%xmm10
+  3d71ab:	vprotq $0x3,%xmm7,%xmm11
+  3d7755:	ror    $0xe,%r13
+  3d805d:	vpaddq -0x20(%rbp),%xmm3,%xmm11
+  3d8ae8:	and    %r8,%r12
+  3d9511:	vpxor  %ymm10,%ymm11,%ymm11
+  3da09f:	lea    (%rax,%r12,1),%rax
+  3da898:	vsha512rnds2 %xmm0,%ymm11,%ymm12
+  3da8a3:	vsha512rnds2 %xmm0,%ymm12,%ymm11
+  3da8b8:	vsha512rnds2 %xmm0,%ymm11,%ymm12
+  3da8c8:	vsha512msg1 %xmm4,%ymm3
+  3da8ed:	vsha512msg1 %xmm5,%ymm4
+  3da919:	vsha512msg2 %ymm6,%ymm3
+  3da92e:	vsha512msg1 %xmm6,%ymm5
+  3da952:	vsha512msg2 %ymm3,%ymm4
+  3da98b:	vsha512msg2 %ymm4,%ymm5
+  3dac21:	vpermq $0x1b,%ymm4,%ymm8
+  3db65d:	cmp    %rsi,%rax
+  3db662:	xorq   $0xee,0x10(%rdi)
+  3dbf5c:	mov    %r12,%rdi
+  3dcaf2:	mov    %rbx,%rdi
+  3dd450:	je     3dd4f0 <ossl_slh_dsa_generate_key+0xd0>
+  3dddab:	add    $0x8,%ecx
+  3de8c2:	xor    %edx,%edx
+  3df1e9:	xor    %esi,%esi
+  3dfb53:	mov    0x0(%r13),%rax
+  3e0088:	pextrw $0x0,%xmm0,%esi
+  3e05ef:	pxor   %xmm1,%xmm1
+  3e0f71:	lea    0x11441b(%rip),%rdi        # 4f5393 <_fini+0x170af>
+  3e1a51:	je     3e1be0 <ossl_sm2_encrypt+0xb50>
+  3e25a3:	mov    $0xc0103,%esi
+  3e2fbd:	ret
+  3e39f0:	xor    %r12d,%r12d
+  3e3f1a:	vsm3msg1 %xmm2,%xmm9,%xmm8
+  3e3f2b:	vsm3msg2 %xmm1,%xmm9,%xmm8
+  3e3f34:	vsm3rnds2 $0x0,%xmm1,%xmm6,%xmm7
+  3e3f3e:	vsm3rnds2 $0x2,%xmm1,%xmm7,%xmm6
+  3e3f53:	vsm3msg1 %xmm3,%xmm9,%xmm8
+  3e3f64:	vsm3msg2 %xmm1,%xmm9,%xmm8
+  3e3f6d:	vsm3rnds2 $0x4,%xmm1,%xmm6,%xmm7
+  3e3f8c:	vsm3msg1 %xmm4,%xmm9,%xmm8
+  3e3f9d:	vsm3msg2 %xmm1,%xmm9,%xmm8
+  3e4458:	rol    $0xf,%r10d
+  3e4c63:	xor    %esi,%r12d
+  3e54be:	xor    -0x54(%rbp),%r15d
+  3e5ce3:	mov    %r11d,%r9d
+  3e6521:	xor    -0x60(%rbp),%edx
+  3e6de6:	and    $0xfffffffffffffff8,%rsi
+  3e6f62:	vsm4key4 %xmm1,%xmm0,%xmm0
+  3e6f73:	vsm4key4 %xmm1,%xmm0,%xmm0
+  3e6f85:	vsm4key4 %xmm1,%xmm0,%xmm0
+  3e7015:	vsm4rnds4 (%r10),%xmm0,%xmm0
+  3e701a:	vsm4rnds4 0x10(%r10),%xmm0,%xmm0
+  3e7020:	vsm4rnds4 0x20(%r10),%xmm0,%xmm0
+  3e7753:	xor    %r12d,%r14d
+  3e7fd1:	mov    %r14d,%ecx
+  3e886b:	je     3e887c <srp_Calc_xy+0xdc>
+  3e912c:	je     3e8fff <SRP_Calc_x_ex+0xbf>
+  3e99bf:	cmp    $0x7fffffff,%rax
+  3ea2be:	xor    %edx,%edx
+  3eacb6:	mov    %r14,%rdx
+  3eb11f:	seto   %al
+  3eb122:	jno    3eb100 <OPENSSL_sk_insert+0xa0>
+  3eb5ed:	mov    %fs:0x28,%rax
+  3ebef7:	jle    3ebf23 <OPENSSL_sk_pop_free+0x63>
+  3ec975:	lea    0x108c47(%rip),%r13        # 4f55c3 <_fini+0x172df>
+  3ed3ec:	nopl   0x0(%rax)
+  3edcee:	xor    %edi,%edi
+  3ee5bc:	mov    %rbx,-0x18(%rbp)
+  3ef08c:	call   231360 <ERR_set_debug>
+  3efa78:	jmp    3ef93e <ossl_store_get0_loader_int+0x9e>
+  3f0635:	mov    %rbx,%rdi
+  3f0a90:	testl  $0xfffffffb,-0x90(%rbp)
+  3f11b0:	je     3f11ec <ossl_crypto_mutex_new+0x5c>
+  3f1a1b:	lea    0x103c89(%rip),%rsi        # 4f56ab <_fini+0x173c7>
+  3f2480:	push   %rbp
+  3f2d62:	lea    0x2b157(%rip),%rsi        # 41dec0 <X509V3_conf_free>
+  3f3631:	mov    %rsp,%rbp
+  3f3f7c:	call   419130 <i2v_GENERAL_NAME>
+  3f487a:	mov    0x8(%r12),%rdi
+  3f529c:	je     3f5877 <TS_RESP_create_response+0xb37>
+  3f5e50:	cmp    0x10(%rbx),%rax
+  3f6708:	ret
+  3f70d8:	mov    %r8,%rdi
+  3f7b64:	xor    %edi,%edi
+  3f84c6:	add    $0x18,%rsp
+  3f8df0:	mov    0x8(%rbx),%rdi
+  3f978a:	mov    %r12,%rsi
+  3fa141:	call   231360 <ERR_set_debug>
+  3faa2f:	ret
+  3fb374:	test   %rax,%rax
+  3fbcee:	mov    %r8,(%rsp)
+  3fc6f6:	mov    %r14,%rsi
+  3fd131:	call   3ebf70 <OPENSSL_sk_value>
+  3fdba6:	mov    %rax,%rdi
+  3fe51c:	nopl   0x0(%rax)
+  3fee33:	je     3feea0 <by_store_ctrl+0x190>
+  3ff7d1:	call   3ebf50 <OPENSSL_sk_num>
+  4000e0:	mov    0x10(%rax),%rax
+  400aee:	mov    -0x50(%rbp),%rdi
+  40157a:	mov    %r13,%rdx
+  401fe1:	call   2322f0 <ERR_print_errors>
+  40297b:	ret
+  403342:	mov    %r13,%rdi
+  403cd4:	jmp    403d19 <i2r_TARGETING_INFORMATION+0xc9>
+  404713:	mov    (%rcx),%r12d
+  405007:	xor    %ecx,%ecx
+  405a63:	mov    %r12,%rdi
+  406390:	test   %rdi,%rdi
+  40680f:	subb   $0x1,-0x60(%rbp)
+  406dbd:	mov    %r15d,%esi
+  40730c:	subb   $0x1,-0x60(%rbp)
+  40788b:	mov    %r15,%rdi
+  40825a:	xor    %eax,%eax
+  408bc0:	mov    0x8(%rdi),%rax
+  4095f0:	lea    0x2234c9(%rip),%rax        # 62cac0 <local_it.6>
+  409f79:	jmp    12e890 <ASN1_item_free>
+  40a8ae:	mov    (%rcx),%eax
+  40b391:	mov    %rax,%rbx
+  40bd45:	call   13efa0 <BIO_printf>
+  40c65a:	call   13a8c0 <BIO_puts>
+  40cf7f:	je     40d0b0 <v3_generic_extension+0x180>
+  40d977:	xor    %edx,%edx
+  40de1c:	setl   %dl
+  40e2e1:	mov    %rsp,%rbp
+  40ebb4:	mov    %r14d,%esi
+  40f6b3:	push   0x10(%r15)
+  410053:	lea    0xe752c(%rip),%rsi        # 4f7586 <_fini+0x192a2>
+  410a58:	leave
+  4113bd:	pop    %r15
+  411d72:	jmp    411d2a <GENERAL_NAME_set1_X509_NAME+0x8a>
+  412666:	mov    -0x58(%rbp),%rdi
+  412fe5:	ret
+  4138c7:	mov    -0x38(%rbp),%rax
+  41436d:	je     414488 <nc_match+0x138>
+  414d3d:	js     414df8 <NAME_CONSTRAINTS_check_CN+0x168>
+  415820:	test   %rax,%rax
+  4161d0:	call   231360 <ERR_set_debug>
+  416b44:	je     416b66 <X509V3_EXT_print_fp+0x46>
+  417319:	jne    4172ef <check_purpose_ssl_client+0x1f>
+  417c05:	call   3ebf50 <OPENSSL_sk_num>
+  4186dd:	test   $0x2,%al
+  418f61:	je     419043 <copy_email+0x163>
+  4199b0:	mov    %ecx,%r12d
+  41a3e2:	xor    %edx,%edx
+  41ad34:	add    $0x28,%rsp
+  41b687:	jmp    13a8c0 <BIO_puts>
+  41c0e2:	call   13a8c0 <BIO_puts>
+  41caa4:	call   41b610 <OSSL_TIME_PERIOD_it>
+  41d3ea:	je     41d440 <equal_nocase+0xe0>
+  41dcee:	cmp    $0x2,%eax
+  41e52c:	pop    %r14
+  41ee42:	mov    %rax,%rcx
+  41f785:	xor    %ecx,%ecx
+  420025:	lea    (%r15,%r14,1),%edx
+  420873:	mov    0x70(%rax),%rax
+  42112c:	xor    %edx,%edx
+  4219c3:	pop    %r12
+  4221f3:	call   231750 <ERR_set_error>
+  422a71:	pop    %rbx
+  423361:	mov    $0x580006e,%edi
+  423c5b:	call   231750 <ERR_set_error>
+  424494:	nopl   0x0(%rax)
+  424d90:	mov    (%rdi),%rax
+  4257a7:	mov    $0x8000d,%esi
+  426090:	xor    %eax,%eax
+  42691d:	mov    %rax,%rdi
+  42716f:	lea    0xd20c7(%rip),%rax        # 4f923d <_fini+0x1af59>
+  427933:	mov    %rdi,%rbx
+  4282c4:	jmp    4281af <dane_match_cert.isra.0+0x3ff>
+  428d55:	xor    %ecx,%ecx
+  42968c:	movl   $0x15,0xb8(%rbx)
+  42a16d:	test   %eax,%eax
+  42ab55:	call   422350 <X509_NAME_cmp>
+  42b57b:	test   %rsi,%rsi
+  42be6b:	adcl   $0x0,-0x54(%rbp)
+  42bf8f:	je     42c7a0 <verify_chain+0xac0>
+  42cb24:	add    $0x1,%ebx
+  42cc0d:	adcl   $0x0,-0x54(%rbp)
+  42d71b:	jns    42d626 <x509_verify_x509+0xb6>
+  42e1df:	je     42e290 <X509_STORE_CTX_purpose_inherit+0xe0>
+  42ec10:	mov    0x28(%rdi),%rax
+  42f5aa:	pop    %r14
+  42feec:	mov    %rbx,%rdi
+  430804:	mov    $0x9a,%esi
+  430fe8:	nopl   0x0(%rax,%rax,1)
+  431786:	push   %r12
+  43205f:	call   28d8d0 <OSSL_HTTP_get>
+  4327fc:	pop    %r12
+  4331b6:	cs nopw 0x0(%rax,%rax,1)
+  433ad5:	mov    %rax,%rcx
+  434488:	leave
+  434e35:	mov    %r13,%rdi
+  43577d:	mov    %rsp,%rbp
+  4361b1:	pop    %rcx
+  436ab5:	sub    %r14,%r13
+  437510:	call   231230 <ERR_new>
+  437e7f:	call   231360 <ERR_set_debug>
+  438701:	mov    -0x38(%rbp),%rax
+  438fa5:	xor    %ecx,%ecx
+  43991c:	mov    %rsi,-0x8(%rbp)
+  43a1bb:	ret
+  43aae6:	lea    -0x29d(%rip),%rsi        # 43a850 <bio_core_write_ex>
+  43b3a0:	sub    $0x8,%rsp
+  43bc91:	test   %rax,%rax
+  43c8c0:	cmpq   $0x0,-0x38(%rbp)
+  43d2b9:	call   231750 <ERR_set_error>
+  43db8c:	pop    %r12
+  43e44d:	push   %r12
+  43ec3e:	xchg   %ax,%ax
+  43f597:	mov    %rdx,-0x68(%rbp)
+  43ffc3:	not    %edx
+  440b8c:	mov    0x2c8(%r14),%r13d
+  44193e:	not    %edx
+  44243b:	je     442a30 <aesni_cbc_hmac_sha256_cipher+0x720>
+  44304d:	nopl   (%rax)
+  443e0c:	mov    %edx,0xcc(%rbx)
+  444a39:	movdqa -0x50(%rbp),%xmm1
+  4453a7:	je     4453d0 <aes192gcm_dupctx+0x60>
+  445d65:	mov    %rsp,%rbp
+  4466a0:	test   %rdi,%rdi
+  447081:	mov    %r12,%rdi
+  447a5f:	or     %rdx,%rax
+  448476:	lea    0xa0815(%rip),%rsi        # 4e8c92 <_fini+0xa9ae>
+  448e46:	je     448fd8 <aes_ocb_block_update+0x218>
+  449826:	test   %rax,%rax
+  44a02c:	push   %r13
+  44aa15:	ret
+  44b318:	mov    %rdi,-0x8(%rbp)
+  44bc79:	lea    -0x351160(%rip),%r8        # fab20 <aesni_encrypt>
+  44c540:	pop    %rax
+  44cd70:	mov    $0x1b0,%edi
+  44d6dd:	push   %r12
+  44de8f:	xor    %ecx,%ecx
+  44e737:	call   456ef0 <ossl_cipher_generic_einit>
+  44f04e:	mov    -0x4c(%rbp),%eax
+  44fafa:	nopw   0x0(%rax,%rax,1)
+  450432:	call   *0x8(%r11)
+  450de5:	movw   $0x0,-0x2(%r8,%rdi,1)
+  451020:	mov    -0x50(%rbp),%rcx
+  451969:	jmp    45162b <ossl_cipher_cbc_cts_block_update+0xcb>
+  4521cb:	ret
+  452b1f:	test   %rax,%rax
+  453417:	ret
+  453d26:	jne    453d70 <ossl_cipher_hw_tdes_ofb+0x150>
+  4546e2:	mov    %rdi,%r12
+  45517b:	lea    0x11d23e(%rip),%rdx        # 5723c0 <__func__.13>
+  4558c4:	movw   $0x0,-0x2(%rdx,%rax,1)
+  455c0e:	xchg   %ax,%ax
+  45662c:	mov    $0x491,%esi
+  457059:	mov    %rsi,%rbx
+  4579fa:	mov    $0xe4,%esi
+  45842b:	mov    %rdx,%r14
+  458d95:	data16 cs nopw 0x0(%rax,%rax,1)
+  4598c5:	je     45957b <ossl_gcm_set_ctx_params+0x1ab>
+  45a21c:	movdqu 0x10(%rbx),%xmm0
+  45ab1c:	mov    %rax,-0x190(%rbp)
+  45b61e:	ror    $0x10,%rdi
+  45c086:	add    -0x110(%rbp),%r11
+  45cb0a:	movaps %xmm0,-0x60(%rbp)
+  45d062:	adcl   $0x0,-0xcc(%rbp)
+  45d5a2:	ror    $0x7,%eax
+  45df74:	add    -0x9c(%rbp),%r10d
+  45e92a:	movaps %xmm0,-0x50(%rbp)
+  45f2cb:	mov    %rdi,%r14
+  45fc0a:	mov    $0xd8,%edi
+  46056b:	test   %eax,%eax
+  460ebb:	movdqa 0x1d759d(%rip),%xmm0        # 638460 <sha3_generic_md>
+  4617dd:	pop    %r13
+  462137:	je     46222e <der2key_decode+0x37e>
+  462b1e:	mov    %rbx,(%rax)
+  463446:	cs nopw 0x0(%rax,%rax,1)
+  463d56:	mov    %rax,%rsi
+  4645cd:	jmp    4645bd <PrivateKeyInfo_der2x448_does_selection+0x2d>
+  464d10:	mov    $0x1,%eax
+  4654c1:	pop    %rbx
+  465f1f:	mov    -0x8(%rbp),%rbx
+  466a85:	movups %xmm0,-0x28(%r14)
+  467567:	xor    %edx,%edx
+  467fbc:	mov    %rdx,%rcx
+  468991:	mov    %fs:0x28,%r12
+  469285:	add    $0x8,%rsp
+  469b3f:	add    $0x20,%rsp
+  46a406:	xor    %ecx,%ecx
+  46accc:	xor    %r8d,%r8d
+  46b593:	xchg   %ax,%ax
+  46be61:	mov    %rsp,%rbp
+  46c747:	call   231360 <ERR_set_debug>
+  46cff5:	lea    0x108ab4(%rip),%rdx        # 575ab0 <__func__.219>
+  46d9d3:	lea    0x1dbca6(%rip),%rdi        # 649680 <ossl_sm2_keymgmt_functions>
+  46e4c2:	mov    (%rdi),%rsi
+  46ef0c:	xor    %eax,%eax
+  46f842:	mov    (%rdi),%rsi
+  4702a5:	lea    -0x2b5c(%rip),%r9        # 46d750 <key_to_epki_der_priv_bio>
+  470b89:	call   231230 <ERR_new>
+  471430:	test   $0x2,%sil
+  471c9c:	mov    %rsi,%rdi
+  472491:	ret
+  472bef:	nop
+  473346:	mov    %esi,%eax
+  473aa2:	ret
+  4741c8:	and    $0x84,%eax
+  4748d1:	ret
+  475179:	xor    %r11d,%r11d
+  475b29:	push   $0x0
+  4764a6:	mov    $0x39,%edi
+  476e72:	call   468a90 <p8info_to_encp8>
+  47782f:	mov    $0x198,%esi
+  4781e3:	mov    0x8(%r10),%edx
+  478bb4:	nop
+  479516:	xor    %edi,%edi
+  479e80:	sub    $0x8,%rsp
+  47a7dc:	mov    (%rdi),%rdi
+  47b134:	push   %rbx
+  47ba6c:	jne    47ba74 <slh_dsa_sha2_192s_to_EncryptedPrivateKeyInfo_pem_encode+0x14>
+  47c3a4:	call   231230 <ERR_new>
+  47cce5:	lea    0x8c65c(%rip),%rdi        # 509348 <_fini+0x2b064>
+  47d62e:	mov    $0x39,%edi
+  47dec4:	xor    %eax,%eax
+  47e981:	mov    %rdi,%rdx
+  47f406:	xor    %eax,%eax
+  47fcbb:	je     47fcf8 <slh_dsa_shake_128s2text_encode+0x48>
+  4805f1:	mov    %eax,-0x8(%rbp)
+  480ed6:	mov    %rcx,%rsi
+  4811a8:	testq  $0xffffffffffffffdf,0x28(%rcx)
+  4818a0:	xor    %eax,%eax
+  482014:	testq  $0xffffffffffffffbf,0x28(%rcx)
+  48231d:	mov    %r8,-0x40(%rbp)
+  482dec:	mov    0x40(%r13),%rdi
+  483842:	mov    %r14,%rsi
+  484376:	mov    $0xbb,%ecx
+  484d14:	mov    %rax,-0xd8(%rbp)
+  4855c1:	xor    %edx,%edx
+  485ecd:	call   2a2740 <OSSL_PARAM_construct_end>
+  486a19:	shl    $0xa,%rdi
+  4873a6:	imul   %r11,%r10
+  487e33:	mov    %rdi,%r15
+  488b4c:	call   231750 <ERR_set_error>
+  4896bd:	mov    0x18(%rbx),%esi
+  48a1e1:	lea    0x7f6c8(%rip),%rdi        # 5098b0 <_fini+0x2b5cc>
+  48ad42:	lea    0x7eb67(%rip),%rsi        # 5098b0 <_fini+0x2b5cc>
+  48b7e1:	sub    %edi,%eax
+  48c1ff:	test   %r12,%r12
+  48cc00:	test   %eax,%eax
+  48d759:	mov    %ecx,-0x9c(%rbp)
+  48e1ed:	jne    48e1d0 <krb5kdf_set_ctx_params+0x90>
+  48e9ea:	divl   -0xb4(%rbp)
+  48ec19:	sub    $0x7,%rsi
+  48f64c:	call   2a1d20 <OSSL_PARAM_get_octet_string>
+  49016e:	xor    %edx,%edx
+  490b90:	call   ef0a0 <memset@plt>
+  49164b:	movups %xmm0,0x30(%rax)
+  4920fb:	call   242680 <EVP_MD_fetch>
+  492c5c:	xor    %edx,%edx
+  493787:	mov    %r15,%rdi
+  49421e:	lea    0xe2bcb(%rip),%rdx        # 576df0 <__func__.1>
+  494beb:	push   %r12
+  495768:	push   %rbx
+  496206:	mov    %r9d,-0x130(%rbp)
+  496c23:	call   231750 <ERR_set_error>
+  4976a8:	cmpb   $0x65,0x1(%r13)
+  49831f:	call   241a80 <EVP_DigestUpdate>
+  498cb1:	mov    -0x348(%rbp),%rax
+  4997a4:	mov    %rax,0x38(%r12)
+  49a139:	push   %rbx
+  49ab58:	sub    %fs:0x28,%rdx
+  49b5b4:	nop
+  49bfc9:	xor    %eax,%eax
+  49c96d:	cmpb   $0x6f,(%r12)
+  49d198:	xor    %edi,%edi
+  49db37:	mov    %rax,-0x28(%rbp)
+  49e472:	pop    %rbp
+  49ed32:	xor    %esi,%esi
+  49f634:	push   %r15
+  49ff55:	lea    0x46c6d(%rip),%rsi        # 4e6bc9 <_fini+0x88e5>
+  4a0927:	mov    %r14,%rsi
+  4a12b4:	xor    %eax,%eax
+  4a1bd9:	movq   $0x0,0x18(%rbx)
+  4a248c:	test   %rsi,%rsi
+  4a2dcf:	mov    -0x38(%rbp),%rdi
+  4a3774:	jmp    4a36f0 <x25519_validate+0x70>
+  4a4058:	movzbl 0x1f(%rsi),%eax
+  4a48ee:	je     4a493f <cmac_gen_init+0x8f>
+  4a51cb:	je     4a51e0 <ml_dsa_gen_init+0x60>
+  4a5c46:	ret
+  4a6596:	mov    %rdi,%r12
+  4a6f70:	call   231360 <ERR_set_debug>
+  4a7ae7:	test   %eax,%eax
+  4a819f:	testq  $0xffffffffffffffbf,-0x48(%rbp)
+  4a8524:	cmp    $0x3,%eax
+  4a8def:	test   %rcx,%rcx
+  4a9777:	mov    -0x78(%rbp),%rdi
+  4aa1b9:	mov    -0x78(%rbp),%rdi
+  4aab35:	mov    %r13,%rsi
+  4ab59a:	nopw   0x0(%rax,%rax,1)
+  4abe29:	pop    %r12
+  4ac6b5:	data16 cs nopw 0x0(%rax,%rax,1)
+  4acfc0:	push   %rbp
+  4ad78b:	call   3dd420 <ossl_slh_dsa_generate_key>
+  4adfa0:	mov    0x28(%r15),%r14
+  4ae912:	cmp    $0x61,%al
+  4af295:	mov    0x28(%rbx),%r12
+  4afb82:	xor    %edx,%edx
+  4b04b9:	add    $0x28,%rbx
+  4b0d64:	setne  %al
+  4b16a6:	call   4b12b0 <kmac_set_ctx_params>
+  4b2030:	mov    $0xfc,%esi
+  4b2958:	jmp    4b2770 <siphash_set_params+0x100>
+  4b3324:	xor    %edi,%edi
+  4b3e84:	mov    %r12,%rdx
+  4b488b:	test   %eax,%eax
+  4b5317:	jne    4b4e60 <drbg_ctr_get_ctx_params+0x140>
+  4b5ded:	test   %rax,%rax
+  4b682a:	movzbl %r15b,%edx
+  4b740a:	cmp    $0xe,%rax
+  4b7d3e:	shr    $0x8,%edx
+  4b866a:	movzbl %al,%eax
+  4b9112:	call   4b89f0 <drbg_hash_set_ctx_params_decoder>
+  4b99a9:	lea    0x27(%rcx,%rax,1),%r8
+  4ba42b:	jmp    4b9fd1 <drbg_hmac_get_ctx_params+0x1e1>
+  4bade2:	mov    %r13,%rcx
+  4bb68f:	test   %eax,%eax
+  4bbfee:	mov    $0x1e1,%edx
+  4bca49:	push   %r15
+  4bd410:	xor    %edx,%edx
+  4bdded:	lea    0xba78c(%rip),%rdx        # 578580 <__func__.41>
+  4be793:	mov    0x170(%rbx),%rdi
+  4bf13c:	mov    %r14,0x10(%rbx)
+  4bfa7a:	mov    %rbx,%rdi
+  4c03b4:	je     4c034f <dsa_sha512_verify_message_init+0x1f>
+  4c0cef:	mov    %rbx,%rdi
+  4c1629:	test   %eax,%eax
+  4c1fa9:	mov    %rbx,%r13
+  4c29e8:	cmp    $0x70,%al
+  4c33ed:	call   4c2950 <ecdsa_set_ctx_params>
+  4c3ddd:	call   4c1f10 <ecdsa_sigalg_set_ctx_params>
+  4c4716:	xor    %edx,%edx
+  4c5052:	call   4c25c0 <ecdsa_setup_md.isra.0>
+  4c598b:	je     4c590f <ecdsa_sha3_224_sign_message_init+0x1f>
+  4c62c8:	and    $0xfffffffc,%eax
+  4c6cbf:	pop    %r14
+  4c7688:	mov    %rbx,%r8
+  4c80d2:	jne    4c8110 <ed25519_digest_verify+0x80>
+  4c8b60:	mov    %r14,-0x38(%rbp)
+  4c960d:	je     4c9768 <ed25519_signverify_message_init+0x1e8>
+  4ca0b5:	data16 cs nopw 0x0(%rax,%rax,1)
+  4ca964:	pop    %r12
+  4cb39b:	xor    %eax,%eax
+  4cbcc9:	mov    %rsi,%rbx
+  4cc698:	call   231360 <ERR_set_debug>
+  4cd1a9:	mov    $0x39,%edi
+  4cdc28:	mov    %ecx,-0x24(%rbp)
+  4ce6f6:	lea    0x3c03b(%rip),%r12        # 50a738 <_fini+0x2c454>
+  4cf273:	xor    %esi,%esi
+  4cfcba:	je     4cfc5f <rsa_ripemd160_verify_recover_init+0x1f>
+  4d05ea:	pop    %r15
+  4d0f1b:	call   2419c0 <EVP_MD_CTX_new>
+  4d1829:	mov    0x20(%rbx),%rsi
+  4d2150:	mov    $0x8000,%r8d
+  4d2a91:	mov    %rsp,%rbp
+  4d339c:	movq   $0x0,0x28(%rbx)
+  4d3cc3:	je     4d3d30 <rsa_sha3_384_sign_init+0xd0>
+  4d4649:	je     4d47c0 <rsa_sign_directly+0x220>
+  4d50a9:	setne  %al
+  4d5a50:	xor    %r9d,%r9d
+  4d6422:	ret
+  4d6dd1:	jne    4d6dc0 <sm2sig_set_ctx_params+0x60>
+  4d7751:	mov    %rsp,%rbp
+  4d8130:	push   %rbx
+  4d8bfe:	mov    0x20(%r14),%rdi
+  4d96e6:	movdqu -0x160(%rbp),%xmm0
+  4da05b:	mov    %al,0x10(%rsi)
+  4dabe0:	mov    -0x308(%rbp),%rax
+  4dafb0:	pshuflw $0x0,%xmm2,%xmm0
+  4db7cf:	mov    -0x14(%rbp),%ecx
+  4dc160:	mov    %esi,%r12d
+  4dca5c:	test   %eax,%eax
+  4dd2b7:	sub    %fs:0x28,%rdx
+  4ddaf8:	cmp    %r12,%rcx

@@ -29,3 +29,22 @@ uint64_t k3_gather(const uint64_t *a, const uint32_t *idx, size_t n) {
     for (size_t i = 0; i < n; i++) acc += a[idx[i]];
     return acc;
 }
+
+/* k4: k3's gather, but with the loads staged in batches of 8 so independent
+   misses can be in flight at once. Same work, same answer, same instruction
+   mix -- only the ORDER of the loads differs. This is the one scheduling
+   transform an out-of-order core cannot do for you: it is bounded by the
+   reorder-buffer window, and staging moves loads across that horizon. */
+uint64_t k4_gather_staged(const uint64_t *a, const uint32_t *idx, size_t n) {
+    uint64_t acc = 0;
+    size_t i = 0;
+    for (; i + 8 <= n; i += 8) {
+        uint32_t i0 = idx[i + 0], i1 = idx[i + 1], i2 = idx[i + 2], i3 = idx[i + 3];
+        uint32_t i4 = idx[i + 4], i5 = idx[i + 5], i6 = idx[i + 6], i7 = idx[i + 7];
+        uint64_t v0 = a[i0], v1 = a[i1], v2 = a[i2], v3 = a[i3];
+        uint64_t v4 = a[i4], v5 = a[i5], v6 = a[i6], v7 = a[i7];
+        acc += v0 + v1 + v2 + v3 + v4 + v5 + v6 + v7;
+    }
+    for (; i < n; i++) acc += a[idx[i]];
+    return acc;
+}

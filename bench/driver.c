@@ -11,6 +11,7 @@
 uint64_t k1_chain(const uint64_t *a, size_t n);
 uint64_t k2_ilp(const uint64_t *a, size_t n);
 uint64_t k3_gather(const uint64_t *a, const uint32_t *idx, size_t n);
+uint64_t k4_gather_staged(const uint64_t *a, const uint32_t *idx, size_t n);
 
 int main(int argc, char **argv) {
     if (argc != 4) { fprintf(stderr, "usage: driver <kernel> <n> <iters>\n"); return 2; }
@@ -34,6 +35,7 @@ int main(int argc, char **argv) {
         if (!strcmp(which, "k1")) sum += k1_chain(a, n);
         else if (!strcmp(which, "k2")) sum += k2_ilp(a, n);
         else if (!strcmp(which, "k3")) sum += k3_gather(a, idx, n);
+        else if (!strcmp(which, "k4")) sum += k4_gather_staged(a, idx, n);
         else { fprintf(stderr, "unknown kernel %s\n", which); return 2; }
         a[t % n] += 1;  /* defeat loop-invariant hoisting of the whole call */
     }

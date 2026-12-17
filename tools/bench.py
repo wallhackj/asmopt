@@ -15,7 +15,8 @@ sys.path.insert(0, str(ROOT))
 from asmopt.measure import aa_gate, measure  # noqa: E402
 
 BUILD = ROOT / "build"
-KERNELS = {"k1": ("chain", 4096), "k2": ("ilp", 4096), "k3": ("gather", 4096)}
+KERNELS = {"k1": ("chain", 4096), "k2": ("ilp", 4096),
+           "k3": ("gather", 4096), "k4": ("staged", 4096)}
 # Fixed process overhead measured at 456,881 cycles (24% spread). At 2,000
 # iterations that is 6.2% of the measurement; at 20,000 it is 0.65%. Longer is
 # NOT uniformly better -- spread grows with wall-clock exposure to competing

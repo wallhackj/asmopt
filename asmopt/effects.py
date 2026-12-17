@@ -118,6 +118,16 @@ VECTOR_FLAG_WRITERS = frozenset({
     "vpcmpestri", "vpcmpistri", "vpcmpestrm", "vpcmpistrm",
 })
 
+#: Shifts and rotates write flags ONLY when the count is provably nonzero.
+#: x86 guarantees a shift by 0 leaves every flag untouched, so claiming the
+#: write would make a live flag look dead -- the unsound direction. A variable
+#: count in %cl might be zero at run time, so it cannot be relied on to kill
+#: either. Found by tools/fuzz_fuse.py: `shl $0x0,%r8` between two adds and a
+#: `setb` let add+add->add fire and produce the wrong carry.
+SHIFT_ROTATE = frozenset({
+    "shl", "shr", "sar", "sal", "rol", "ror", "rcl", "rcr", "shld", "shrd",
+})
+
 _PUSH = frozenset({"push", "pushq", "pushw"})
 _POP = frozenset({"pop", "popq", "popw"})
 _RET = frozenset({"ret", "retq", "repz ret"})
@@ -285,6 +295,16 @@ def effects_of(insn: Insn) -> Effects:
         flags_w, flags_r, conservative = NONE, NONE, False
     elif m in ("call", "callq", "leave", "(bad)", "ud2", "hlt", "syscall", "int3"):
         conservative = True
+
+    shift_base = m[:-1] if m[:-1] in SHIFT_ROTATE else m
+    if shift_base in SHIFT_ROTATE and flags_w:
+        count = ops[0] if len(ops) >= 2 else None
+        definitely_shifts = (
+            count is None                                  # implicit count of 1
+            or (isinstance(count, Imm) and count.value % 64 != 0)
+        )
+        if not definitely_shifts:
+            flags_w = NONE
 
     if conservative:
         return Effects(frozenset(reads), frozenset(writes),

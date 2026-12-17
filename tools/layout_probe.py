@@ -76,10 +76,25 @@ def gcc_version() -> str:
 
 
 def build(module: str, cflags: str) -> bool:
+    """Build one module. Returns False if the build is not COMPARABLE.
+
+    Changing CFLAGS changes omni's build_key, which makes it drop any flags
+    `optimize.py` had measured for that module -- it says so on stderr and
+    carries on. `clique` carries -funroll-loops, so a CFLAGS-varying sweep was
+    silently comparing `base WITH unrolling` against `variant WITHOUT it` and
+    reporting the difference as a placement effect. That produced a 0.585x
+    'regression' on clique/degrees that is not a placement result at all.
+    """
     env = dict(os.environ, OMNI_CFLAGS=cflags)
     r = subprocess.run([sys.executable, "build.py", module], cwd=BENCH,
                        capture_output=True, text=True, env=env)
-    return r.returncode == 0
+    if r.returncode != 0:
+        return False
+    if "IGNORING applied flags" in (r.stdout + r.stderr):
+        print(f"    NOT COMPARABLE: this build drops {module}'s applied flags; "
+              f"any difference would be those flags, not placement")
+        return False
+    return True
 
 
 def measure(module: str, kernel: str, runs: int):

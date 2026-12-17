@@ -76,24 +76,55 @@ measuring every kernel that clears its own A/A floor.
 | | |
 |---|---|
 | kernels compared | 104 (63 excluded: floor above 1% this session) |
-| gained beyond their floor | 34 |
-| **regressed** beyond their floor | **43** |
+| gained beyond their floor | 33 |
+| **regressed** beyond their floor | **36** |
 | within their floor | 27 |
+
+(`clique`'s 8 kernels are **excluded as confounded** — see the correction
+below. As first reported the counts were 34 / 43 / 27.)
 
 | fastest | | slowest | |
 |---|---|---|---|
-| `hard/chromatic_ie` | **1.462x** | `clique/degrees` | **0.585x** |
-| `reduce/csum_pair` | 1.295x | `clique/dsatur_select` | 0.697x |
-| `sat/subsume_soa` | 1.233x | `sat/pure_lit` | 0.769x |
-| `mob/mob_blocked` | 1.166x | `clique/common_nbrs` | 0.874x |
+| `hard/chromatic_ie` | **1.462x** | `sat/pure_lit` | **0.769x** |
+| `reduce/csum_pair` | 1.295x | `mob/mob_naive` | 0.880x |
+| `sat/subsume_soa` | 1.233x | `tsp/subset_sum_bits` | 0.915x |
+| `mob/mob_blocked` | 1.166x | `tsp/held_karp` | 0.946x |
 
-Both extremes reproduce on re-verification: `chromatic_ie` at **1.426x**
-(floor 0.63%) and `degrees` at **0.588x** (floor 0.14%).
+`chromatic_ie` re-verifies at **1.426x** (floor 0.63%).
+
+### Correction: the worst "regression" was not a placement effect
+
+The first version of this section reported `clique/degrees` at **0.585x**,
+re-verified at 0.588x, as the worst placement regression. **It is not a
+placement result and is withdrawn.**
+
+omni keys `optimize.py`'s measured per-module flags to a `build_key` computed
+over CFLAGS. Adding `-freorder-blocks-algorithm=simple` changes that key, so
+the build *drops* `clique`'s applied `-funroll-loops` and says so:
+
+```
+  omnic: clique: IGNORING applied flags -funroll-loops -- measured in a
+  omnic: clique:   different build configuration
+```
+
+So the `clique` rows compared **base with unrolling** against **variant without
+it**. The build told me; `layout_probe.build` captured the output, checked only
+the exit code, and threw the warning away. It now treats that warning as
+"not comparable" and refuses the module.
+
+`clique` is the only module carrying applied flags, so the other 20 are
+unaffected and every gain above stands. But the span shrinks from 2.4x to
+**1.90x** (0.769x–1.462x), and the regression count from 43 to 36.
+
+PGO-COMPILER.md had already diagnosed the same trap from the other direction:
+`clique`'s PGO losses were first blamed on a flag conflict, and that causal
+claim was wrong too — gcc re-derives unrolling from the trip counts and decides
+against it.
 
 ### What that means
 
-Placement moves these kernels across a **2.4x span**, which is larger than any
-other lever measured in this project. And neither GCC heuristic is close to
+Placement moves these kernels across a **1.90x span** (0.769x-1.462x), larger
+than any other lever measured in this project. And neither GCC heuristic is close to
 optimal: `simple` beats `stc` by 43% on one kernel and loses to it by 41% on
 another. If `stc` were a good choice, nothing could beat it by 43%; if `simple`
 were, nothing could beat it by 41%. Both are guessing.

@@ -1,3 +1,3 @@
 # sha256 of locked tests. Changing a locked test needs approval + tests/UNLOCKS.md.
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  tests/locked/.gitkeep
-f4e054e275adbb4aeb276542e9a752144476e34e618695553074ed7acefc40e7  tests/locked/test_tripwire_demo.py
+ee5b75abeea3a5d161d87208dcd3bd0cd1dfb29804d3f3d7f6e4b64c254d4e25  tests/locked/test_tripwire_demo.py

@@ -1,0 +1,893 @@
+# contiguous disassembly of 7 function(s): aesni_cbc_sha1_enc_shaext aesni_encrypt aesni_decrypt _aesni_encrypt2 aesni_ecb_encrypt bn_mul_mont OPENSSL_cleanse
+# source: objdump -d --no-show-raw-insn /nix/store/47nd7c3lwnkh87v5d6ks88113931igcp-openssl-3.6.5/lib/libcrypto.so.3
+00000000000f6380 <aesni_cbc_sha1_enc_shaext>:
+   f6380:	mov    0x8(%rsp),%r10
+   f6385:	movdqu (%r9),%xmm8
+   f638a:	movd   0x10(%r9),%xmm9
+   f6390:	movdqa 0x414af8(%rip),%xmm7        # 50ae90 <K_XX_XX+0x50>
+   f6398:	mov    0xf0(%rcx),%r11d
+   f639f:	sub    %rdi,%rsi
+   f63a2:	movups (%rcx),%xmm15
+   f63a6:	movups (%r8),%xmm2
+   f63aa:	movups 0x10(%rcx),%xmm0
+   f63ae:	lea    0x70(%rcx),%rcx
+   f63b2:	pshufd $0x1b,%xmm8,%xmm8
+   f63b8:	pshufd $0x1b,%xmm9,%xmm9
+   f63be:	jmp    f63c0 <aesni_cbc_sha1_enc_shaext+0x40>
+   f63c0:	movups (%rdi),%xmm14
+   f63c4:	xorps  %xmm15,%xmm14
+   f63c8:	xorps  %xmm14,%xmm2
+   f63cc:	movups -0x50(%rcx),%xmm1
+   f63d0:	aesenc %xmm0,%xmm2
+   f63d5:	movdqu (%r10),%xmm3
+   f63da:	movdqa %xmm9,%xmm12
+   f63df:	pshufb %xmm7,%xmm3
+   f63e4:	movdqu 0x10(%r10),%xmm4
+   f63ea:	movdqa %xmm8,%xmm11
+   f63ef:	movups -0x40(%rcx),%xmm0
+   f63f3:	aesenc %xmm1,%xmm2
+   f63f8:	pshufb %xmm7,%xmm4
+   f63fd:	paddd  %xmm3,%xmm9
+   f6402:	movdqu 0x20(%r10),%xmm5
+   f6408:	lea    0x40(%r10),%r10
+   f640c:	pxor   %xmm12,%xmm3
+   f6411:	movups -0x30(%rcx),%xmm1
+   f6415:	aesenc %xmm0,%xmm2
+   f641a:	pxor   %xmm12,%xmm3
+   f641f:	movdqa %xmm8,%xmm10
+   f6424:	pshufb %xmm7,%xmm5
+   f6429:	sha1rnds4 $0x0,%xmm9,%xmm8
+   f642f:	sha1nexte %xmm4,%xmm10
+   f6434:	movups -0x20(%rcx),%xmm0
+   f6438:	aesenc %xmm1,%xmm2
+   f643d:	sha1msg1 %xmm4,%xmm3
+   f6441:	movdqu -0x10(%r10),%xmm6
+   f6447:	movdqa %xmm8,%xmm9
+   f644c:	pshufb %xmm7,%xmm6
+   f6451:	movups -0x10(%rcx),%xmm1
+   f6455:	aesenc %xmm0,%xmm2
+   f645a:	sha1rnds4 $0x0,%xmm10,%xmm8
+   f6460:	sha1nexte %xmm5,%xmm9
+   f6465:	pxor   %xmm5,%xmm3
+   f6469:	sha1msg1 %xmm5,%xmm4
+   f646d:	movups (%rcx),%xmm0
+   f6470:	aesenc %xmm1,%xmm2
+   f6475:	movdqa %xmm8,%xmm10
+   f647a:	sha1rnds4 $0x0,%xmm9,%xmm8
+   f6480:	sha1nexte %xmm6,%xmm10
+   f6485:	movups 0x10(%rcx),%xmm1
+   f6489:	aesenc %xmm0,%xmm2
+   f648e:	sha1msg2 %xmm6,%xmm3
+   f6492:	pxor   %xmm6,%xmm4
+   f6496:	sha1msg1 %xmm6,%xmm5
+   f649a:	movups 0x20(%rcx),%xmm0
+   f649e:	aesenc %xmm1,%xmm2
+   f64a3:	movdqa %xmm8,%xmm9
+   f64a8:	sha1rnds4 $0x0,%xmm10,%xmm8
+   f64ae:	sha1nexte %xmm3,%xmm9
+   f64b3:	movups 0x30(%rcx),%xmm1
+   f64b7:	aesenc %xmm0,%xmm2
+   f64bc:	sha1msg2 %xmm3,%xmm4
+   f64c0:	pxor   %xmm3,%xmm5
+   f64c4:	sha1msg1 %xmm3,%xmm6
+   f64c8:	cmp    $0xb,%r11d
+   f64cc:	jb     f64f4 <aesni_cbc_sha1_enc_shaext+0x174>
+   f64ce:	movups 0x40(%rcx),%xmm0
+   f64d2:	aesenc %xmm1,%xmm2
+   f64d7:	movups 0x50(%rcx),%xmm1
+   f64db:	aesenc %xmm0,%xmm2
+   f64e0:	je     f64f4 <aesni_cbc_sha1_enc_shaext+0x174>
+   f64e2:	movups 0x60(%rcx),%xmm0
+   f64e6:	aesenc %xmm1,%xmm2
+   f64eb:	movups 0x70(%rcx),%xmm1
+   f64ef:	aesenc %xmm0,%xmm2
+   f64f4:	aesenclast %xmm1,%xmm2
+   f64f9:	movups -0x60(%rcx),%xmm0
+   f64fd:	movdqa %xmm8,%xmm10
+   f6502:	sha1rnds4 $0x0,%xmm9,%xmm8
+   f6508:	sha1nexte %xmm4,%xmm10
+   f650d:	movups 0x10(%rdi),%xmm14
+   f6512:	xorps  %xmm15,%xmm14
+   f6516:	movups %xmm2,(%rsi,%rdi,1)
+   f651a:	xorps  %xmm14,%xmm2
+   f651e:	movups -0x50(%rcx),%xmm1
+   f6522:	aesenc %xmm0,%xmm2
+   f6527:	sha1msg2 %xmm4,%xmm5
+   f652b:	pxor   %xmm4,%xmm6
+   f652f:	sha1msg1 %xmm4,%xmm3
+   f6533:	movups -0x40(%rcx),%xmm0
+   f6537:	aesenc %xmm1,%xmm2
+   f653c:	movdqa %xmm8,%xmm9
+   f6541:	sha1rnds4 $0x1,%xmm10,%xmm8
+   f6547:	sha1nexte %xmm5,%xmm9
+   f654c:	movups -0x30(%rcx),%xmm1
+   f6550:	aesenc %xmm0,%xmm2
+   f6555:	sha1msg2 %xmm5,%xmm6
+   f6559:	pxor   %xmm5,%xmm3
+   f655d:	sha1msg1 %xmm5,%xmm4
+   f6561:	movups -0x20(%rcx),%xmm0
+   f6565:	aesenc %xmm1,%xmm2
+   f656a:	movdqa %xmm8,%xmm10
+   f656f:	sha1rnds4 $0x1,%xmm9,%xmm8
+   f6575:	sha1nexte %xmm6,%xmm10
+   f657a:	movups -0x10(%rcx),%xmm1
+   f657e:	aesenc %xmm0,%xmm2
+   f6583:	sha1msg2 %xmm6,%xmm3
+   f6587:	pxor   %xmm6,%xmm4
+   f658b:	sha1msg1 %xmm6,%xmm5
+   f658f:	movups (%rcx),%xmm0
+   f6592:	aesenc %xmm1,%xmm2
+   f6597:	movdqa %xmm8,%xmm9
+   f659c:	sha1rnds4 $0x1,%xmm10,%xmm8
+   f65a2:	sha1nexte %xmm3,%xmm9
+   f65a7:	movups 0x10(%rcx),%xmm1
+   f65ab:	aesenc %xmm0,%xmm2
+   f65b0:	sha1msg2 %xmm3,%xmm4
+   f65b4:	pxor   %xmm3,%xmm5
+   f65b8:	sha1msg1 %xmm3,%xmm6
+   f65bc:	movups 0x20(%rcx),%xmm0
+   f65c0:	aesenc %xmm1,%xmm2
+   f65c5:	movdqa %xmm8,%xmm10
+   f65ca:	sha1rnds4 $0x1,%xmm9,%xmm8
+   f65d0:	sha1nexte %xmm4,%xmm10
+   f65d5:	movups 0x30(%rcx),%xmm1
+   f65d9:	aesenc %xmm0,%xmm2
+   f65de:	sha1msg2 %xmm4,%xmm5
+   f65e2:	pxor   %xmm4,%xmm6
+   f65e6:	sha1msg1 %xmm4,%xmm3
+   f65ea:	cmp    $0xb,%r11d
+   f65ee:	jb     f6616 <aesni_cbc_sha1_enc_shaext+0x296>
+   f65f0:	movups 0x40(%rcx),%xmm0
+   f65f4:	aesenc %xmm1,%xmm2
+   f65f9:	movups 0x50(%rcx),%xmm1
+   f65fd:	aesenc %xmm0,%xmm2
+   f6602:	je     f6616 <aesni_cbc_sha1_enc_shaext+0x296>
+   f6604:	movups 0x60(%rcx),%xmm0
+   f6608:	aesenc %xmm1,%xmm2
+   f660d:	movups 0x70(%rcx),%xmm1
+   f6611:	aesenc %xmm0,%xmm2
+   f6616:	aesenclast %xmm1,%xmm2
+   f661b:	movups -0x60(%rcx),%xmm0
+   f661f:	movdqa %xmm8,%xmm9
+   f6624:	sha1rnds4 $0x1,%xmm10,%xmm8
+   f662a:	sha1nexte %xmm5,%xmm9
+   f662f:	movups 0x20(%rdi),%xmm14
+   f6634:	xorps  %xmm15,%xmm14
+   f6638:	movups %xmm2,0x10(%rsi,%rdi,1)
+   f663d:	xorps  %xmm14,%xmm2
+   f6641:	movups -0x50(%rcx),%xmm1
+   f6645:	aesenc %xmm0,%xmm2
+   f664a:	sha1msg2 %xmm5,%xmm6
+   f664e:	pxor   %xmm5,%xmm3
+   f6652:	sha1msg1 %xmm5,%xmm4
+   f6656:	movups -0x40(%rcx),%xmm0
+   f665a:	aesenc %xmm1,%xmm2
+   f665f:	movdqa %xmm8,%xmm10
+   f6664:	sha1rnds4 $0x2,%xmm9,%xmm8
+   f666a:	sha1nexte %xmm6,%xmm10
+   f666f:	movups -0x30(%rcx),%xmm1
+   f6673:	aesenc %xmm0,%xmm2
+   f6678:	sha1msg2 %xmm6,%xmm3
+   f667c:	pxor   %xmm6,%xmm4
+   f6680:	sha1msg1 %xmm6,%xmm5
+   f6684:	movups -0x20(%rcx),%xmm0
+   f6688:	aesenc %xmm1,%xmm2
+   f668d:	movdqa %xmm8,%xmm9
+   f6692:	sha1rnds4 $0x2,%xmm10,%xmm8
+   f6698:	sha1nexte %xmm3,%xmm9
+   f669d:	movups -0x10(%rcx),%xmm1
+   f66a1:	aesenc %xmm0,%xmm2
+   f66a6:	sha1msg2 %xmm3,%xmm4
+   f66aa:	pxor   %xmm3,%xmm5
+   f66ae:	sha1msg1 %xmm3,%xmm6
+   f66b2:	movups (%rcx),%xmm0
+   f66b5:	aesenc %xmm1,%xmm2
+   f66ba:	movdqa %xmm8,%xmm10
+   f66bf:	sha1rnds4 $0x2,%xmm9,%xmm8
+   f66c5:	sha1nexte %xmm4,%xmm10
+   f66ca:	movups 0x10(%rcx),%xmm1
+   f66ce:	aesenc %xmm0,%xmm2
+   f66d3:	sha1msg2 %xmm4,%xmm5
+   f66d7:	pxor   %xmm4,%xmm6
+   f66db:	sha1msg1 %xmm4,%xmm3
+   f66df:	movups 0x20(%rcx),%xmm0
+   f66e3:	aesenc %xmm1,%xmm2
+   f66e8:	movdqa %xmm8,%xmm9
+   f66ed:	sha1rnds4 $0x2,%xmm10,%xmm8
+   f66f3:	sha1nexte %xmm5,%xmm9
+   f66f8:	movups 0x30(%rcx),%xmm1
+   f66fc:	aesenc %xmm0,%xmm2
+   f6701:	sha1msg2 %xmm5,%xmm6
+   f6705:	pxor   %xmm5,%xmm3
+   f6709:	sha1msg1 %xmm5,%xmm4
+   f670d:	cmp    $0xb,%r11d
+   f6711:	jb     f6739 <aesni_cbc_sha1_enc_shaext+0x3b9>
+   f6713:	movups 0x40(%rcx),%xmm0
+   f6717:	aesenc %xmm1,%xmm2
+   f671c:	movups 0x50(%rcx),%xmm1
+   f6720:	aesenc %xmm0,%xmm2
+   f6725:	je     f6739 <aesni_cbc_sha1_enc_shaext+0x3b9>
+   f6727:	movups 0x60(%rcx),%xmm0
+   f672b:	aesenc %xmm1,%xmm2
+   f6730:	movups 0x70(%rcx),%xmm1
+   f6734:	aesenc %xmm0,%xmm2
+   f6739:	aesenclast %xmm1,%xmm2
+   f673e:	movups -0x60(%rcx),%xmm0
+   f6742:	movdqa %xmm8,%xmm10
+   f6747:	sha1rnds4 $0x2,%xmm9,%xmm8
+   f674d:	sha1nexte %xmm6,%xmm10
+   f6752:	movups 0x30(%rdi),%xmm14
+   f6757:	xorps  %xmm15,%xmm14
+   f675b:	movups %xmm2,0x20(%rsi,%rdi,1)
+   f6760:	xorps  %xmm14,%xmm2
+   f6764:	movups -0x50(%rcx),%xmm1
+   f6768:	aesenc %xmm0,%xmm2
+   f676d:	sha1msg2 %xmm6,%xmm3
+   f6771:	pxor   %xmm6,%xmm4
+   f6775:	sha1msg1 %xmm6,%xmm5
+   f6779:	movups -0x40(%rcx),%xmm0
+   f677d:	aesenc %xmm1,%xmm2
+   f6782:	movdqa %xmm8,%xmm9
+   f6787:	sha1rnds4 $0x3,%xmm10,%xmm8
+   f678d:	sha1nexte %xmm3,%xmm9
+   f6792:	movups -0x30(%rcx),%xmm1
+   f6796:	aesenc %xmm0,%xmm2
+   f679b:	sha1msg2 %xmm3,%xmm4
+   f679f:	pxor   %xmm3,%xmm5
+   f67a3:	sha1msg1 %xmm3,%xmm6
+   f67a7:	movups -0x20(%rcx),%xmm0
+   f67ab:	aesenc %xmm1,%xmm2
+   f67b0:	movdqa %xmm8,%xmm10
+   f67b5:	sha1rnds4 $0x3,%xmm9,%xmm8
+   f67bb:	sha1nexte %xmm4,%xmm10
+   f67c0:	sha1msg2 %xmm4,%xmm5
+   f67c4:	pxor   %xmm4,%xmm6
+   f67c8:	movups -0x10(%rcx),%xmm1
+   f67cc:	aesenc %xmm0,%xmm2
+   f67d1:	movdqa %xmm8,%xmm9
+   f67d6:	sha1rnds4 $0x3,%xmm10,%xmm8
+   f67dc:	sha1nexte %xmm5,%xmm9
+   f67e1:	sha1msg2 %xmm5,%xmm6
+   f67e5:	movups (%rcx),%xmm0
+   f67e8:	aesenc %xmm1,%xmm2
+   f67ed:	movdqa %xmm12,%xmm5
+   f67f2:	movdqa %xmm8,%xmm10
+   f67f7:	sha1rnds4 $0x3,%xmm9,%xmm8
+   f67fd:	sha1nexte %xmm6,%xmm10
+   f6802:	movups 0x10(%rcx),%xmm1
+   f6806:	aesenc %xmm0,%xmm2
+   f680b:	movdqa %xmm8,%xmm9
+   f6810:	sha1rnds4 $0x3,%xmm10,%xmm8
+   f6816:	sha1nexte %xmm5,%xmm9
+   f681b:	movups 0x20(%rcx),%xmm0
+   f681f:	aesenc %xmm1,%xmm2
+   f6824:	movups 0x30(%rcx),%xmm1
+   f6828:	aesenc %xmm0,%xmm2
+   f682d:	cmp    $0xb,%r11d
+   f6831:	jb     f6859 <aesni_cbc_sha1_enc_shaext+0x4d9>
+   f6833:	movups 0x40(%rcx),%xmm0
+   f6837:	aesenc %xmm1,%xmm2
+   f683c:	movups 0x50(%rcx),%xmm1
+   f6840:	aesenc %xmm0,%xmm2
+   f6845:	je     f6859 <aesni_cbc_sha1_enc_shaext+0x4d9>
+   f6847:	movups 0x60(%rcx),%xmm0
+   f684b:	aesenc %xmm1,%xmm2
+   f6850:	movups 0x70(%rcx),%xmm1
+   f6854:	aesenc %xmm0,%xmm2
+   f6859:	aesenclast %xmm1,%xmm2
+   f685e:	movups -0x60(%rcx),%xmm0
+   f6862:	dec    %rdx
+   f6865:	paddd  %xmm11,%xmm8
+   f686a:	movups %xmm2,0x30(%rsi,%rdi,1)
+   f686f:	lea    0x40(%rdi),%rdi
+   f6873:	jne    f63c0 <aesni_cbc_sha1_enc_shaext+0x40>
+   f6879:	pshufd $0x1b,%xmm8,%xmm8
+   f687f:	pshufd $0x1b,%xmm9,%xmm9
+   f6885:	movups %xmm2,(%r8)
+   f6889:	movdqu %xmm8,(%r9)
+   f688e:	movd   %xmm9,0x10(%r9)
+   f6894:	repz ret
+   f6896:	cs nopw 0x0(%rax,%rax,1)
+   f68a0:	cs nopw 0x0(%rax,%rax,1)
+   f68aa:	cs nopw 0x0(%rax,%rax,1)
+   f68b4:	cs nopw 0x0(%rax,%rax,1)
+   f68be:	xchg   %ax,%ax
+
+00000000000fab20 <aesni_encrypt>:
+   fab20:	endbr64
+   fab24:	movups (%rdi),%xmm2
+   fab27:	mov    0xf0(%rdx),%eax
+   fab2d:	movups (%rdx),%xmm0
+   fab30:	movups 0x10(%rdx),%xmm1
+   fab34:	lea    0x20(%rdx),%rdx
+   fab38:	xorps  %xmm0,%xmm2
+   fab3b:	aesenc %xmm1,%xmm2
+   fab40:	dec    %eax
+   fab42:	movups (%rdx),%xmm1
+   fab45:	lea    0x10(%rdx),%rdx
+   fab49:	jne    fab3b <aesni_encrypt+0x1b>
+   fab4b:	aesenclast %xmm1,%xmm2
+   fab50:	pxor   %xmm0,%xmm0
+   fab54:	pxor   %xmm1,%xmm1
+   fab58:	movups %xmm2,(%rsi)
+   fab5b:	pxor   %xmm2,%xmm2
+   fab5f:	repz ret
+   fab61:	nop
+   fab62:	nopl   (%rax)
+   fab65:	data16 cs nopw 0x0(%rax,%rax,1)
+
+00000000000fab70 <aesni_decrypt>:
+   fab70:	endbr64
+   fab74:	movups (%rdi),%xmm2
+   fab77:	mov    0xf0(%rdx),%eax
+   fab7d:	movups (%rdx),%xmm0
+   fab80:	movups 0x10(%rdx),%xmm1
+   fab84:	lea    0x20(%rdx),%rdx
+   fab88:	xorps  %xmm0,%xmm2
+   fab8b:	aesdec %xmm1,%xmm2
+   fab90:	dec    %eax
+   fab92:	movups (%rdx),%xmm1
+   fab95:	lea    0x10(%rdx),%rdx
+   fab99:	jne    fab8b <aesni_decrypt+0x1b>
+   fab9b:	aesdeclast %xmm1,%xmm2
+   faba0:	pxor   %xmm0,%xmm0
+   faba4:	pxor   %xmm1,%xmm1
+   faba8:	movups %xmm2,(%rsi)
+   fabab:	pxor   %xmm2,%xmm2
+   fabaf:	repz ret
+   fabb1:	nop
+   fabb2:	nopl   (%rax)
+   fabb5:	data16 cs nopw 0x0(%rax,%rax,1)
+
+00000000000fabc0 <_aesni_encrypt2>:
+   fabc0:	movups (%rcx),%xmm0
+   fabc3:	shl    $0x4,%eax
+   fabc6:	movups 0x10(%rcx),%xmm1
+   fabca:	xorps  %xmm0,%xmm2
+   fabcd:	xorps  %xmm0,%xmm3
+   fabd0:	movups 0x20(%rcx),%xmm0
+   fabd4:	lea    0x20(%rcx,%rax,1),%rcx
+   fabd9:	neg    %rax
+   fabdc:	add    $0x10,%rax
+   fabe0:	aesenc %xmm1,%xmm2
+   fabe5:	aesenc %xmm1,%xmm3
+   fabea:	movups (%rcx,%rax,1),%xmm1
+   fabee:	add    $0x20,%rax
+   fabf2:	aesenc %xmm0,%xmm2
+   fabf7:	aesenc %xmm0,%xmm3
+   fabfc:	movups -0x10(%rcx,%rax,1),%xmm0
+   fac01:	jne    fabe0 <_aesni_encrypt2+0x20>
+   fac03:	aesenc %xmm1,%xmm2
+   fac08:	aesenc %xmm1,%xmm3
+   fac0d:	aesenclast %xmm0,%xmm2
+   fac12:	aesenclast %xmm0,%xmm3
+   fac17:	repz ret
+   fac19:	nop
+   fac1a:	nopw   0x0(%rax,%rax,1)
+
+00000000000fb260 <aesni_ecb_encrypt>:
+   fb260:	endbr64
+   fb264:	and    $0xfffffffffffffff0,%rdx
+   fb268:	je     fb7b4 <aesni_ecb_encrypt+0x554>
+   fb26e:	mov    0xf0(%rcx),%eax
+   fb274:	movups (%rcx),%xmm0
+   fb277:	mov    %rcx,%r11
+   fb27a:	mov    %eax,%r10d
+   fb27d:	test   %r8d,%r8d
+   fb280:	je     fb4d0 <aesni_ecb_encrypt+0x270>
+   fb286:	cmp    $0x80,%rdx
+   fb28d:	jb     fb377 <aesni_ecb_encrypt+0x117>
+   fb293:	movdqu (%rdi),%xmm2
+   fb297:	movdqu 0x10(%rdi),%xmm3
+   fb29c:	movdqu 0x20(%rdi),%xmm4
+   fb2a1:	movdqu 0x30(%rdi),%xmm5
+   fb2a6:	movdqu 0x40(%rdi),%xmm6
+   fb2ab:	movdqu 0x50(%rdi),%xmm7
+   fb2b0:	movdqu 0x60(%rdi),%xmm8
+   fb2b6:	movdqu 0x70(%rdi),%xmm9
+   fb2bc:	lea    0x80(%rdi),%rdi
+   fb2c3:	sub    $0x80,%rdx
+   fb2ca:	jmp    fb32e <aesni_ecb_encrypt+0xce>
+   fb2cc:	nopl   0x0(%rax)
+   fb2d0:	movups %xmm2,(%rsi)
+   fb2d3:	mov    %r11,%rcx
+   fb2d6:	movdqu (%rdi),%xmm2
+   fb2da:	mov    %r10d,%eax
+   fb2dd:	movups %xmm3,0x10(%rsi)
+   fb2e1:	movdqu 0x10(%rdi),%xmm3
+   fb2e6:	movups %xmm4,0x20(%rsi)
+   fb2ea:	movdqu 0x20(%rdi),%xmm4
+   fb2ef:	movups %xmm5,0x30(%rsi)
+   fb2f3:	movdqu 0x30(%rdi),%xmm5
+   fb2f8:	movups %xmm6,0x40(%rsi)
+   fb2fc:	movdqu 0x40(%rdi),%xmm6
+   fb301:	movups %xmm7,0x50(%rsi)
+   fb305:	movdqu 0x50(%rdi),%xmm7
+   fb30a:	movups %xmm8,0x60(%rsi)
+   fb30f:	movdqu 0x60(%rdi),%xmm8
+   fb315:	movups %xmm9,0x70(%rsi)
+   fb31a:	lea    0x80(%rsi),%rsi
+   fb321:	movdqu 0x70(%rdi),%xmm9
+   fb327:	lea    0x80(%rdi),%rdi
+   fb32e:	call   fb040 <_aesni_encrypt8>
+   fb333:	sub    $0x80,%rdx
+   fb33a:	jae    fb2d0 <aesni_ecb_encrypt+0x70>
+   fb33c:	movups %xmm2,(%rsi)
+   fb33f:	mov    %r11,%rcx
+   fb342:	movups %xmm3,0x10(%rsi)
+   fb346:	mov    %r10d,%eax
+   fb349:	movups %xmm4,0x20(%rsi)
+   fb34d:	movups %xmm5,0x30(%rsi)
+   fb351:	movups %xmm6,0x40(%rsi)
+   fb355:	movups %xmm7,0x50(%rsi)
+   fb359:	movups %xmm8,0x60(%rsi)
+   fb35e:	movups %xmm9,0x70(%rsi)
+   fb363:	lea    0x80(%rsi),%rsi
+   fb36a:	add    $0x80,%rdx
+   fb371:	je     fb7b4 <aesni_ecb_encrypt+0x554>
+   fb377:	movups (%rdi),%xmm2
+   fb37a:	cmp    $0x20,%rdx
+   fb37e:	jb     fb3f0 <aesni_ecb_encrypt+0x190>
+   fb380:	movups 0x10(%rdi),%xmm3
+   fb384:	je     fb420 <aesni_ecb_encrypt+0x1c0>
+   fb38a:	movups 0x20(%rdi),%xmm4
+   fb38e:	cmp    $0x40,%rdx
+   fb392:	jb     fb440 <aesni_ecb_encrypt+0x1e0>
+   fb398:	movups 0x30(%rdi),%xmm5
+   fb39c:	je     fb460 <aesni_ecb_encrypt+0x200>
+   fb3a2:	movups 0x40(%rdi),%xmm6
+   fb3a6:	cmp    $0x60,%rdx
+   fb3aa:	jb     fb480 <aesni_ecb_encrypt+0x220>
+   fb3b0:	movups 0x50(%rdi),%xmm7
+   fb3b4:	je     fb4a0 <aesni_ecb_encrypt+0x240>
+   fb3ba:	movdqu 0x60(%rdi),%xmm8
+   fb3c0:	xorps  %xmm9,%xmm9
+   fb3c4:	call   fb040 <_aesni_encrypt8>
+   fb3c9:	movups %xmm2,(%rsi)
+   fb3cc:	movups %xmm3,0x10(%rsi)
+   fb3d0:	movups %xmm4,0x20(%rsi)
+   fb3d4:	movups %xmm5,0x30(%rsi)
+   fb3d8:	movups %xmm6,0x40(%rsi)
+   fb3dc:	movups %xmm7,0x50(%rsi)
+   fb3e0:	movups %xmm8,0x60(%rsi)
+   fb3e5:	jmp    fb7b4 <aesni_ecb_encrypt+0x554>
+   fb3ea:	nopw   0x0(%rax,%rax,1)
+   fb3f0:	movups (%rcx),%xmm0
+   fb3f3:	movups 0x10(%rcx),%xmm1
+   fb3f7:	lea    0x20(%rcx),%rcx
+   fb3fb:	xorps  %xmm0,%xmm2
+   fb3fe:	aesenc %xmm1,%xmm2
+   fb403:	dec    %eax
+   fb405:	movups (%rcx),%xmm1
+   fb408:	lea    0x10(%rcx),%rcx
+   fb40c:	jne    fb3fe <aesni_ecb_encrypt+0x19e>
+   fb40e:	aesenclast %xmm1,%xmm2
+   fb413:	movups %xmm2,(%rsi)
+   fb416:	jmp    fb7b4 <aesni_ecb_encrypt+0x554>
+   fb41b:	nopl   0x0(%rax,%rax,1)
+   fb420:	call   fabc0 <_aesni_encrypt2>
+   fb425:	movups %xmm2,(%rsi)
+   fb428:	movups %xmm3,0x10(%rsi)
+   fb42c:	jmp    fb7b4 <aesni_ecb_encrypt+0x554>
+   fb431:	nopl   0x0(%rax)
+   fb435:	data16 cs nopw 0x0(%rax,%rax,1)
+   fb440:	call   fac80 <_aesni_encrypt3>
+   fb445:	movups %xmm2,(%rsi)
+   fb448:	movups %xmm3,0x10(%rsi)
+   fb44c:	movups %xmm4,0x20(%rsi)
+   fb450:	jmp    fb7b4 <aesni_ecb_encrypt+0x554>
+   fb455:	data16 cs nopw 0x0(%rax,%rax,1)
+   fb460:	call   fad60 <_aesni_encrypt4>
+   fb465:	movups %xmm2,(%rsi)
+   fb468:	movups %xmm3,0x10(%rsi)
+   fb46c:	movups %xmm4,0x20(%rsi)
+   fb470:	movups %xmm5,0x30(%rsi)
+   fb474:	jmp    fb7b4 <aesni_ecb_encrypt+0x554>
+   fb479:	nopl   0x0(%rax)
+   fb480:	xorps  %xmm7,%xmm7
+   fb483:	call   fae80 <_aesni_encrypt6>
+   fb488:	movups %xmm2,(%rsi)
+   fb48b:	movups %xmm3,0x10(%rsi)
+   fb48f:	movups %xmm4,0x20(%rsi)
+   fb493:	movups %xmm5,0x30(%rsi)
+   fb497:	movups %xmm6,0x40(%rsi)
+   fb49b:	jmp    fb7b4 <aesni_ecb_encrypt+0x554>
+   fb4a0:	call   fae80 <_aesni_encrypt6>
+   fb4a5:	movups %xmm2,(%rsi)
+   fb4a8:	movups %xmm3,0x10(%rsi)
+   fb4ac:	movups %xmm4,0x20(%rsi)
+   fb4b0:	movups %xmm5,0x30(%rsi)
+   fb4b4:	movups %xmm6,0x40(%rsi)
+   fb4b8:	movups %xmm7,0x50(%rsi)
+   fb4bc:	jmp    fb7b4 <aesni_ecb_encrypt+0x554>
+   fb4c1:	nopl   0x0(%rax)
+   fb4c5:	data16 cs nopw 0x0(%rax,%rax,1)
+   fb4d0:	cmp    $0x80,%rdx
+   fb4d7:	jb     fb5ed <aesni_ecb_encrypt+0x38d>
+   fb4dd:	movdqu (%rdi),%xmm2
+   fb4e1:	movdqu 0x10(%rdi),%xmm3
+   fb4e6:	movdqu 0x20(%rdi),%xmm4
+   fb4eb:	movdqu 0x30(%rdi),%xmm5
+   fb4f0:	movdqu 0x40(%rdi),%xmm6
+   fb4f5:	movdqu 0x50(%rdi),%xmm7
+   fb4fa:	movdqu 0x60(%rdi),%xmm8
+   fb500:	movdqu 0x70(%rdi),%xmm9
+   fb506:	lea    0x80(%rdi),%rdi
+   fb50d:	sub    $0x80,%rdx
+   fb514:	jmp    fb57e <aesni_ecb_encrypt+0x31e>
+   fb516:	cs nopw 0x0(%rax,%rax,1)
+   fb520:	movups %xmm2,(%rsi)
+   fb523:	mov    %r11,%rcx
+   fb526:	movdqu (%rdi),%xmm2
+   fb52a:	mov    %r10d,%eax
+   fb52d:	movups %xmm3,0x10(%rsi)
+   fb531:	movdqu 0x10(%rdi),%xmm3
+   fb536:	movups %xmm4,0x20(%rsi)
+   fb53a:	movdqu 0x20(%rdi),%xmm4
+   fb53f:	movups %xmm5,0x30(%rsi)
+   fb543:	movdqu 0x30(%rdi),%xmm5
+   fb548:	movups %xmm6,0x40(%rsi)
+   fb54c:	movdqu 0x40(%rdi),%xmm6
+   fb551:	movups %xmm7,0x50(%rsi)
+   fb555:	movdqu 0x50(%rdi),%xmm7
+   fb55a:	movups %xmm8,0x60(%rsi)
+   fb55f:	movdqu 0x60(%rdi),%xmm8
+   fb565:	movups %xmm9,0x70(%rsi)
+   fb56a:	lea    0x80(%rsi),%rsi
+   fb571:	movdqu 0x70(%rdi),%xmm9
+   fb577:	lea    0x80(%rdi),%rdi
+   fb57e:	call   fb150 <_aesni_decrypt8>
+   fb583:	movups (%r11),%xmm0
+   fb587:	sub    $0x80,%rdx
+   fb58e:	jae    fb520 <aesni_ecb_encrypt+0x2c0>
+   fb590:	movups %xmm2,(%rsi)
+   fb593:	pxor   %xmm2,%xmm2
+   fb597:	mov    %r11,%rcx
+   fb59a:	movups %xmm3,0x10(%rsi)
+   fb59e:	pxor   %xmm3,%xmm3
+   fb5a2:	mov    %r10d,%eax
+   fb5a5:	movups %xmm4,0x20(%rsi)
+   fb5a9:	pxor   %xmm4,%xmm4
+   fb5ad:	movups %xmm5,0x30(%rsi)
+   fb5b1:	pxor   %xmm5,%xmm5
+   fb5b5:	movups %xmm6,0x40(%rsi)
+   fb5b9:	pxor   %xmm6,%xmm6
+   fb5bd:	movups %xmm7,0x50(%rsi)
+   fb5c1:	pxor   %xmm7,%xmm7
+   fb5c5:	movups %xmm8,0x60(%rsi)
+   fb5ca:	pxor   %xmm8,%xmm8
+   fb5cf:	movups %xmm9,0x70(%rsi)
+   fb5d4:	pxor   %xmm9,%xmm9
+   fb5d9:	lea    0x80(%rsi),%rsi
+   fb5e0:	add    $0x80,%rdx
+   fb5e7:	je     fb7b4 <aesni_ecb_encrypt+0x554>
+   fb5ed:	movups (%rdi),%xmm2
+   fb5f0:	cmp    $0x20,%rdx
+   fb5f4:	jb     fb690 <aesni_ecb_encrypt+0x430>
+   fb5fa:	movups 0x10(%rdi),%xmm3
+   fb5fe:	je     fb6c0 <aesni_ecb_encrypt+0x460>
+   fb604:	movups 0x20(%rdi),%xmm4
+   fb608:	cmp    $0x40,%rdx
+   fb60c:	jb     fb6e0 <aesni_ecb_encrypt+0x480>
+   fb612:	movups 0x30(%rdi),%xmm5
+   fb616:	je     fb710 <aesni_ecb_encrypt+0x4b0>
+   fb61c:	movups 0x40(%rdi),%xmm6
+   fb620:	cmp    $0x60,%rdx
+   fb624:	jb     fb740 <aesni_ecb_encrypt+0x4e0>
+   fb62a:	movups 0x50(%rdi),%xmm7
+   fb62e:	je     fb780 <aesni_ecb_encrypt+0x520>
+   fb634:	movups 0x60(%rdi),%xmm8
+   fb639:	movups (%rcx),%xmm0
+   fb63c:	xorps  %xmm9,%xmm9
+   fb640:	call   fb150 <_aesni_decrypt8>
+   fb645:	movups %xmm2,(%rsi)
+   fb648:	pxor   %xmm2,%xmm2
+   fb64c:	movups %xmm3,0x10(%rsi)
+   fb650:	pxor   %xmm3,%xmm3
+   fb654:	movups %xmm4,0x20(%rsi)
+   fb658:	pxor   %xmm4,%xmm4
+   fb65c:	movups %xmm5,0x30(%rsi)
+   fb660:	pxor   %xmm5,%xmm5
+   fb664:	movups %xmm6,0x40(%rsi)
+   fb668:	pxor   %xmm6,%xmm6
+   fb66c:	movups %xmm7,0x50(%rsi)
+   fb670:	pxor   %xmm7,%xmm7
+   fb674:	movups %xmm8,0x60(%rsi)
+   fb679:	pxor   %xmm8,%xmm8
+   fb67e:	pxor   %xmm9,%xmm9
+   fb683:	jmp    fb7b4 <aesni_ecb_encrypt+0x554>
+   fb688:	nopl   0x0(%rax,%rax,1)
+   fb690:	movups (%rcx),%xmm0
+   fb693:	movups 0x10(%rcx),%xmm1
+   fb697:	lea    0x20(%rcx),%rcx
+   fb69b:	xorps  %xmm0,%xmm2
+   fb69e:	aesdec %xmm1,%xmm2
+   fb6a3:	dec    %eax
+   fb6a5:	movups (%rcx),%xmm1
+   fb6a8:	lea    0x10(%rcx),%rcx
+   fb6ac:	jne    fb69e <aesni_ecb_encrypt+0x43e>
+   fb6ae:	aesdeclast %xmm1,%xmm2
+   fb6b3:	movups %xmm2,(%rsi)
+   fb6b6:	pxor   %xmm2,%xmm2
+   fb6ba:	jmp    fb7b4 <aesni_ecb_encrypt+0x554>
+   fb6bf:	nop
+   fb6c0:	call   fac20 <_aesni_decrypt2>
+   fb6c5:	movups %xmm2,(%rsi)
+   fb6c8:	pxor   %xmm2,%xmm2
+   fb6cc:	movups %xmm3,0x10(%rsi)
+   fb6d0:	pxor   %xmm3,%xmm3
+   fb6d4:	jmp    fb7b4 <aesni_ecb_encrypt+0x554>
+   fb6d9:	nopl   0x0(%rax)
+   fb6e0:	call   facf0 <_aesni_decrypt3>
+   fb6e5:	movups %xmm2,(%rsi)
+   fb6e8:	pxor   %xmm2,%xmm2
+   fb6ec:	movups %xmm3,0x10(%rsi)
+   fb6f0:	pxor   %xmm3,%xmm3
+   fb6f4:	movups %xmm4,0x20(%rsi)
+   fb6f8:	pxor   %xmm4,%xmm4
+   fb6fc:	jmp    fb7b4 <aesni_ecb_encrypt+0x554>
+   fb701:	nopl   0x0(%rax)
+   fb705:	data16 cs nopw 0x0(%rax,%rax,1)
+   fb710:	call   fadf0 <_aesni_decrypt4>
+   fb715:	movups %xmm2,(%rsi)
+   fb718:	pxor   %xmm2,%xmm2
+   fb71c:	movups %xmm3,0x10(%rsi)
+   fb720:	pxor   %xmm3,%xmm3
+   fb724:	movups %xmm4,0x20(%rsi)
+   fb728:	pxor   %xmm4,%xmm4
+   fb72c:	movups %xmm5,0x30(%rsi)
+   fb730:	pxor   %xmm5,%xmm5
+   fb734:	jmp    fb7b4 <aesni_ecb_encrypt+0x554>
+   fb736:	cs nopw 0x0(%rax,%rax,1)
+   fb740:	xorps  %xmm7,%xmm7
+   fb743:	call   faf60 <_aesni_decrypt6>
+   fb748:	movups %xmm2,(%rsi)
+   fb74b:	pxor   %xmm2,%xmm2
+   fb74f:	movups %xmm3,0x10(%rsi)
+   fb753:	pxor   %xmm3,%xmm3
+   fb757:	movups %xmm4,0x20(%rsi)
+   fb75b:	pxor   %xmm4,%xmm4
+   fb75f:	movups %xmm5,0x30(%rsi)
+   fb763:	pxor   %xmm5,%xmm5
+   fb767:	movups %xmm6,0x40(%rsi)
+   fb76b:	pxor   %xmm6,%xmm6
+   fb76f:	pxor   %xmm7,%xmm7
+   fb773:	jmp    fb7b4 <aesni_ecb_encrypt+0x554>
+   fb775:	data16 cs nopw 0x0(%rax,%rax,1)
+   fb780:	call   faf60 <_aesni_decrypt6>
+   fb785:	movups %xmm2,(%rsi)
+   fb788:	pxor   %xmm2,%xmm2
+   fb78c:	movups %xmm3,0x10(%rsi)
+   fb790:	pxor   %xmm3,%xmm3
+   fb794:	movups %xmm4,0x20(%rsi)
+   fb798:	pxor   %xmm4,%xmm4
+   fb79c:	movups %xmm5,0x30(%rsi)
+   fb7a0:	pxor   %xmm5,%xmm5
+   fb7a4:	movups %xmm6,0x40(%rsi)
+   fb7a8:	pxor   %xmm6,%xmm6
+   fb7ac:	movups %xmm7,0x50(%rsi)
+   fb7b0:	pxor   %xmm7,%xmm7
+   fb7b4:	xorps  %xmm0,%xmm0
+   fb7b7:	pxor   %xmm1,%xmm1
+   fb7bb:	repz ret
+   fb7bd:	nop
+   fb7be:	xchg   %ax,%ax
+
+0000000000171ba0 <bn_mul_mont>:
+  171ba0:	mov    %r9d,%r9d
+  171ba3:	mov    %rsp,%rax
+  171ba6:	test   $0x3,%r9d
+  171bad:	jne    171be0 <bn_mul_mont+0x40>
+  171baf:	cmp    $0x8,%r9d
+  171bb3:	jb     171be0 <bn_mul_mont+0x40>
+  171bb5:	mov    0x512bac(%rip),%r11d        # 684768 <OPENSSL_ia32cap_P+0x8>
+  171bbc:	cmp    %rsi,%rdx
+  171bbf:	jne    171e46 <bn_mul4x_mont+0x6>
+  171bc5:	test   $0x7,%r9d
+  171bcc:	je     1723a3 <bn_sqr8x_mont+0x3>
+  171bd2:	jmp    171e46 <bn_mul4x_mont+0x6>
+  171bd7:	nopw   0x0(%rax,%rax,1)
+  171be0:	push   %rbx
+  171be1:	push   %rbp
+  171be2:	push   %r12
+  171be4:	push   %r13
+  171be6:	push   %r14
+  171be8:	push   %r15
+  171bea:	neg    %r9
+  171bed:	mov    %rsp,%r11
+  171bf0:	lea    -0x10(%rsp,%r9,8),%r10
+  171bf5:	neg    %r9
+  171bf8:	and    $0xfffffffffffffc00,%r10
+  171bff:	sub    %r10,%r11
+  171c02:	and    $0xfffffffffffff000,%r11
+  171c09:	lea    (%r10,%r11,1),%rsp
+  171c0d:	mov    (%rsp),%r11
+  171c11:	cmp    %r10,%rsp
+  171c14:	ja     171c20 <bn_mul_mont+0x80>
+  171c16:	jmp    171c31 <bn_mul_mont+0x91>
+  171c18:	nopl   0x0(%rax,%rax,1)
+  171c20:	lea    -0x1000(%rsp),%rsp
+  171c28:	mov    (%rsp),%r11
+  171c2c:	cmp    %r10,%rsp
+  171c2f:	ja     171c20 <bn_mul_mont+0x80>
+  171c31:	mov    %rax,0x8(%rsp,%r9,8)
+  171c36:	mov    %rdx,%r12
+  171c39:	mov    (%r8),%r8
+  171c3c:	mov    (%r12),%rbx
+  171c40:	mov    (%rsi),%rax
+  171c43:	xor    %r14,%r14
+  171c46:	xor    %r15,%r15
+  171c49:	mov    %r8,%rbp
+  171c4c:	mul    %rbx
+  171c4f:	mov    %rax,%r10
+  171c52:	mov    (%rcx),%rax
+  171c55:	imul   %r10,%rbp
+  171c59:	mov    %rdx,%r11
+  171c5c:	mul    %rbp
+  171c5f:	add    %rax,%r10
+  171c62:	mov    0x8(%rsi),%rax
+  171c66:	adc    $0x0,%rdx
+  171c6a:	mov    %rdx,%r13
+  171c6d:	lea    0x1(%r15),%r15
+  171c71:	jmp    171c9d <bn_mul_mont+0xfd>
+  171c73:	xchg   %ax,%ax
+  171c75:	data16 cs nopw 0x0(%rax,%rax,1)
+  171c80:	add    %rax,%r13
+  171c83:	mov    (%rsi,%r15,8),%rax
+  171c87:	adc    $0x0,%rdx
+  171c8b:	add    %r11,%r13
+  171c8e:	mov    %r10,%r11
+  171c91:	adc    $0x0,%rdx
+  171c95:	mov    %r13,-0x10(%rsp,%r15,8)
+  171c9a:	mov    %rdx,%r13
+  171c9d:	mul    %rbx
+  171ca0:	add    %rax,%r11
+  171ca3:	mov    (%rcx,%r15,8),%rax
+  171ca7:	adc    $0x0,%rdx
+  171cab:	lea    0x1(%r15),%r15
+  171caf:	mov    %rdx,%r10
+  171cb2:	mul    %rbp
+  171cb5:	cmp    %r9,%r15
+  171cb8:	jne    171c80 <bn_mul_mont+0xe0>
+  171cba:	add    %rax,%r13
+  171cbd:	mov    (%rsi),%rax
+  171cc0:	adc    $0x0,%rdx
+  171cc4:	add    %r11,%r13
+  171cc7:	adc    $0x0,%rdx
+  171ccb:	mov    %r13,-0x10(%rsp,%r15,8)
+  171cd0:	mov    %rdx,%r13
+  171cd3:	mov    %r10,%r11
+  171cd6:	xor    %rdx,%rdx
+  171cd9:	add    %r11,%r13
+  171cdc:	adc    $0x0,%rdx
+  171ce0:	mov    %r13,-0x8(%rsp,%r9,8)
+  171ce5:	mov    %rdx,(%rsp,%r9,8)
+  171ce9:	lea    0x1(%r14),%r14
+  171ced:	jmp    171cf0 <bn_mul_mont+0x150>
+  171cef:	nop
+  171cf0:	mov    (%r12,%r14,8),%rbx
+  171cf4:	xor    %r15,%r15
+  171cf7:	mov    %r8,%rbp
+  171cfa:	mov    (%rsp),%r10
+  171cfe:	mul    %rbx
+  171d01:	add    %rax,%r10
+  171d04:	mov    (%rcx),%rax
+  171d07:	adc    $0x0,%rdx
+  171d0b:	imul   %r10,%rbp
+  171d0f:	mov    %rdx,%r11
+  171d12:	mul    %rbp
+  171d15:	add    %rax,%r10
+  171d18:	mov    0x8(%rsi),%rax
+  171d1c:	adc    $0x0,%rdx
+  171d20:	mov    0x8(%rsp),%r10
+  171d25:	mov    %rdx,%r13
+  171d28:	lea    0x1(%r15),%r15
+  171d2c:	jmp    171d4e <bn_mul_mont+0x1ae>
+  171d2e:	xchg   %ax,%ax
+  171d30:	add    %rax,%r13
+  171d33:	mov    (%rsi,%r15,8),%rax
+  171d37:	adc    $0x0,%rdx
+  171d3b:	add    %r10,%r13
+  171d3e:	mov    (%rsp,%r15,8),%r10
+  171d42:	adc    $0x0,%rdx
+  171d46:	mov    %r13,-0x10(%rsp,%r15,8)
+  171d4b:	mov    %rdx,%r13
+  171d4e:	mul    %rbx
+  171d51:	add    %rax,%r11
+  171d54:	mov    (%rcx,%r15,8),%rax
+  171d58:	adc    $0x0,%rdx
+  171d5c:	add    %r11,%r10
+  171d5f:	mov    %rdx,%r11
+  171d62:	adc    $0x0,%r11
+  171d66:	lea    0x1(%r15),%r15
+  171d6a:	mul    %rbp
+  171d6d:	cmp    %r9,%r15
+  171d70:	jne    171d30 <bn_mul_mont+0x190>
+  171d72:	add    %rax,%r13
+  171d75:	mov    (%rsi),%rax
+  171d78:	adc    $0x0,%rdx
+  171d7c:	add    %r10,%r13
+  171d7f:	mov    (%rsp,%r15,8),%r10
+  171d83:	adc    $0x0,%rdx
+  171d87:	mov    %r13,-0x10(%rsp,%r15,8)
+  171d8c:	mov    %rdx,%r13
+  171d8f:	xor    %rdx,%rdx
+  171d92:	add    %r11,%r13
+  171d95:	adc    $0x0,%rdx
+  171d99:	add    %r10,%r13
+  171d9c:	adc    $0x0,%rdx
+  171da0:	mov    %r13,-0x8(%rsp,%r9,8)
+  171da5:	mov    %rdx,(%rsp,%r9,8)
+  171da9:	lea    0x1(%r14),%r14
+  171dad:	cmp    %r9,%r14
+  171db0:	jb     171cf0 <bn_mul_mont+0x150>
+  171db6:	xor    %r14,%r14
+  171db9:	mov    (%rsp),%rax
+  171dbd:	mov    %r9,%r15
+  171dc0:	sbb    (%rcx,%r14,8),%rax
+  171dc4:	mov    %rax,(%rdi,%r14,8)
+  171dc8:	mov    0x8(%rsp,%r14,8),%rax
+  171dcd:	lea    0x1(%r14),%r14
+  171dd1:	dec    %r15
+  171dd4:	jne    171dc0 <bn_mul_mont+0x220>
+  171dd6:	sbb    $0x0,%rax
+  171dda:	mov    $0xffffffffffffffff,%rbx
+  171de1:	xor    %rax,%rbx
+  171de4:	xor    %r14,%r14
+  171de7:	mov    %r9,%r15
+  171dea:	mov    (%rdi,%r14,8),%rcx
+  171dee:	mov    (%rsp,%r14,8),%rdx
+  171df2:	and    %rbx,%rcx
+  171df5:	and    %rax,%rdx
+  171df8:	mov    %r9,(%rsp,%r14,8)
+  171dfc:	or     %rcx,%rdx
+  171dff:	mov    %rdx,(%rdi,%r14,8)
+  171e03:	lea    0x1(%r14),%r14
+  171e07:	sub    $0x1,%r15
+  171e0b:	jne    171dea <bn_mul_mont+0x24a>
+  171e0d:	mov    0x8(%rsp,%r9,8),%rsi
+  171e12:	mov    $0x1,%rax
+  171e19:	mov    -0x30(%rsi),%r15
+  171e1d:	mov    -0x28(%rsi),%r14
+  171e21:	mov    -0x20(%rsi),%r13
+  171e25:	mov    -0x18(%rsi),%r12
+  171e29:	mov    -0x10(%rsi),%rbp
+  171e2d:	mov    -0x8(%rsi),%rbx
+  171e31:	lea    (%rsi),%rsp
+  171e34:	repz ret
+  171e36:	nop
+  171e37:	nopw   0x0(%rax,%rax,1)
+
+00000000002ac2d0 <OPENSSL_cleanse>:
+  2ac2d0:	endbr64
+  2ac2d4:	xor    %rax,%rax
+  2ac2d7:	cmp    $0xf,%rsi
+  2ac2db:	jae    2ac300 <OPENSSL_cleanse+0x30>
+  2ac2dd:	cmp    $0x0,%rsi
+  2ac2e1:	je     2ac2ef <OPENSSL_cleanse+0x1f>
+  2ac2e3:	mov    %al,(%rdi)
+  2ac2e5:	sub    $0x1,%rsi
+  2ac2e9:	lea    0x1(%rdi),%rdi
+  2ac2ed:	jne    2ac2e3 <OPENSSL_cleanse+0x13>
+  2ac2ef:	repz ret
+  2ac2f1:	nop
+  2ac2f2:	nopl   (%rax)
+  2ac2f5:	data16 cs nopw 0x0(%rax,%rax,1)
+  2ac300:	test   $0x7,%rdi
+  2ac307:	je     2ac315 <OPENSSL_cleanse+0x45>
+  2ac309:	mov    %al,(%rdi)
+  2ac30b:	lea    -0x1(%rsi),%rsi
+  2ac30f:	lea    0x1(%rdi),%rdi
+  2ac313:	jmp    2ac300 <OPENSSL_cleanse+0x30>
+  2ac315:	mov    %rax,(%rdi)
+  2ac318:	lea    -0x8(%rsi),%rsi
+  2ac31c:	test   $0xfffffffffffffff8,%rsi
+  2ac323:	lea    0x8(%rdi),%rdi
+  2ac327:	jne    2ac315 <OPENSSL_cleanse+0x45>
+  2ac329:	cmp    $0x0,%rsi
+  2ac32d:	jne    2ac2e3 <OPENSSL_cleanse+0x13>
+  2ac32f:	repz ret
+  2ac331:	nop
+  2ac332:	nopl   (%rax)
+  2ac335:	data16 cs nopw 0x0(%rax,%rax,1)
+

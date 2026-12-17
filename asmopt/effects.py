@@ -17,7 +17,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from asmopt.parse import Decorated, Imm, Indirect, Insn, Mem, Reg, Target
-from asmopt.regs import RegSlice, is_register, read_slice, write_slice
+from asmopt.regs import RegSlice, is_register, parent_of, read_slice, write_slice
 
 ARITH_FLAGS = frozenset({"cf", "pf", "af", "zf", "sf", "of"})
 
@@ -105,6 +105,19 @@ _IMPLICIT: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
     "cwtd": (("rax",), ("rdx",)),
 }
 
+#: Vector instructions that DO write EFLAGS. Everything else in the SSE/AVX
+#: world leaves flags alone, which is what lets the vector fallback below be
+#: both safe and useful.
+VECTOR_FLAG_WRITERS = frozenset({
+    "comiss", "comisd", "ucomiss", "ucomisd",
+    "vcomiss", "vcomisd", "vucomiss", "vucomisd",
+    "ptest", "vptest", "vtestps", "vtestpd",
+    "ktestb", "ktestw", "ktestd", "ktestq",
+    "kortestb", "kortestw", "kortestd", "kortestq",
+    "pcmpestri", "pcmpistri", "pcmpestrm", "pcmpistrm",
+    "vpcmpestri", "vpcmpistri", "vpcmpestrm", "vpcmpistrm",
+})
+
 _PUSH = frozenset({"push", "pushq", "pushw"})
 _POP = frozenset({"pop", "popq", "popw"})
 _RET = frozenset({"ret", "retq", "repz ret"})
@@ -128,6 +141,17 @@ class Effects:
         return flag in self.flags_read
 
 
+def _is_move_like(mnemonic: str) -> bool:
+    """Does this instruction merely transfer a value?
+
+    Derived structurally from the name rather than copied from
+    asmopt.classify's table, so the locked cross-check between the two
+    memory-access derivations keeps its value.
+    """
+    base = mnemonic[1:] if mnemonic.startswith("v") else mnemonic
+    return base.startswith("mov") or base in ("lddqu", "movbe")
+
+
 def _unwrap(op: object) -> object:
     while isinstance(op, (Decorated, Indirect)):
         op = op.inner
@@ -141,7 +165,7 @@ def _mask_reads(op: object) -> frozenset[RegSlice]:
     return frozenset()
 
 
-def _lookup(mnemonic: str, n_operands: int):
+def _lookup(mnemonic: str, n_operands: int, vector: bool = False):
     """(dest mode, flags written, flags read, conservative)."""
     m = mnemonic
     if m in _TABLE:
@@ -163,14 +187,30 @@ def _lookup(mnemonic: str, n_operands: int):
 
     if m in ("imul",):
         return "rw", ARITH_FLAGS, NONE, False
+
+    if vector:
+        # SSE/AVX arithmetic writes no EFLAGS. Destination mode is "rw" rather
+        # than "w" deliberately: a legacy two-operand form (aesenc, pxor) and a
+        # merge-masked VEX form really do read their destination, and claiming
+        # an extra read only ever keeps a value live, which blocks an
+        # optimisation instead of enabling a wrong one.
+        if m in VECTOR_FLAG_WRITERS:
+            return "-", ARITH_FLAGS, NONE, False
+        return "rw", NONE, NONE, False
+
     return "rw", ARITH_FLAGS, ARITH_FLAGS, True
 
 
 def effects_of(insn: Insn) -> Effects:
     m = insn.mnemonic
     ops = insn.operands
-    mode, flags_w, flags_r, conservative = _lookup(m, len(ops))
     is_vex = m.startswith("v") or any(p.startswith("{") for p in insn.prefixes)
+    has_vector = any(
+        isinstance(o := _unwrap(raw), Reg) and is_register(o.name)
+        and parent_of(o.name).startswith(("zmm", "mm", "k"))
+        for raw in ops
+    )
+    mode, flags_w, flags_r, conservative = _lookup(m, len(ops), has_vector)
 
     reads: set[RegSlice] = set()
     writes: set[RegSlice] = set()
@@ -190,7 +230,10 @@ def effects_of(insn: Insn) -> Effects:
             if not no_deref:
                 if i != last or mode == "-":
                     reads_mem = True
-                elif mode == "w":
+                elif mode == "w" or _is_move_like(m):
+                    # A move to memory is a pure store. The "rw" default exists
+                    # for legacy two-operand REGISTER destinations (aesenc,
+                    # pxor), and must not invent a load that is not there.
                     writes_mem = True
                 else:
                     reads_mem = writes_mem = True

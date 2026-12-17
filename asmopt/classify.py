@@ -113,6 +113,17 @@ _VECTOR_MNEMONIC_PREFIXES = ("v", "p", "aes", "sha", "pcl", "movup", "movap",
                              "mins", "rcps", "rsqrts", "cvts", "rounds")
 
 
+def _transfers_only(mnemonic: str) -> bool:
+    """Does this instruction only move a value, never read its destination?
+
+    Structural rather than a list: PURE_WRITE_DEST was hand-maintained and kept
+    missing members (movd, vmovd, movhps, vmovq were all reported as reading
+    the memory they store to). Any mnemonic whose name is a `mov` transfers.
+    """
+    base = mnemonic[1:] if mnemonic.startswith("v") else mnemonic
+    return base.startswith("mov") or base in ("lddqu", "movbe")
+
+
 def _strip_suffix(mnemonic: str) -> str:
     """`movl` -> `mov` for table lookups that ignore operand size."""
     if mnemonic in PURE_WRITE_DEST or mnemonic in READ_ONLY_DEST:
@@ -158,7 +169,7 @@ def memory_access(insn: Insn) -> MemAccess:
                 continue
             if base in READ_ONLY_DEST or m in READ_ONLY_OPERAND:
                 reads = True
-            elif base in PURE_WRITE_DEST or m.startswith("set"):
+            elif base in PURE_WRITE_DEST or m.startswith("set") or _transfers_only(m):
                 writes = True
             else:
                 reads = writes = True       # read-modify-write

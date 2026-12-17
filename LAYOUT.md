@@ -67,6 +67,50 @@ Of 14 kernels sampled, 6 were unmeasurable at a 1% floor (82 ns – 1.6 ms,
 floors 2–50%). Duration alone does not predict it: `bs8` at 43.9 ms has a
 0.06% floor and `area_aos` at 6.2 ms has 5.7%.
 
+## The full per-module sweep — placement swings 2.4x
+
+`tools/module_sweep.py` then compared GCC's default `stc` against `simple`
+across all 21 modules and all 166 kernels, building twice per module and
+measuring every kernel that clears its own A/A floor.
+
+| | |
+|---|---|
+| kernels compared | 104 (63 excluded: floor above 1% this session) |
+| gained beyond their floor | 34 |
+| **regressed** beyond their floor | **43** |
+| within their floor | 27 |
+
+| fastest | | slowest | |
+|---|---|---|---|
+| `hard/chromatic_ie` | **1.462x** | `clique/degrees` | **0.585x** |
+| `reduce/csum_pair` | 1.295x | `clique/dsatur_select` | 0.697x |
+| `sat/subsume_soa` | 1.233x | `sat/pure_lit` | 0.769x |
+| `mob/mob_blocked` | 1.166x | `clique/common_nbrs` | 0.874x |
+
+Both extremes reproduce on re-verification: `chromatic_ie` at **1.426x**
+(floor 0.63%) and `degrees` at **0.588x** (floor 0.14%).
+
+### What that means
+
+Placement moves these kernels across a **2.4x span**, which is larger than any
+other lever measured in this project. And neither GCC heuristic is close to
+optimal: `simple` beats `stc` by 43% on one kernel and loses to it by 41% on
+another. If `stc` were a good choice, nothing could beat it by 43%; if `simple`
+were, nothing could beat it by 41%. Both are guessing.
+
+More kernels regress (43) than gain (34), so `simple` is not "better" — it is
+*differently arbitrary*. That also makes a per-module flag the wrong
+granularity: a module mixes +46% and -41% kernels, and the geomean that
+results is close to 1.0 by cancellation rather than by agreement. Nine modules
+scored "adopt" by that criterion, several at noise-level geomeans
+(`blas3` 1.000x, `tsp` 1.001x) — which says more about the criterion than the
+flag.
+
+**The conclusion is the opposite of a flag recommendation: placement is a big
+lever that GCC decides badly, per function, in both directions.** That is a
+case for deciding it per function with a profile, not for picking a different
+global heuristic.
+
 ## What this does and does not license
 
 **Does:** building a CFG-driven block placement pass. The headroom is real
@@ -74,12 +118,14 @@ floors 2–50%). Duration alone does not predict it: `bs8` at 43.9 ms has a
 asm-level lever not subsumed by out-of-order execution — the core cannot
 undo a badly placed branch.
 
-**Does not:** claiming a general win. Two of fourteen kernels, both branchy.
-The immediate, zero-code action is cheaper than a pass: test
-`-freorder-blocks-algorithm=simple` **per module** in the omni build, the same
-way `pgo-gated-per-module` handled PGO, since it is a loss on some kernels
-(`subsume_soa`'s sweep shows `no-reorder-blocks` at 1.038x but
-`reorder-simple` at 1.185x, while elsewhere `reorder-simple` is 0.938x).
+**Does not:** recommending `-freorder-blocks-algorithm=simple`. The full sweep
+retired that idea — 43 kernels regress against 34 that gain, and per module the
+two cancel into a geomean near 1.0. Do not ship it globally or per module.
+
+**Also does not:** claiming all 166 kernels were assessed. 63 of 104 were
+excluded this session for floors above 1%, with a browser competing for CPU.
+The extremes are far outside any plausible floor and were re-verified, but the
+counts of gains and regressions would shift in a quiet session.
 
 A measured flag is only valid in the build it was measured in, so every row in
 `stats/layout.json` records the full CFLAGS and the gcc version.

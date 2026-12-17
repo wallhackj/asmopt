@@ -1,0 +1,212 @@
+{
+ "sat": {
+  "verdict": "adopt",
+  "geomean": 1.024353868705624,
+  "moved": 8,
+  "regressions": 2,
+  "kernels": 8,
+  "cflags": "-O3 -march=znver1 -fno-math-errno -falign-functions=64 -fstack-protector-strong -fcf-protection=full -fno-omit-frame-pointer -freorder-blocks-algorithm=simple",
+  "gcc": "gcc (GCC) 15.3.0",
+  "when": 1797547020
+ },
+ "bits": {
+  "verdict": "decline",
+  "geomean": 0.9976142917715207,
+  "moved": 6,
+  "regressions": 4,
+  "kernels": 11,
+  "cflags": "-O3 -march=znver1 -fno-math-errno -falign-functions=64 -fstack-protector-strong -fcf-protection=full -fno-omit-frame-pointer -freorder-blocks-algorithm=simple",
+  "gcc": "gcc (GCC) 15.3.0",
+  "when": 1797545565
+ },
+ "blas1": {
+  "verdict": "decline",
+  "geomean": 0.9931183534454165,
+  "moved": 9,
+  "regressions": 5,
+  "kernels": 11,
+  "cflags": "-O3 -march=znver1 -fno-math-errno -falign-functions=64 -fstack-protector-strong -fcf-protection=full -fno-omit-frame-pointer -freorder-blocks-algorithm=simple",
+  "gcc": "gcc (GCC) 15.3.0",
+  "when": 1797545667
+ },
+ "blas2": {
+  "verdict": "adopt",
+  "geomean": 1.0290478553280114,
+  "moved": 3,
+  "regressions": 0,
+  "kernels": 4,
+  "cflags": "-O3 -march=znver1 -fno-math-errno -falign-functions=64 -fstack-protector-strong -fcf-protection=full -fno-omit-frame-pointer -freorder-blocks-algorithm=simple",
+  "gcc": "gcc (GCC) 15.3.0",
+  "when": 1797545729
+ },
+ "blas3": {
+  "verdict": "adopt",
+  "geomean": 1.000006007580666,
+  "moved": 3,
+  "regressions": 2,
+  "kernels": 7,
+  "cflags": "-O3 -march=znver1 -fno-math-errno -falign-functions=64 -fstack-protector-strong -fcf-protection=full -fno-omit-frame-pointer -freorder-blocks-algorithm=simple",
+  "gcc": "gcc (GCC) 15.3.0",
+  "when": 1797545814
+ },
+ "clique": {
+  "verdict": "decline",
+  "geomean": 0.8774453982413283,
+  "moved": 8,
+  "regressions": 7,
+  "kernels": 8,
+  "cflags": "-O3 -march=znver1 -fno-math-errno -falign-functions=64 -fstack-protector-strong -fcf-protection=full -fno-omit-frame-pointer -freorder-blocks-algorithm=simple",
+  "gcc": "gcc (GCC) 15.3.0",
+  "when": 1797545874
+ },
+ "cover": {
+  "verdict": "adopt",
+  "geomean": 1.0043133192042373,
+  "moved": 3,
+  "regressions": 1,
+  "kernels": 3,
+  "cflags": "-O3 -march=znver1 -fno-math-errno -falign-functions=64 -fstack-protector-strong -fcf-protection=full -fno-omit-frame-pointer -freorder-blocks-algorithm=simple",
+  "gcc": "gcc (GCC) 15.3.0",
+  "when": 1797545917
+ },
+ "generic": {
+  "verdict": "adopt",
+  "geomean": 1.0087012730987137,
+  "moved": 2,
+  "regressions": 1,
+  "kernels": 2,
+  "cflags": "-O3 -march=znver1 -fno-math-errno -falign-functions=64 -fstack-protector-strong -fcf-protection=full -fno-omit-frame-pointer -freorder-blocks-algorithm=simple",
+  "gcc": "gcc (GCC) 15.3.0",
+  "when": 1797545943
+ },
+ "grade": {
+  "verdict": "adopt",
+  "geomean": 1.0072200598893577,
+  "moved": 1,
+  "regressions": 0,
+  "kernels": 1,
+  "cflags": "-O3 -march=znver1 -fno-math-errno -falign-functions=64 -fstack-protector-strong -fcf-protection=full -fno-omit-frame-pointer -freorder-blocks-algorithm=simple",
+  "gcc": "gcc (GCC) 15.3.0",
+  "when": 1797545961
+ },
+ "hard": {
+  "verdict": "adopt",
+  "geomean": 1.1122389800135615,
+  "moved": 3,
+  "regressions": 2,
+  "kernels": 4,
+  "cflags": "-O3 -march=znver1 -fno-math-errno -falign-functions=64 -fstack-protector-strong -fcf-protection=full -fno-omit-frame-pointer -freorder-blocks-algorithm=simple",
+  "gcc": "gcc (GCC) 15.3.0",
+  "when": 1797546065
+ },
+ "layout": {
+  "verdict": "decline",
+  "geomean": 0.9977646749773413,
+  "moved": 2,
+  "regressions": 2,
+  "kernels": 2,
+  "cflags": "-O3 -march=znver1 -fno-math-errno -falign-functions=64 -fstack-protector-strong -fcf-protection=full -fno-omit-frame-pointer -freorder-blocks-algorithm=simple",
+  "gcc": "gcc (GCC) 15.3.0",
+  "when": 1797546379
+ },
+ "mlp": {
+  "verdict": "decline",
+  "geomean": 0.9948605358053056,
+  "moved": 2,
+  "regressions": 2,
+  "kernels": 3,
+  "cflags": "-O3 -march=znver1 -fno-math-errno -falign-functions=64 -fstack-protector-strong -fcf-protection=full -fno-omit-frame-pointer -freorder-blocks-algorithm=simple",
+  "gcc": "gcc (GCC) 15.3.0",
+  "when": 1797546640
+ },
+ "mob": {
+  "verdict": "adopt",
+  "geomean": 1.0152776296066057,
+  "moved": 3,
+  "regressions": 1,
+  "kernels": 3,
+  "cflags": "-O3 -march=znver1 -fno-math-errno -falign-functions=64 -fstack-protector-strong -fcf-protection=full -fno-omit-frame-pointer -freorder-blocks-algorithm=simple",
+  "gcc": "gcc (GCC) 15.3.0",
+  "when": 1797546665
+ },
+ "monad": {
+  "verdict": "decline",
+  "geomean": 0.999305174707378,
+  "moved": 2,
+  "regressions": 1,
+  "kernels": 4,
+  "cflags": "-O3 -march=znver1 -fno-math-errno -falign-functions=64 -fstack-protector-strong -fcf-protection=full -fno-omit-frame-pointer -freorder-blocks-algorithm=simple",
+  "gcc": "gcc (GCC) 15.3.0",
+  "when": 1797546701
+ },
+ "opt": {
+  "verdict": "decline",
+  "geomean": 0.993502096021675,
+  "moved": 2,
+  "regressions": 2,
+  "kernels": 4,
+  "cflags": "-O3 -march=znver1 -fno-math-errno -falign-functions=64 -fstack-protector-strong -fcf-protection=full -fno-omit-frame-pointer -freorder-blocks-algorithm=simple",
+  "gcc": "gcc (GCC) 15.3.0",
+  "when": 1797546746
+ },
+ "reduce": {
+  "verdict": "adopt",
+  "geomean": 1.0756208330896635,
+  "moved": 4,
+  "regressions": 1,
+  "kernels": 5,
+  "cflags": "-O3 -march=znver1 -fno-math-errno -falign-functions=64 -fstack-protector-strong -fcf-protection=full -fno-omit-frame-pointer -freorder-blocks-algorithm=simple",
+  "gcc": "gcc (GCC) 15.3.0",
+  "when": 1797546938
+ },
+ "struct": {
+  "verdict": "decline",
+  "geomean": 0.9935489921066138,
+  "moved": 6,
+  "regressions": 5,
+  "kernels": 6,
+  "cflags": "-O3 -march=znver1 -fno-math-errno -falign-functions=64 -fstack-protector-strong -fcf-protection=full -fno-omit-frame-pointer -freorder-blocks-algorithm=simple",
+  "gcc": "gcc (GCC) 15.3.0",
+  "when": 1797547067
+ },
+ "sum": {
+  "verdict": "decline",
+  "geomean": 0.9475811276405697,
+  "moved": 1,
+  "regressions": 1,
+  "kernels": 3,
+  "cflags": "-O3 -march=znver1 -fno-math-errno -falign-functions=64 -fstack-protector-strong -fcf-protection=full -fno-omit-frame-pointer -freorder-blocks-algorithm=simple",
+  "gcc": "gcc (GCC) 15.3.0",
+  "when": 1797547129
+ },
+ "tail": {
+  "verdict": "decline",
+  "geomean": 0.9817365394921254,
+  "moved": 1,
+  "regressions": 1,
+  "kernels": 2,
+  "cflags": "-O3 -march=znver1 -fno-math-errno -falign-functions=64 -fstack-protector-strong -fcf-protection=full -fno-omit-frame-pointer -freorder-blocks-algorithm=simple",
+  "gcc": "gcc (GCC) 15.3.0",
+  "when": 1797547142
+ },
+ "tsp": {
+  "verdict": "adopt",
+  "geomean": 1.000563474224213,
+  "moved": 6,
+  "regressions": 2,
+  "kernels": 8,
+  "cflags": "-O3 -march=znver1 -fno-math-errno -falign-functions=64 -fstack-protector-strong -fcf-protection=full -fno-omit-frame-pointer -freorder-blocks-algorithm=simple",
+  "gcc": "gcc (GCC) 15.3.0",
+  "when": 1797547232
+ },
+ "width": {
+  "verdict": "decline",
+  "geomean": 0.9987260289783387,
+  "moved": 2,
+  "regressions": 1,
+  "kernels": 4,
+  "cflags": "-O3 -march=znver1 -fno-math-errno -falign-functions=64 -fstack-protector-strong -fcf-protection=full -fno-omit-frame-pointer -freorder-blocks-algorithm=simple",
+  "gcc": "gcc (GCC) 15.3.0",
+  "when": 1797547270
+ }
+}

@@ -236,7 +236,7 @@ def main() -> int:
     print(f"saved {len(fresh)} rows to {STATS} ({len(rows) + len(fresh)} total)\n")
 
     # The headline: the biggest placement-only speedup seen.
-    print(f"{'kernel':18}{'floor':>8}{'best variant':>22}{'speedup':>9}  verdict")
+    print(f"{'kernel':18}{'floor':>8}{'fastest':>20}{'':>8}{'slowest':>20}{'':>8}  verdict")
     best = None
     for kernel, variants in by_kernel.items():
         base = variants.get("base")
@@ -245,14 +245,21 @@ def main() -> int:
         cands = {k: v for k, v in variants.items() if k != "base"}
         if not cands:
             continue
-        name = min(cands, key=cands.get)
-        speedup = base / cands[name]
-        gain = (speedup - 1) * 100
         floor = floors[kernel]
-        verdict = "REAL" if gain > floor else "within noise"
-        print(f"{kernel:18}{floor:7.1f}%{name:>22}{speedup:8.3f}x  {verdict}")
-        if verdict == "REAL" and (best is None or speedup > best[2]):
-            best = (kernel, name, speedup, floor)
+        fastest = min(cands, key=cands.get)
+        slowest = max(cands, key=cands.get)
+        up, down = base / cands[fastest], base / cands[slowest]
+        # Report the worst regression too. Looking only for the fastest variant
+        # made `degrees` -- where EVERY variant regresses, the worst by 41% --
+        # print "within noise" instead of flagging the loss.
+        gain_real = (up - 1) * 100 > floor
+        loss_real = (1 - down) * 100 > floor
+        verdict = ("gain" if gain_real else "") + ("/" if gain_real and loss_real else "") \
+            + ("REGRESSION" if loss_real else "")
+        print(f"{kernel:18}{floor:7.2f}%{fastest:>20}{up:8.3f}x"
+              f"{slowest:>20}{down:8.3f}x  {verdict or 'within noise'}")
+        if gain_real and (best is None or up > best[2]):
+            best = (kernel, fastest, up, floor)
     print()
     if best:
         print(f"BEST placement-only win clearing its A/A floor: {best[2]:.3f}x "

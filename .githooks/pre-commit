@@ -1,0 +1,10 @@
+#!/bin/sh
+# Refuse a commit that modifies a locked test without a recorded unlock.
+python3 "$(git rev-parse --show-toplevel)/tools/verify_locks.py" || {
+  status=$?
+  [ "$status" = "2" ] && exit 0   # new tests are fine
+  echo
+  echo "pre-commit: locked tests changed. Get approval, write tests/UNLOCKS.md,"
+  echo "then: tools/verify_locks.py --force"
+  exit 1
+}

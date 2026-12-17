@@ -1,0 +1,250 @@
+"""What each instruction reads and writes: registers, flags, memory.
+
+These are the nodes of the dependency graph, and every fusion rule's side
+condition is a liveness query folded over them. The table covers the mnemonics
+that matter and **everything else becomes a barrier** -- assumed to read and
+write every flag and memory, and to read and write its operands. 134 mnemonics
+cover 99% of libcrypto, so the table is permanently incomplete; incompleteness
+must cost optimisations, never correctness.
+
+Memory access is derived here from its own operand walk rather than calling
+asmopt.classify. The duplication is deliberate: tests/locked/test_effects.py
+cross-checks the two derivations against the whole corpus, so a drift in either
+is caught instead of being agreed upon by a single shared bug.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+from asmopt.parse import Decorated, Imm, Indirect, Insn, Mem, Reg, Target
+from asmopt.regs import RegSlice, is_register, read_slice, write_slice
+
+ARITH_FLAGS = frozenset({"cf", "pf", "af", "zf", "sf", "of"})
+
+#: Condition suffix -> flags the condition inspects.
+COND_FLAGS: dict[str, frozenset[str]] = {
+    "o": frozenset({"of"}), "no": frozenset({"of"}),
+    "b": frozenset({"cf"}), "c": frozenset({"cf"}), "nae": frozenset({"cf"}),
+    "ae": frozenset({"cf"}), "nb": frozenset({"cf"}), "nc": frozenset({"cf"}),
+    "e": frozenset({"zf"}), "z": frozenset({"zf"}),
+    "ne": frozenset({"zf"}), "nz": frozenset({"zf"}),
+    "be": frozenset({"cf", "zf"}), "na": frozenset({"cf", "zf"}),
+    "a": frozenset({"cf", "zf"}), "nbe": frozenset({"cf", "zf"}),
+    "s": frozenset({"sf"}), "ns": frozenset({"sf"}),
+    "p": frozenset({"pf"}), "pe": frozenset({"pf"}),
+    "np": frozenset({"pf"}), "po": frozenset({"pf"}),
+    "l": frozenset({"sf", "of"}), "nge": frozenset({"sf", "of"}),
+    "ge": frozenset({"sf", "of"}), "nl": frozenset({"sf", "of"}),
+    "le": frozenset({"zf", "sf", "of"}), "ng": frozenset({"zf", "sf", "of"}),
+    "g": frozenset({"zf", "sf", "of"}), "nle": frozenset({"zf", "sf", "of"}),
+}
+
+NONE: frozenset[str] = frozenset()
+_NO_CF = ARITH_FLAGS - {"cf"}
+_CF_OF = frozenset({"cf", "of"})
+
+# mnemonic -> (dest mode, flags written, flags read)
+#   "w"    destination is written, not read
+#   "rw"   destination is read and written
+#   "-"    no register destination (flags only, or no output at all)
+_TABLE: dict[str, tuple[str, frozenset[str], frozenset[str]]] = {
+    "lea": ("w", NONE, NONE),
+    "mov": ("w", NONE, NONE), "movabs": ("w", NONE, NONE),
+    "movzb": ("w", NONE, NONE), "movzw": ("w", NONE, NONE),
+    "movsb": ("w", NONE, NONE), "movsw": ("w", NONE, NONE),
+    "movsl": ("w", NONE, NONE), "movslq": ("w", NONE, NONE),
+    "movzbl": ("w", NONE, NONE), "movzwl": ("w", NONE, NONE),
+    "movzbq": ("w", NONE, NONE), "movzwq": ("w", NONE, NONE),
+    "movsbl": ("w", NONE, NONE), "movswl": ("w", NONE, NONE),
+    "movsbq": ("w", NONE, NONE), "movswq": ("w", NONE, NONE),
+    "movbe": ("w", NONE, NONE),
+    "add": ("rw", ARITH_FLAGS, NONE), "sub": ("rw", ARITH_FLAGS, NONE),
+    "and": ("rw", ARITH_FLAGS, NONE), "or": ("rw", ARITH_FLAGS, NONE),
+    "xor": ("rw", ARITH_FLAGS, NONE), "neg": ("rw", ARITH_FLAGS, NONE),
+    "adc": ("rw", ARITH_FLAGS, frozenset({"cf"})),
+    "sbb": ("rw", ARITH_FLAGS, frozenset({"cf"})),
+    "adcx": ("rw", frozenset({"cf"}), frozenset({"cf"})),
+    "adox": ("rw", frozenset({"of"}), frozenset({"of"})),
+    "not": ("rw", NONE, NONE),                    # the one logic op with no flags
+    "inc": ("rw", _NO_CF, NONE),                  # does not write CF
+    "dec": ("rw", _NO_CF, NONE),
+    "shl": ("rw", ARITH_FLAGS, NONE), "sal": ("rw", ARITH_FLAGS, NONE),
+    "shr": ("rw", ARITH_FLAGS, NONE), "sar": ("rw", ARITH_FLAGS, NONE),
+    "shld": ("rw", ARITH_FLAGS, NONE), "shrd": ("rw", ARITH_FLAGS, NONE),
+    "rol": ("rw", _CF_OF, NONE), "ror": ("rw", _CF_OF, NONE),
+    "rcl": ("rw", _CF_OF, frozenset({"cf"})),
+    "rcr": ("rw", _CF_OF, frozenset({"cf"})),
+    "bswap": ("rw", NONE, NONE),
+    "bsf": ("w", ARITH_FLAGS, NONE), "bsr": ("w", ARITH_FLAGS, NONE),
+    "popcnt": ("w", ARITH_FLAGS, NONE),
+    "lzcnt": ("w", ARITH_FLAGS, NONE), "tzcnt": ("w", ARITH_FLAGS, NONE),
+    "bt": ("-", ARITH_FLAGS, NONE),
+    "btc": ("rw", ARITH_FLAGS, NONE), "btr": ("rw", ARITH_FLAGS, NONE),
+    "bts": ("rw", ARITH_FLAGS, NONE),
+    "cmp": ("-", ARITH_FLAGS, NONE), "test": ("-", ARITH_FLAGS, NONE),
+    "nop": ("-", NONE, NONE), "nopw": ("-", NONE, NONE),
+    "nopl": ("-", NONE, NONE), "nopq": ("-", NONE, NONE),
+    "endbr64": ("-", NONE, NONE), "endbr32": ("-", NONE, NONE),
+    "jmp": ("-", NONE, NONE),
+    "xchg": ("rw", NONE, NONE),
+    "xadd": ("rw", ARITH_FLAGS, NONE),
+}
+
+#: Instructions with implicit rax/rdx operands, keyed by base mnemonic:
+#: (extra reads, extra writes).
+_IMPLICIT: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
+    "mul": (("rax",), ("rax", "rdx")),
+    "imul1": (("rax",), ("rax", "rdx")),
+    "div": (("rax", "rdx"), ("rax", "rdx")),
+    "idiv": (("rax", "rdx"), ("rax", "rdx")),
+    "cqto": (("rax",), ("rdx",)), "cqo": (("rax",), ("rdx",)),
+    "cltd": (("rax",), ("rdx",)), "cdq": (("rax",), ("rdx",)),
+    "cltq": (("rax",), ("rax",)), "cdqe": (("rax",), ("rax",)),
+    "cwtl": (("rax",), ("rax",)), "cwde": (("rax",), ("rax",)),
+    "cbtw": (("rax",), ("rax",)), "cbw": (("rax",), ("rax",)),
+    "cwtd": (("rax",), ("rdx",)),
+}
+
+_PUSH = frozenset({"push", "pushq", "pushw"})
+_POP = frozenset({"pop", "popq", "popw"})
+_RET = frozenset({"ret", "retq", "repz ret"})
+_SUFFIXES = ("b", "w", "l", "q")
+
+
+@dataclass(frozen=True, slots=True)
+class Effects:
+    reads: frozenset[RegSlice]
+    writes: frozenset[RegSlice]
+    flags_read: frozenset[str]
+    flags_written: frozenset[str]
+    reads_memory: bool
+    writes_memory: bool
+    conservative: bool
+
+    def writes_flag(self, flag: str) -> bool:
+        return flag in self.flags_written
+
+    def reads_flag(self, flag: str) -> bool:
+        return flag in self.flags_read
+
+
+def _unwrap(op: object) -> object:
+    while isinstance(op, (Decorated, Indirect)):
+        op = op.inner
+    return op
+
+
+def _mask_reads(op: object) -> frozenset[RegSlice]:
+    """An AVX-512 {%k1} decoration is a real read of the mask register."""
+    if isinstance(op, Decorated) and op.mask:
+        return frozenset({read_slice(op.mask)}) if is_register(op.mask) else frozenset()
+    return frozenset()
+
+
+def _lookup(mnemonic: str, n_operands: int):
+    """(dest mode, flags written, flags read, conservative)."""
+    m = mnemonic
+    if m in _TABLE:
+        mode, w, r = _TABLE[m]
+        return mode, w, r, False
+
+    # Conditionals BEFORE suffix stripping: `jb` must not become `j`.
+    for prefix, mode in (("cmov", "rw"), ("set", "w"), ("j", "-")):
+        if m.startswith(prefix) and (cond := m[len(prefix):]) in COND_FLAGS:
+            return mode, NONE, COND_FLAGS[cond], False
+
+    if m in _IMPLICIT or (m == "imul" and n_operands == 1):
+        return "-", ARITH_FLAGS, NONE, False
+
+    for suffix in _SUFFIXES:
+        if m.endswith(suffix) and (base := m[:-1]) in _TABLE:
+            mode, w, r = _TABLE[base]
+            return mode, w, r, False
+
+    if m in ("imul",):
+        return "rw", ARITH_FLAGS, NONE, False
+    return "rw", ARITH_FLAGS, ARITH_FLAGS, True
+
+
+def effects_of(insn: Insn) -> Effects:
+    m = insn.mnemonic
+    ops = insn.operands
+    mode, flags_w, flags_r, conservative = _lookup(m, len(ops))
+    is_vex = m.startswith("v") or any(p.startswith("{") for p in insn.prefixes)
+
+    reads: set[RegSlice] = set()
+    writes: set[RegSlice] = set()
+    reads_mem = writes_mem = False
+
+    # Address registers are read by any instruction that forms an address,
+    # including `lea`, which reads them without dereferencing anything.
+    no_deref = mode == "-" and m.startswith("nop") or m == "lea" or m.startswith("nop")
+    last = len(ops) - 1
+    for i, raw in enumerate(ops):
+        op = _unwrap(raw)
+        reads |= _mask_reads(raw)
+        if isinstance(op, Mem):
+            for part in (op.base, op.index):
+                if part and part != "rip" and is_register(part):
+                    reads.add(read_slice(part))
+            if not no_deref:
+                if i != last or mode == "-":
+                    reads_mem = True
+                elif mode == "w":
+                    writes_mem = True
+                else:
+                    reads_mem = writes_mem = True
+        elif isinstance(op, Reg):
+            if not is_register(op.name):
+                continue
+            if i == last and mode in ("w", "rw") and not isinstance(raw, Indirect):
+                writes.add(write_slice(op.name, is_vex))
+                if mode == "rw":
+                    reads.add(read_slice(op.name))
+            else:
+                reads.add(read_slice(op.name))
+        elif isinstance(op, (Imm, Target)):
+            continue
+
+    base = m[:-1] if (m not in _IMPLICIT and m[:-1] in _IMPLICIT) else m
+    if base in _IMPLICIT or (m == "imul" and len(ops) == 1):
+        key = "imul1" if m == "imul" else base
+        extra_r, extra_w = _IMPLICIT[key]
+        reads |= {read_slice(r) for r in extra_r}
+        writes |= {write_slice(w) for w in extra_w}
+
+    if m in _PUSH:
+        reads.add(read_slice("rsp"))
+        writes.add(write_slice("rsp"))
+        writes_mem = True
+        # push/pop have fully defined effects and write no flags; they reached
+        # here via the barrier default only because they are not in _TABLE.
+        flags_w, flags_r, conservative = NONE, NONE, False
+        for raw in ops:                      # the operand is a SOURCE
+            op = _unwrap(raw)
+            if isinstance(op, Reg) and is_register(op.name):
+                writes.discard(write_slice(op.name, is_vex))
+                reads.add(read_slice(op.name))
+    elif m in _POP:
+        reads.add(read_slice("rsp"))
+        writes.add(write_slice("rsp"))
+        reads_mem = True
+        flags_w, flags_r, conservative = NONE, NONE, False
+        for raw in ops:                      # the operand is a DESTINATION
+            op = _unwrap(raw)
+            if isinstance(op, Reg) and is_register(op.name):
+                reads.discard(read_slice(op.name))
+                writes.add(write_slice(op.name, is_vex))
+    elif m in _RET or (m == "ret" and insn.prefixes):
+        reads.add(read_slice("rsp"))
+        writes.add(write_slice("rsp"))
+        reads_mem = True
+        flags_w, flags_r, conservative = NONE, NONE, False
+    elif m in ("call", "callq", "leave", "(bad)", "ud2", "hlt", "syscall", "int3"):
+        conservative = True
+
+    if conservative:
+        return Effects(frozenset(reads), frozenset(writes),
+                       ARITH_FLAGS, ARITH_FLAGS, True, True, True)
+    return Effects(frozenset(reads), frozenset(writes), flags_r, flags_w,
+                   reads_mem, writes_mem, False)

@@ -81,9 +81,24 @@ STACK_POP = frozenset({"pop", "popq", "popw", "popf", "popfq", "popa"})
 CALL_LIKE = frozenset({"call", "callq"})
 RET_LIKE = frozenset({"ret", "retq", "retf", "iret", "iretq", "leave"})
 
-#: String operations access memory through implicit rsi/rdi.
-STRING_LOAD = ("lods", "movs", "cmps", "scas", "outs")
-STRING_STORE = ("stos", "movs", "ins")
+#: String operations access memory through implicit rsi/rdi. These must be
+#: matched EXACTLY: `movs` as a prefix also matches movslq, movsbl, movsbq and
+#: movswq, which are sign-extending register moves that touch no memory at all.
+STRING_LOAD = frozenset({
+    "lodsb", "lodsw", "lodsl", "lodsq", "movsb", "movsw", "movsl", "movsq",
+    "cmpsb", "cmpsw", "cmpsl", "cmpsq", "scasb", "scasw", "scasl", "scasq",
+    "outsb", "outsw", "outsl",
+})
+STRING_STORE = frozenset({
+    "stosb", "stosw", "stosl", "stosq", "movsb", "movsw", "movsl", "movsq",
+    "insb", "insw", "insl",
+})
+
+#: Single-operand forms whose memory operand is a SOURCE. Without this the
+#: "last operand is the destination" rule turns `jmp *(%rax)` into a store.
+READ_ONLY_OPERAND = frozenset({
+    "jmp", "jmpq", "call", "callq", "push", "pushq", "pushw", "bt",
+})
 
 CONDITIONAL_PREFIXES = ("j", "loop")
 
@@ -117,8 +132,8 @@ def _unwrap(op: object) -> object:
     return op
 
 
-def _is_string_op(mnemonic: str, parts: tuple[str, ...]) -> bool:
-    return any(mnemonic.startswith(p) for p in parts)
+def _is_string_op(mnemonic: str, names: frozenset[str]) -> bool:
+    return mnemonic in names
 
 
 def memory_access(insn: Insn) -> MemAccess:
@@ -141,9 +156,9 @@ def memory_access(insn: Insn) -> MemAccess:
             if pos != last:
                 reads = True
                 continue
-            if base in READ_ONLY_DEST:
+            if base in READ_ONLY_DEST or m in READ_ONLY_OPERAND:
                 reads = True
-            elif base in PURE_WRITE_DEST:
+            elif base in PURE_WRITE_DEST or m.startswith("set"):
                 writes = True
             else:
                 reads = writes = True       # read-modify-write

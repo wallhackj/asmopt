@@ -1,0 +1,81 @@
+[1/6] baseline build
+      21 binaries: bits blas1 blas2 blas3 clique cover generic grade hard layout mlp mob monad opt reduce sat struct sum tail tsp width
+[2/6] instrumented build + training run
+      63 .gcda profiles deposited
+[3/6] profiled build (-fprofile-use)
+[4/6] contract differential: does the profile break a guarantee?
+      no change: every guarantee holds in both builds
+[5/6] verification: every kernel, both trees, checksums
+      166/166 kernels: identical checksum, driver accepts both
+[6/6] measurement: 4 probes per arm, alternated, OMNI_ROUNDS=5
+      probe 1/4 done
+      probe 2/4 done
+      probe 3/4 done
+      probe 4/4 done
+
+A/A null band (p90 of baseline vs itself over 158 kernels): 1.054x   worst 2.57x
+158 kernels measured, 8 excluded (restore memcpy > 50%), 139 resolvable against the wider of the 1.054x suite band and each kernel's own A/A
+
+top movers (omni arm, PGO vs no profile)
+==============================================================================================
+kernel                      n       base ns        pgo ns     omni     refC     A/A  verdict
+----------------------------------------------------------------------------------------------
+bsgs_probe              65536    4967038.00     518428.51    9.58x    9.66x   1.01x  FASTER
+pollard_rho                 1   24949262.00    9809024.00    2.54x    2.53x   1.02x  FASTER
+chromatic_ie          1048576    3557172.80    1425365.50    2.50x    1.56x   1.01x  FASTER
+modexp                  16384    2051346.00    1072889.47    1.91x    1.94x   1.05x  FASTER
+iamin                 1048576     752151.16     486743.25    1.55x    1.51x   1.02x  FASTER
+iamax                 1048576     725467.52     484546.86    1.50x    1.48x   1.04x  FASTER
+two_opt_scan             1024    2203144.14    1529922.00    1.44x    1.53x   1.01x  FASTER
+dominating_greedy         512     106153.29      74211.97    1.43x    1.50x   1.02x  FASTER
+csum_pair             1048576     505325.43     380051.24    1.33x    1.00x   1.04x  FASTER
+mob_blocked           1048576      62603.82      49041.40    1.28x    1.15x   1.03x  FASTER
+latin_check               512     455366.38     365896.92    1.24x    1.20x   1.05x  FASTER
+clause_sat              52344     155706.18     125787.45    1.24x    1.20x   1.02x  FASTER
+fir_rt                1048576    2395780.71    1939501.11    1.24x    1.31x   1.03x  FASTER
+bsearch              16777216  176686692.00  144441518.00    1.22x    1.06x   1.01x  FASTER
+...                 
+common_nbrs              1024          7.92          9.68    0.82x    0.95x   1.05x  slower
+fir32                 1048576    4722388.75    5816050.33    0.81x    1.00x   1.01x  slower
+area_soa_blk          1048576     982879.68    1375092.60    0.71x    0.97x   1.01x  slower
+cand_intersect           1024       6329.25       9152.53    0.69x    0.98x   1.04x  slower
+dsatur_select            1024       2233.95       3659.15    0.61x    0.90x   1.01x  slower
+degrees                  1024       4619.84       7655.75    0.60x    1.02x   1.02x  slower
+----------------------------------------------------------------------------------------------
+29 faster, 97 inside the gate, 13 slower
+geomean over the 139 resolvable kernels: omni arm 1.043x, reference C arm 1.047x
+geomean over all 158 measured: omni 1.036x, ref 1.051x
+
+.text size over 23 binaries: 575.0 KB -> 498.1 KB (-13.4%)
+
+per-module gate (floor 1.054x, a regression past it rejects the module)
+  each verdict is recorded with the n it was measured at; it does not transfer to a different working-set size
+================================================================================================
+module     kernels   geomean    worst     best     measured at n  verdict
+------------------------------------------------------------------------------------------------
+bits            14    1.000x    0.98x    1.06x  1048576..4194304  no gain (1.000x inside the floor)
+blas1           13    1.069x    0.96x    1.55x           1048576  APPLY
+blas2            9    0.994x    0.97x    1.04x      1024..262144  no gain (0.994x inside the floor)
+blas3            8    0.999x    0.97x    1.02x               256  no gain (0.999x inside the floor)
+      clique/tri_bitset: regressed here but not in the previous run -- not counted as a veto
+clique          10    0.845x    0.60x    1.03x         256..1024  4 regress: cand_intersect, common_nbrs, degrees
+      cover/hitting_scan: regressed here but not in the previous run -- not counted as a veto
+cover            8    1.074x    0.83x    1.43x           1..2048  1 regress: exact_cover_col
+generic          5    1.004x    0.81x    1.24x           1048576  1 regress: fir32
+grade            2    0.984x    0.96x    1.01x           1048576  no gain (0.984x inside the floor)
+hard            10    1.604x    0.95x    9.58x        1..1048576  APPLY
+layout           4    0.992x    0.96x    1.02x              1024  no gain (0.992x inside the floor)
+mlp              5    1.085x    0.95x    1.22x          16777216  APPLY
+mob              4    1.017x    0.83x    1.28x           1048576  1 regress: mob_naive
+monad            4    0.954x    0.83x    1.00x           4194304  1 regress: b4
+opt              6    0.996x    0.98x    1.01x  4194304..8388608  no gain (0.996x inside the floor)
+reduce           8    1.037x    0.96x    1.33x           1048576  no gain (1.037x inside the floor)
+sat             12    1.055x    0.68x    1.24x        512..52344  APPLY
+struct           6    0.997x    0.98x    1.02x           1048576  no gain (0.997x inside the floor)
+sum              8    0.951x    0.71x    1.05x           1048576  1 regress: area_soa_blk
+tail             2    1.004x    1.00x    1.01x             65536  no gain (1.004x inside the floor)
+      tsp/knap01_aos: regressed here but not in the previous run -- not counted as a veto
+tsp             14    1.006x    0.87x    1.44x          16..1024  1 regress: knap01_soa
+width            6    1.047x    0.99x    1.19x           2097152  no gain (1.047x inside the floor)
+------------------------------------------------------------------------------------------------
+4 of 21 modules get the profile under OMNI_PGO=auto  ->  /home/operator/workspace/omni-lang/demo/llm/applied/pgo.json

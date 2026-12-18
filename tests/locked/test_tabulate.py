@@ -15,7 +15,9 @@ which is a query over the dependency graph:
 
   - touches no memory, makes no call, hits no conservative barrier
   - its live-in is a single register slice narrow enough to enumerate
-  - it produces exactly one live-out register, and leaves no live flags
+  - it produces at most two live-out registers, and leaves no live flags
+    (two because `div` leaves a quotient in RAX and a remainder in RDX, and
+    the System V exit model counts both as live)
 
 The negative cases matter more than the positive ones: tabulating a block that
 reads memory, or whose flags are observed, changes behaviour.
@@ -90,9 +92,15 @@ class TestRejection(unittest.TestCase):
 
 class TestAcceptance(unittest.TestCase):
     def test_a_byte_wide_division_block_is_tabulatable(self):
-        # %al in, %rax out, one division: 256 entries, and division is the one
-        # operation worth tabulating at any size.
-        got = found("movzbl %al,%eax", "mov    $0x7,%ecx",
+        # %al in, one division: 256 entries, and division is the one operation
+        # worth tabulating at any size.
+        #
+        # `xor %edx,%edx` is NOT optional. `div %rcx` divides RDX:RAX by RCX,
+        # so without it the block reads RDX too and is a function of two
+        # inputs, not one -- tabulating it on %al alone would be a
+        # miscompilation. The first version of this test omitted it; see
+        # tests/UNLOCKS.md.
+        got = found("movzbl %al,%eax", "xor    %edx,%edx", "mov    $0x7,%ecx",
                     "div    %rcx", "ret")
         self.assertEqual(len(got), 1)
         t = got[0]
@@ -101,7 +109,7 @@ class TestAcceptance(unittest.TestCase):
         self.assertGreater(t.cost, 10.0)
 
     def test_it_records_the_input_and_output_registers(self):
-        got = found("movzbl %al,%eax", "mov    $0x7,%ecx",
+        got = found("movzbl %al,%eax", "xor    %edx,%edx", "mov    $0x7,%ecx",
                     "div    %rcx", "ret")
         self.assertEqual(got[0].input_reg.parent, "rax")
         self.assertIn("rax", {r.parent for r in got[0].outputs})

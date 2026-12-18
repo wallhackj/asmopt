@@ -6,7 +6,26 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+#include <sys/mman.h>
+#include <sys/prctl.h>
 #include "t.h"
+
+#ifndef PR_SET_THP_DISABLE
+#define PR_SET_THP_DISABLE 41
+#define PR_GET_THP_DISABLE 42
+#endif
+
+/* OMNI_HUGE=1 allocates 2 MB-aligned and asks for transparent huge pages.
+ *
+ * Why: at index 4.8M this program touches 62.9 MB across 36 arrays -- 15,359
+ * pages of 4 KB -- while Zen 1's L2 TLB holds 2,560 entries. That is a 6x
+ * over-subscription, so most limb accesses pay a page walk. With 2 MB pages
+ * the same footprint is 29 entries.
+ *
+ * Selected by environment, not by a rebuild, so both arms are the SAME binary
+ * and no codegen difference can be mistaken for the allocator's effect. */
+static int use_huge = 0;
+#define HUGE (2u * 1024u * 1024u)
 
 static double now(void) {
     struct timespec ts;
@@ -21,9 +40,33 @@ static size_t LIMBS = 2048;
 #define SCRATCH (2 * LIMBS + 64)
 
 static uint64_t *z(size_t n) {
-    uint64_t *p = calloc(n, sizeof *p);
-    if (!p) exit(3);
-    return p;
+    size_t bytes = n * sizeof(uint64_t);
+    if (!use_huge) {
+        uint64_t *p = calloc(n, sizeof *p);
+        if (!p) exit(3);
+        return p;
+    }
+    bytes = (bytes + HUGE - 1) & ~(size_t)(HUGE - 1);
+    void *p = mmap(NULL, bytes, PROT_READ | PROT_WRITE,
+                   MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+    if (p == MAP_FAILED) exit(3);
+    if (madvise(p, bytes, MADV_HUGEPAGE)) { /* hint only; verified below */ }
+    memset(p, 0, bytes);
+    return (uint64_t *)p;
+}
+
+/* How much of our memory the kernel actually backed with huge pages. madvise
+ * is a HINT -- under fragmentation it silently does nothing, and measuring a
+ * null without checking this would blame the idea for the kernel's refusal. */
+static long anon_huge_kb(void) {
+    FILE *f = fopen("/proc/self/smaps_rollup", "r");
+    if (!f) return -1;
+    char line[256];
+    long kb = -1;
+    while (fgets(line, sizeof line, f))
+        if (sscanf(line, "AnonHugePages: %ld kB", &kb) == 1) break;
+    fclose(f);
+    return kb;
 }
 
 int main(int argc, char **argv) {
@@ -31,6 +74,13 @@ int main(int argc, char **argv) {
     uint64_t iters = argc > 2 ? strtoull(argv[2], NULL, 10) : 1;
     int msb_first = argc > 3 ? atoi(argv[3]) : 1;
     if (argc > 4) LIMBS = strtoull(argv[4], NULL, 10);
+    { const char *h = getenv("OMNI_HUGE"); use_huge = h && *h && *h != '0'; }
+    /* This environment inherits PR_SET_THP_DISABLE=1, so madvise(MADV_HUGEPAGE)
+     * succeeds and does NOTHING: the kernel reports THPeligible:0 for every
+     * mapping. Clearing the per-process flag is what actually enables THP, and
+     * without it a huge-page experiment measures only 4 KB pages twice. */
+    if (use_huge && prctl(PR_SET_THP_DISABLE, 0, 0, 0, 0))
+        fprintf(stderr, "warning: could not clear PR_SET_THP_DISABLE\n");
 
     /* binary expansion of `index` */
     uint64_t bitbuf[64];
@@ -49,6 +99,19 @@ int main(int argc, char **argv) {
     uint64_t *p = z(SCRATCH), *q = z(SCRATCH), *s = z(SCRATCH);
     uint64_t *sc[32];
     for (int i = 0; i < 32; i++) sc[i] = z(SCRATCH);
+
+    /* Pre-touch EVERY array before timing, in both arms. calloc faults its
+     * pages lazily, so without this the baseline would pay its page faults
+     * inside the timed region while the huge arm paid them in memset -- and
+     * the comparison would measure fault placement, not TLB pressure. */
+    memset(a, 0, LIMBS * sizeof *a);
+    memset(b, 0, LIMBS * sizeof *b);
+    memset(u, 0, LIMBS * sizeof *u);
+    memset(ac, 0, LIMBS * sizeof *ac);
+    memset(p, 0, SCRATCH * sizeof *p);
+    memset(q, 0, SCRATCH * sizeof *q);
+    memset(s, 0, SCRATCH * sizeof *s);
+    for (int i = 0; i < 32; i++) memset(sc[i], 0, SCRATCH * sizeof *sc[i]);
 
     uint64_t sum = 0;
     double best = 1e9;
@@ -71,7 +134,8 @@ int main(int argc, char **argv) {
         if (dt < best) best = dt;
         for (size_t i = 0; i < LIMBS; i++) sum = sum * 1000003u + a[i];
     }
-    fprintf(stderr, "fib_seconds=%.6f\n", best);
+    fprintf(stderr, "fib_seconds=%.6f huge=%d anon_huge_kb=%ld\n",
+            best, use_huge, anon_huge_kb());
     printf("checksum=%016llx\n", (unsigned long long)sum);
     if (getenv("OMNI_SHOW")) {
         int hi = (int)LIMBS - 1;

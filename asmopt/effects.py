@@ -151,6 +151,31 @@ class Effects:
         return flag in self.flags_read
 
 
+#: Instructions that produce zero regardless of their input when both operand
+#: registers are the same. `sbb %rax,%rax` is NOT one: it reads CF and yields 0
+#: or -1.
+_ZEROING = frozenset({
+    "xor", "xorl", "xorq", "xorb", "xorw", "sub", "subl", "subq", "subb",
+    "subw", "pxor", "vpxor", "xorps", "xorpd", "vxorps", "vxorpd",
+    "vpxorq", "vpxord",
+})
+
+
+def _zeroes_itself(insn: Insn) -> bool:
+    """`xor %eax,%eax` depends on nothing: the old value is genuinely dead.
+
+    Modelling it as a read is safe but imprecise -- it keeps a dead value alive
+    and makes a block look like it has an input it does not have, which blocks
+    asmopt.tabulate from recognising a pure function of one argument.
+    """
+    if insn.mnemonic not in _ZEROING:
+        return False
+    regs = [_unwrap(o) for o in insn.operands]
+    if not regs or not all(isinstance(r, Reg) for r in regs):
+        return False
+    return len({r.name for r in regs}) == 1
+
+
 def _is_move_like(mnemonic: str) -> bool:
     """Does this instruction merely transfer a value?
 
@@ -305,6 +330,10 @@ def effects_of(insn: Insn) -> Effects:
         )
         if not definitely_shifts:
             flags_w = NONE
+
+    if _zeroes_itself(insn):
+        reads = {r for r in reads
+                 if not any(w.covers(r) for w in writes)}
 
     if conservative:
         return Effects(frozenset(reads), frozenset(writes),

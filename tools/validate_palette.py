@@ -75,9 +75,38 @@ def contrast(a, b):
 
 
 def main() -> int:
+    if len(sys.argv) < 2 or not sys.argv[1].strip():
+        print("usage: validate_palette.py "
+              "'#rrggbb,#rrggbb,...' [light|dark] [adjacent|all]",
+              file=sys.stderr)
+        return 2
     palette = [c.strip() for c in sys.argv[1].split(",") if c.strip()]
+    if len(sys.argv) > 4:
+        print("validate_palette.py: too many arguments", file=sys.stderr)
+        return 2
     mode = sys.argv[2] if len(sys.argv) > 2 else "light"
     pairs = sys.argv[3] if len(sys.argv) > 3 else "adjacent"
+    if mode not in SURFACE:
+        print(f"validate_palette.py: unknown mode {mode!r} "
+              "(expected light or dark)", file=sys.stderr)
+        return 2
+    if pairs not in ("adjacent", "all"):
+        print(f"validate_palette.py: unknown pair mode {pairs!r} "
+              "(expected adjacent or all)", file=sys.stderr)
+        return 2
+    if len(palette) < 2:
+        print("validate_palette.py: need at least two colours",
+              file=sys.stderr)
+        return 2
+    try:
+        for c in palette:
+            h = c.lstrip("#")
+            if len(h) != 6 or any(ch not in "0123456789abcdefABCDEF"
+                                  for ch in h):
+                raise ValueError
+    except ValueError:
+        print("validate_palette.py: colours must be #rrggbb", file=sys.stderr)
+        return 2
     surface = SURFACE[mode]
     lo, hi = BAND[mode]
     ok = True

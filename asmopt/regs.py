@@ -54,6 +54,24 @@ for _misc in ("rip", "st", "cs", "ds", "es", "fs", "gs", "ss", "eflags",
 
 _NUMBERED = re.compile(r"^r(\d+)([dwb])?$")
 
+#: General-purpose 64-bit parents. Copy propagation/coalescing only rewrites
+#: these; vector and mask slices have no names for arbitrary sub-slices.
+GPR_PARENTS = frozenset(
+    {"rax", "rbx", "rcx", "rdx", "rsi", "rdi", "rbp", "rsp"}
+    | {f"r{n}" for n in range(8, 16)}
+)
+
+_BY_SLICE: dict[tuple[str, int, int], str] = {}
+for _name, _parent in _PARENT.items():
+    if _parent in GPR_PARENTS:
+        _BY_SLICE.setdefault(
+            (_parent, _WIDTH[_name][0], _WIDTH[_name][1]), _name)
+
+
+def name_for_slice(parent: str, lo: int, hi: int) -> str | None:
+    """The GPR spelling with exactly bits [lo, hi] of `parent`, if any."""
+    return _BY_SLICE.get((parent, lo, hi))
+
 
 @dataclass(frozen=True, slots=True)
 class RegSlice:

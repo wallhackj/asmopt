@@ -318,8 +318,10 @@ def build(path: str, symbol: str) -> str:
 <p class="eyebrow">asmopt · control flow and instruction grouping</p>
 <h1>{html.escape(symbol)}</h1>
 <p class="lede">Disassembly of <code>{html.escape(Path(path).name)}</code>, parsed and
-grouped by what each instruction does. Colour is a secondary cue only — every
-group carries its name, and the matrix at the bottom carries the same numbers as text.</p>
+grouped by what each instruction does. Colour runs from red for the slowest
+classes (branches such as <code>jmp</code>) through warm memory/ALU colours to
+blue for the fastest register moves. It is a secondary cue only — every group
+carries its name, and the matrix at the bottom carries the same numbers as text.</p>
 
 <div class="stats">
   <div class="stat"><div class="n">{len(f.blocks)}</div><div class="l">blocks</div></div>

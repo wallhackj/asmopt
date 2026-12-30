@@ -63,6 +63,82 @@ def build_block_function(blocks, *, name="t", base=0x1000):
     return build_functions(nodes)[name], sizes, starts
 
 
+class TestMxcsrSoundness(unittest.TestCase):
+    def test_fp_instruction_deletion_is_rejected_with_dead_destination(self):
+        empty = LiveSet(frozenset(), frozenset())
+        for text in (
+            "divsd %xmm1,%xmm0", "divss %xmm1,%xmm0",
+            "divps %xmm1,%xmm0", "sqrtps %xmm1,%xmm0",
+            "vdivss %xmm1,%xmm2,%xmm0", "vdivps %xmm1,%xmm2,%xmm0",
+        ):
+            with self.subTest(text=text):
+                r = verify_window(seq(text), seq("nop"), empty)
+                self.assertFalse(r.equivalent, f"{text} deletion proved")
+
+    def test_fp_substitution_is_rejected_even_when_results_are_dead(self):
+        empty = LiveSet(frozenset(), frozenset())
+        r = verify_window(seq("divsd %xmm1,%xmm0"),
+                          seq("mulsd %xmm1,%xmm0"), empty)
+        self.assertFalse(r.equivalent)
+
+    def test_identical_fp_operation_still_proves(self):
+        a = seq("divsd %xmm1,%xmm0")
+        r = verify_window(a, a, live("xmm0"))
+        self.assertTrue(r.equivalent, r)
+
+    def test_fp_reordering_is_rejected_via_mxcsr_state(self):
+        a = seq("divsd %xmm1,%xmm0", "addsd %xmm3,%xmm2")
+        b = seq("addsd %xmm3,%xmm2", "divsd %xmm1,%xmm0")
+        r = verify_window(a, b, LiveSet(frozenset(), frozenset()))
+        self.assertFalse(r.equivalent)
+
+    def test_masked_fp_uses_mask_state_in_mxcsr_update(self):
+        a = seq("vaddps %zmm1,%zmm2,%zmm0{%k1}")
+        b = seq("vaddps %zmm1,%zmm2,%zmm0{%k2}")
+        r = verify_window(a, b, LiveSet(frozenset(), frozenset()))
+        self.assertFalse(r.equivalent)
+
+    def test_semantic_signature_observes_fp_mxcsr_effect(self):
+        empty = LiveSet(frozenset(), frozenset())
+        sig_div = semantic_signature(seq("divsd %xmm1,%xmm0"), empty)
+        sig_nop = semantic_signature(seq("nop"), empty)
+        self.assertIsNotNone(sig_div)
+        self.assertIsNotNone(sig_nop)
+        self.assertNotEqual(sig_div, sig_nop)
+
+
+class TestShiftCarryUndefined(unittest.TestCase):
+    def setUp(self):
+        self.cf = LiveSet(frozenset(), frozenset({"cf"}))
+
+    def test_oversized_shl_does_not_prove_against_rotate(self):
+        self.assertFalse(verify_window(
+            seq("shl $8,%al"), seq("ror $1,%al"), self.cf).equivalent)
+
+    def test_oversized_shl_does_not_prove_against_nop(self):
+        self.assertFalse(verify_window(
+            seq("shl $9,%al"), seq("nop"), self.cf).equivalent)
+
+    def test_oversized_shr_does_not_prove_against_zeroing(self):
+        self.assertFalse(verify_window(
+            seq("shr $9,%al"), seq("xor %eax,%eax"), self.cf).equivalent)
+
+    def test_oversized_shr_by_exact_width_is_undefined_cf(self):
+        self.assertFalse(verify_window(
+            seq("shr $8,%al"), seq("xor %eax,%eax"), self.cf).equivalent)
+
+    def test_defined_shift_below_width_still_proves(self):
+        a = seq("shl $7,%al")
+        self.assertTrue(verify_window(a, a, self.cf).equivalent)
+
+    def test_oversized_sar_still_uses_sign_bit(self):
+        a = seq("sar $9,%al")
+        b = seq("sar $8,%al")
+        self.assertTrue(verify_window(
+            a, b, LiveSet(frozenset({RegSlice("rax", 0, 7)}),
+                          frozenset({"cf"}))).equivalent)
+
+
 class TestStringEffectsAndFusion(unittest.TestCase):
     def test_rep_string_move_is_a_conservative_barrier(self):
         for text in ("movsb", "rep movsb", "rep movsb (%rsi),(%rdi)"):

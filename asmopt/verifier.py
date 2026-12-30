@@ -601,27 +601,33 @@ def _eval_shift(st: SymState, insn: Insn, m: str) -> bool:
     cnt = raw & (63 if w == 64 else 31)
     if cnt == 0:
         return True
-    old_cf = st.flag("cf")
     if m in ("shl", "sal"):
         res = bv.shl(a, const(w, cnt))
-        cf = bv.slice_(a, w - cnt, 1) if cnt <= w else old_cf
+        # Intel SDM: CF is undefined for SHL/SAL when count >= operand size.
+        cf = (bv.slice_(a, w - cnt, 1) if cnt < w
+              else _undef(st, "cf"))
         if cnt == 1:
             of = bv.xor(bv.slice_(res, w - 1, 1), cf)
         else:
             of = _undef(st, "of")
     elif m == "shr":
         res = bv.shr(a, const(w, cnt))
-        cf = bv.slice_(a, cnt - 1, 1) if cnt <= w else const(1, 0)
+        # Likewise CF is undefined for SHR when count >= operand size.
+        cf = (bv.slice_(a, cnt - 1, 1) if cnt < w
+              else _undef(st, "cf"))
         if cnt == 1:
             of = bv.slice_(a, w - 1, 1)
         else:
             of = _undef(st, "of")
     elif m == "sar":
-        res = bv.sar(a, const(w, cnt))
-        if cnt <= w:
-            cf = bv.slice_(a, cnt - 1, 1)
+        if cnt >= w:
+            # SAR remains defined: every result bit and CF equal the sign bit.
+            sign = bv.slice_(a, w - 1, 1)
+            res = bv.ite(sign, const(w, bv.mask(w)), const(w, 0))
+            cf = sign
         else:
-            cf = bv.slice_(a, w - 1, 1)
+            res = bv.sar(a, const(w, cnt))
+            cf = bv.slice_(a, cnt - 1, 1)
         of = const(1, 0) if cnt == 1 else _undef(st, "of")
     elif m == "rol":
         res = bv.rol(a, const(w, cnt))
@@ -743,6 +749,42 @@ def _masked_dest(insn: Insn):
         if isinstance(op, Decorated) and (op.mask or op.zeroing):
             return op
     return None
+
+
+def _mask_mxcsr_state(st: SymState, insn: Insn):
+    """Symbolic mask value and zeroing mode that gate an FP operation."""
+    dec = _masked_dest(insn)
+    if dec is None:
+        return None
+    kname = dec.mask
+    if not kname:
+        raise UnsupportedSemantics("zeroing decoration lacks mask")
+    if not kname.startswith("k"):
+        raise UnsupportedSemantics("mask operand is not a k register")
+    krs = read_slice(kname)
+    kmask_expr = bv.slice_(st.reg(krs.parent), krs.lo, krs.hi - krs.lo + 1)
+    return kmask_expr, bool(dec.zeroing)
+
+
+def _mxcsr_effect(st: SymState, opname: str, operands: tuple[Expr, ...],
+                  *, lw: int, mask) -> None:
+    """Record the uninterpreted architectural FP-operation -> MXCSR step.
+
+    MXCSR is an observable part of x86 floating-point state (status flags and
+    exception state).  Every FP operation therefore consumes the old MXCSR and
+    produces a fresh state keyed by the normalized operation, its operands,
+    lane width, and masking state.  Equivalent legacy/VEX spellings map to the
+    same key, while deleting, substituting, masking differently, or reordering
+    operations cannot prove equal.
+    """
+    old = st.reg("__mxcsr")
+    args: list[Expr] = [old, const(32, lw),
+                        const(1, 1 if mask is not None else 0)]
+    if mask is not None:
+        mexpr, zeroing = mask
+        args.extend((mexpr, const(1, 1 if zeroing else 0)))
+    args.extend(operands)
+    st.regs["__mxcsr"] = bv.fop(32, "mxcsr:" + opname, *args)
 
 
 def _apply_mask(st: SymState, insn: Insn, dst_op, computed: Expr,
@@ -1239,8 +1281,9 @@ def _eval_simd(st: SymState, insn: Insn) -> bool:
         src = ops[0]
         dst = ops[1]
         a = _vec_source(st, src, vl)
-        res = _apply_fp_unary(st, base, a, lw)
-        if _masked_dest(insn):
+        mask_state = _mask_mxcsr_state(st, insn)
+        res = _apply_fp_unary(st, base, a, lw, mask=mask_state)
+        if mask_state is not None:
             old_dst = _vec_source(st, dst, vl)
             res = _apply_mask(st, insn, dst, res, old_dst, lw)
         _write_vec(st, dst, res, vex=vex)
@@ -1254,8 +1297,9 @@ def _eval_simd(st: SymState, insn: Insn) -> bool:
         imm = ops[0].value & 0xff
         a = _vec_source(st, ops[1], vl)
         dst = ops[2]
-        res = _apply_fp_unary(st, base, a, lw, imm)
-        if _masked_dest(insn):
+        mask_state = _mask_mxcsr_state(st, insn)
+        res = _apply_fp_unary(st, base, a, lw, imm, mask=mask_state)
+        if mask_state is not None:
             old_dst = _vec_source(st, dst, vl)
             res = _apply_mask(st, insn, dst, res, old_dst, lw)
         _write_vec(st, dst, res, vex=vex)
@@ -1266,8 +1310,9 @@ def _eval_simd(st: SymState, insn: Insn) -> bool:
         lw, tag = _FP_LANE[base]
         vl = _vec_width(insn)
         a, b, dst = _binop_operands(st, ops, vl, vex)
-        res = _apply_fp_lane(st, base, a, b, lw)
-        old_dst = _vec_source(st, dst, vl) if _masked_dest(insn) else None
+        mask_state = _mask_mxcsr_state(st, insn)
+        res = _apply_fp_lane(st, base, a, b, lw, mask=mask_state)
+        old_dst = _vec_source(st, dst, vl) if mask_state is not None else None
         if old_dst is not None:
             res = _apply_mask(st, insn, dst, res, old_dst, lw)
         _write_vec(st, dst, res, vex=vex)
@@ -1346,23 +1391,28 @@ def _apply_lane_binop(kind: str, a: Expr, b: Expr, lw: int) -> Expr:
 
 
 def _apply_fp_lane(st: SymState, name: str, a: Expr, b: Expr,
-                   lw: int) -> Expr:
+                   lw: int, *, mask=None) -> Expr:
     if name in _FP_UNARY_PACKED:
         raise UnsupportedSemantics(f"unary FP op {name} used as binary")
     la, lb = _lanes(a, lw), _lanes(b, lw)
     mxcsr = st.reg("__mxcsr")
     out = [bv.fop(lw, "fp:" + name, x, y, mxcsr)
            for x, y in zip(la, lb)]
+    _mxcsr_effect(st, name, (a, b), lw=lw, mask=mask)
     return _from_lanes(out, lw)
 
 
 def _apply_fp_unary(st: SymState, name: str, a: Expr, lw: int,
-                    imm: int | None = None) -> Expr:
+                    imm: int | None = None, *, mask=None) -> Expr:
     mxcsr = st.reg("__mxcsr")
     opname = "fp:" + name
+    keyname = name
     if imm is not None:
-        opname += f":imm{imm & 0xff:02x}"
+        suffix = f":imm{imm & 0xff:02x}"
+        opname += suffix
+        keyname += suffix
     out = [bv.fop(lw, opname, x, mxcsr) for x in _lanes(a, lw)]
+    _mxcsr_effect(st, keyname, (a,), lw=lw, mask=mask)
     return _from_lanes(out, lw)
 
 
@@ -1387,10 +1437,12 @@ def _eval_scalar_fp(st: SymState, insn: Insn, base: str, vex: bool) -> bool:
             # dst.  The first operand supplies the value to sqrt.
             x = bv.slice_(rhs, 0, lw)
             res_scalar = bv.fop(lw, "fp:" + base, x, mxcsr)
+            _mxcsr_effect(st, base, (x,), lw=lw, mask=None)
         else:
             x = bv.slice_(lhs_vec, 0, lw)
             y = bv.slice_(rhs, 0, lw)
             res_scalar = bv.fop(lw, "fp:" + base, x, y, mxcsr)
+            _mxcsr_effect(st, base, (x, y), lw=lw, mask=None)
         # VEX scalar: bits VL-1:lw come from src1 (AT&T ops[1]), upper zero.
         upper = bv.slice_(lhs_vec, lw, vl - lw)
         res = bv.concat(res_scalar, upper)
@@ -1404,9 +1456,11 @@ def _eval_scalar_fp(st: SymState, insn: Insn, base: str, vex: bool) -> bool:
     y = bv.slice_(src, 0, lw)
     if unary:
         res_scalar = bv.fop(lw, "fp:" + base, y, mxcsr)
+        _mxcsr_effect(st, base, (y,), lw=lw, mask=None)
     else:
         x = bv.slice_(old, 0, lw)
         res_scalar = bv.fop(lw, "fp:" + base, x, y, mxcsr)
+        _mxcsr_effect(st, base, (x, y), lw=lw, mask=None)
     # Destination low lane is computed; upper lanes of the destination are
     # preserved for legacy scalar SSE.
     upper = bv.slice_(old, lw, vl - lw)
@@ -1510,8 +1564,11 @@ def _eval_fma(st: SymState, insn: Insn, m: str, vex: bool) -> bool:
     opname = "fp:fma" + order + suffix
     for d, x, y in zip(lo, l0, l1):
         out.append(bv.fop(lw, opname, d, x, y, mxcsr))
+    mask_state = _mask_mxcsr_state(st, insn)
+    _mxcsr_effect(st, "fma" + order + suffix, (old, at0, at1),
+                  lw=lw, mask=mask_state)
     res = _from_lanes(out, lw)
-    if _masked_dest(insn):
+    if mask_state is not None:
         res = _apply_mask(st, insn, ops[2], res, old, lw)
     _write_vec(st, ops[2], res, vex=vex)
     return True
@@ -1616,6 +1673,7 @@ def semantic_signature(insns, live_out: LiveSet):
         if flag not in _FLAG_NAMES:
             raise UnsupportedSemantics(f"unknown live flag {flag}")
         parts.append(("flag", flag, st.flag(flag)))
+    parts.append(("mxcsr", st.reg("__mxcsr")))
     mem = tuple((m.addr, m.width, m.write, m.value, m.insn_index, m.align)
                 for m in st.mem)
     return (tuple(parts), mem)
@@ -1700,6 +1758,13 @@ def verify_window(original, candidate, live_out: LiveSet, *,
         if so.flag(flag) != sc.flag(flag):
             return VerifyResult(False, "not_proved",
                                 f"live flag {flag} differs")
+
+    # MXCSR status/exception state is architecturally observable (for example
+    # through stmxcsr) and FP operations may trap, so it is always part of the
+    # equivalence obligation rather than conditioned on an explicit live flag.
+    if so.reg("__mxcsr") != sc.reg("__mxcsr"):
+        return VerifyResult(False, "not_proved",
+                            "observable MXCSR state differs")
 
     note = "proved"
     if relaxed_fp:

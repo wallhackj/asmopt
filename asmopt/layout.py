@@ -438,6 +438,23 @@ def _has_indirect(insn: Insn) -> bool:
     return any(isinstance(o, Indirect) for o in insn.operands)
 
 
+def _is_rip_got_call(insn: Insn) -> bool:
+    """True for the PLT-less ``call *slot(%rip)`` form rewrite permits.
+
+    The callee is loaded from a RIP-relative GOT slot and is external to the
+    function span, so re-encoding the same-address body preserves semantics.
+    Every other indirect transfer (including ``jmp *...(%rip)`` and
+    ``call *%reg``) remains forbidden.
+    """
+    if insn.mnemonic not in ("call", "callq"):
+        return False
+    return any(
+        isinstance(o, Indirect) and isinstance(o.inner, Mem)
+        and o.inner.base == "rip"
+        for o in insn.operands
+    )
+
+
 def _has_rip_relative(insn: Insn) -> bool:
     def walk(op) -> bool:
         if isinstance(op, (Decorated, Indirect)):
@@ -834,6 +851,8 @@ def _lower_order(func: Function, order: tuple[int, ...], sizes: Mapping[int, int
         for insn in body:
             if _is_direct_branch(insn) and insn.mnemonic in CALLING:
                 eb.emits.append(make_fixed(insn, role="call"))
+            elif _is_rip_got_call(insn):
+                eb.emits.append(make_fixed(insn, role="body"))
             else:
                 if _has_indirect(insn):
                     raise LayoutError(
@@ -1218,16 +1237,10 @@ def _materialize(func: Function, lowered: _Lowered,
                 if _has_rip_relative(template):
                     final_insn = _replace_rip(template, orig_size, addr, size,
                                               map_rip_target)
-                    if emit.raw is not None:
-                        encoded = assemble_instruction(final_insn)
-                        if len(encoded) != size:
-                            raise LayoutError(
-                                "RIP-relative instruction changed encoded size "
-                                f"at 0x{template.addr:x}: {len(encoded)} != "
-                                f"{size}")
-                        raw = encoded
-                    else:
-                        raw = None
+                    # Exact RIP-relative re-encoding is deferred until one
+                    # plan is selected; candidate scoring must not spawn two
+                    # assembler subprocesses per instruction per candidate.
+                    raw = None
                 else:
                     final_insn = replace(template, addr=addr)
                     raw = emit.raw
@@ -2256,6 +2269,43 @@ def _neighbor_orders(func: Function, order: tuple[int, ...]):
                 yield t
 
 
+def _finalize_plan_encoding(plan: LayoutPlan,
+                            original_raw: Mapping[int, bytes]) -> LayoutPlan:
+    """Attach exact raw bytes to deferred RIP-relative plan instructions.
+
+    Candidate evaluation has already verified addresses, sizes, semantics and
+    ISA legality with the final symbolic instruction AST.  Only the selected
+    plan is materialized into machine bytes here, costing at most one
+    assembler pass per RIP-relative instruction rather than per candidate.
+    """
+    changed = False
+    blocks: list[LayoutBlock] = []
+    for block in plan.blocks:
+        items: list[LayoutInstruction] = []
+        block_changed = False
+        for item in block.insns:
+            if (item.raw is None and item.origin_addr is not None
+                    and item.origin_addr in original_raw
+                    and _has_rip_relative(item.insn)):
+                encoded = assemble_instruction(item.insn)
+                if len(encoded) != item.size:
+                    raise LayoutError(
+                        "RIP-relative instruction changed encoded size "
+                        f"at 0x{item.origin_addr:x}: {len(encoded)} != "
+                        f"{item.size}")
+                item = replace(item, raw=encoded)
+                block_changed = True
+                changed = True
+            items.append(item)
+        if block_changed:
+            blocks.append(replace(block, insns=tuple(items)))
+        else:
+            blocks.append(block)
+    if not changed:
+        return plan
+    return replace(plan, blocks=tuple(blocks))
+
+
 def optimize_layout(func: Function,
                     options: LayoutOptions | None = None) -> LayoutResult:
     opts = options or LayoutOptions()
@@ -2416,6 +2466,7 @@ def optimize_layout(func: Function,
             func, func, opts, False, reason, None, None,
             tuple(evaluations), dict(stats), dict(reasons),
             selected.evaluation.strategy, False)
+    plan = _finalize_plan_encoding(plan, raw_bytes)
     bytes_smaller = plan.branch_metrics.candidate_size < plan.original_size
     cycles_better = plan.cost_after.strictly_better_than(plan.cost_before)
     cycles_worse = bool(

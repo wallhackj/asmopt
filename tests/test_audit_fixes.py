@@ -178,3 +178,68 @@ class TestStringEffectsAndFusion(unittest.TestCase):
                                             for l in lines])
 
 
+class TestLayoutGotAndEncoding(unittest.TestCase):
+    def _got_branchy(self):
+        return build_block_function([
+            ("entry", [("call *0x100(%rip)", 6), ("test %edi,%edi", 2),
+                       ("jz @right", 6)]),
+            ("left", [("mov $1,%eax", 5), ("jmp @done", 5)]),
+            ("right", [("mov $2,%eax", 5), ("ret", 1)]),
+            ("done", [("ret", 1)]),
+        ])
+
+    def test_layout_accepts_rip_got_call_like_rewrite(self):
+        func, sizes, _starts = self._got_branchy()
+        result = optimize_layout(func, LayoutOptions(
+            instruction_sizes=sizes, max_layout_candidates=100,
+            allow_tail_duplication=False))
+        self.assertTrue(result.accepted, result.reason)
+        self.assertNotIn("indirect", result.reason)
+        calls = [i for b in result.plan.blocks for i in b.insns
+                 if i.insn.mnemonic == "call"]
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(render(calls[0].insn), "call *0x100(%rip)")
+
+    def test_layout_still_rejects_register_indirect_call_and_rip_jump(self):
+        for text in ("call *%rax", "jmp *0x100(%rip)"):
+            with self.subTest(text=text):
+                func, sizes, _ = build_block_function([
+                    ("entry", [(text, 2), ("ret", 1)]),
+                ])
+                result = optimize_layout(func, LayoutOptions(
+                    instruction_sizes=sizes, max_layout_candidates=10))
+                self.assertFalse(result.accepted)
+                self.assertIn("indirect", result.reason)
+
+    def test_candidate_scoring_defers_rip_reencoding_to_selected_plan(self):
+        rip_count = 20
+        body = [(f"mov 0x{0x2000 + i * 8:x}(%rip),%eax", 6)
+                for i in range(rip_count)]
+        func, sizes, _ = build_block_function([
+            ("entry", [("test %edi,%edi", 2), ("jz @right", 6)] + body),
+            ("left", [("mov $1,%eax", 5), ("jmp @done", 5)]),
+            ("right", [("mov $2,%eax", 5), ("ret", 1)]),
+            ("done", [("ret", 1)]),
+        ])
+        raw = {addr: b"\x90" * size for addr, size in sizes.items()}
+        calls = []
+
+        def fake_assemble(insn):
+            calls.append(render(insn))
+            # Re-encoding happens after layout assigns final addresses, so
+            # key size off the mnemonic/operand form rather than old addr.
+            return b"\x90" * 6
+
+        with mock.patch("asmopt.layout.assemble_instruction",
+                        side_effect=fake_assemble):
+            result = optimize_layout(func, LayoutOptions(
+                instruction_sizes=sizes, original_bytes=raw,
+                max_layout_candidates=8, max_layout_iterations=1,
+                max_block_moves=0, allow_tail_duplication=False))
+        self.assertTrue(result.accepted, result.reason)
+        self.assertLessEqual(len(calls), rip_count)
+        self.assertEqual(result.plan.encoded_bytes(),
+                         b"".join(i.raw for b in result.plan.blocks
+                                  for i in b.insns))
+
+

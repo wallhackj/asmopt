@@ -51,8 +51,7 @@ _TABLE: dict[str, tuple[str, frozenset[str], frozenset[str]]] = {
     "lea": ("w", NONE, NONE),
     "mov": ("w", NONE, NONE), "movabs": ("w", NONE, NONE),
     "movzb": ("w", NONE, NONE), "movzw": ("w", NONE, NONE),
-    "movsb": ("w", NONE, NONE), "movsw": ("w", NONE, NONE),
-    "movsl": ("w", NONE, NONE), "movslq": ("w", NONE, NONE),
+    "movslq": ("w", NONE, NONE),
     "movzbl": ("w", NONE, NONE), "movzwl": ("w", NONE, NONE),
     "movzbq": ("w", NONE, NONE), "movzwq": ("w", NONE, NONE),
     "movsbl": ("w", NONE, NONE), "movswl": ("w", NONE, NONE),
@@ -132,6 +131,19 @@ _PUSH = frozenset({"push", "pushq", "pushw"})
 _POP = frozenset({"pop", "popq", "popw"})
 _RET = frozenset({"ret", "retq", "repz ret"})
 _SUFFIXES = ("b", "w", "l", "q")
+
+#: String instructions have implicit pointer/count operands and memory
+#: effects.  They are conservatively treated as full barriers rather than
+#: data-flow nodes.  Sign-extending register moves (movsbl/movslq/...) are
+#: ordinary moves and are not in this set.
+_STRING_MNEMONICS = frozenset({
+    "movs", "movsb", "movsw", "movsl", "movsq",
+    "stos", "stosb", "stosw", "stosl", "stosq",
+    "lods", "lodsb", "lodsw", "lodsl", "lodsq",
+    "scas", "scasb", "scasw", "scasl", "scasq",
+    "cmps", "cmpsb", "cmpsw", "cmpsl", "cmpsq",
+})
+_REP_PREFIXES = frozenset({"rep", "repe", "repz", "repne", "repnz"})
 
 
 @dataclass(frozen=True, slots=True)
@@ -246,6 +258,10 @@ def effects_of(insn: Insn) -> Effects:
         for raw in ops
     )
     mode, flags_w, flags_r, conservative = _lookup(m, len(ops), has_vector)
+    is_string = m in _STRING_MNEMONICS
+    has_rep = any(p in _REP_PREFIXES for p in insn.prefixes)
+    if is_string or has_rep:
+        conservative = True
 
     reads: set[RegSlice] = set()
     writes: set[RegSlice] = set()
@@ -320,6 +336,18 @@ def effects_of(insn: Insn) -> Effects:
         flags_w, flags_r, conservative = NONE, NONE, False
     elif m in ("call", "callq", "leave", "(bad)", "ud2", "hlt", "syscall", "int3"):
         conservative = True
+
+    if is_string or has_rep:
+        # Even when objdump omits the explicit operands, string instructions
+        # read and update the pointer registers (and REP* also consumes and
+        # decrements the count).  Keeping these reads explicit makes the
+        # plain Liveness transfer safe for fusion/copy analysis too.
+        for reg in ("rsi", "rdi"):
+            reads.add(read_slice(reg))
+            writes.add(write_slice(reg))
+        if has_rep:
+            reads.add(read_slice("rcx"))
+            writes.add(write_slice("rcx"))
 
     shift_base = m[:-1] if m[:-1] in SHIFT_ROTATE else m
     if shift_base in SHIFT_ROTATE and flags_w:

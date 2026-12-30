@@ -243,3 +243,117 @@ class TestLayoutGotAndEncoding(unittest.TestCase):
                                   for i in b.insns))
 
 
+class TestBenchmarkWorkflow(unittest.TestCase):
+    def _workspace(self):
+        td = tempfile.TemporaryDirectory()
+        root = Path(td.name)
+        bench = root / "bench"
+        bench.mkdir()
+        shutil.copy2(DEFS / "bench" / "fib_mpz_1s.sh",
+                     bench / "fib_mpz_1s.sh")
+        (bench / "fib_mpz_1s.c").write_text("int main(void){return 0;}\n")
+        fakebin = root / "fakebin"
+        fakebin.mkdir()
+        log = root / "nix.log"
+        fake = fakebin / "nix-shell"
+        fake.write_text(f"""#!/usr/bin/env bash
+set -euo pipefail
+echo invoked >> '{log}'
+if [ "${{FAKE_NIX_FAIL:-0}}" = 1 ]; then exit 1; fi
+run=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --run) shift; run="$1" ;;
+  esac
+  shift || true
+done
+out=$(printf '%s\\n' "$run" | sed -n "s/.*-o '\\([^']*\\)'.*/\\1/p")
+cat > "$out" <<'EOF'
+#!/bin/sh
+echo "RUN $*"
+exit ${{FAKE_RUN_EXIT:-0}}
+EOF
+chmod +x "$out"
+""")
+        fake.chmod(0o755)
+        env = dict(os.environ)
+        env["PATH"] = str(fakebin) + os.pathsep + env.get("PATH", "")
+        env["FAKE_LOG"] = str(log)
+        return td, root, log, env
+
+    def test_build_only_builds_without_running_and_passes_binary_args(self):
+        td, root, log, env = self._workspace()
+        try:
+            script = root / "bench" / "fib_mpz_1s.sh"
+            rc = subprocess.run(["bash", str(script), "--build-only"],
+                                env=env, capture_output=True, text=True)
+            self.assertEqual(rc.returncode, 0, rc.stderr)
+            self.assertNotIn("RUN ", rc.stdout)
+            binary = root / "build" / "fib_mpz_1s"
+            self.assertTrue(binary.exists())
+            self.assertEqual(log.read_text().count("invoked"), 1)
+            rc2 = subprocess.run(
+                ["bash", str(script), "--index", "5", "--seconds", "0.5",
+                 "--samples", "1"], env=env, capture_output=True, text=True)
+            self.assertEqual(rc2.returncode, 0, rc2.stderr)
+            self.assertIn("RUN --index 5 --seconds 0.5 --samples 1",
+                          rc2.stdout)
+        finally:
+            td.cleanup()
+
+    def test_fresh_stamp_skips_rebuild(self):
+        td, root, log, env = self._workspace()
+        try:
+            script = root / "bench" / "fib_mpz_1s.sh"
+            first = subprocess.run(["bash", str(script), "--build-only"],
+                                   env=env, capture_output=True, text=True)
+            self.assertEqual(first.returncode, 0, first.stderr)
+            before = log.read_text().count("invoked")
+            env2 = dict(env, FAKE_NIX_FAIL="1")
+            second = subprocess.run(["bash", str(script), "--samples", "1"],
+                                    env=env2, capture_output=True, text=True)
+            self.assertEqual(second.returncode, 0, second.stderr)
+            self.assertIn("RUN --samples 1", second.stdout)
+            self.assertEqual(log.read_text().count("invoked"), before)
+        finally:
+            td.cleanup()
+
+    def test_changed_source_rebuilds_even_with_old_mtime(self):
+        td, root, log, env = self._workspace()
+        try:
+            script = root / "bench" / "fib_mpz_1s.sh"
+            first = subprocess.run(["bash", str(script), "--build-only"],
+                                   env=env, capture_output=True, text=True)
+            self.assertEqual(first.returncode, 0, first.stderr)
+            src = root / "bench" / "fib_mpz_1s.c"
+            src.write_text("int main(void){return 1;}\n")
+            os.utime(src, (1_000_000_000, 1_000_000_000))
+            before = log.read_text().count("invoked")
+            second = subprocess.run(["bash", str(script), "--samples", "1"],
+                                    env=env, capture_output=True, text=True)
+            self.assertEqual(second.returncode, 0, second.stderr)
+            self.assertEqual(log.read_text().count("invoked"), before + 1)
+            self.assertIn("RUN --samples 1", second.stdout)
+        finally:
+            td.cleanup()
+
+    def test_stale_binary_is_not_run_when_rebuild_fails(self):
+        td, root, log, env = self._workspace()
+        try:
+            script = root / "bench" / "fib_mpz_1s.sh"
+            first = subprocess.run(["bash", str(script), "--build-only"],
+                                   env=env, capture_output=True, text=True)
+            self.assertEqual(first.returncode, 0, first.stderr)
+            src = root / "bench" / "fib_mpz_1s.c"
+            src.write_text("int main(void){return 2;}\n")
+            env2 = dict(env, FAKE_NIX_FAIL="1")
+            second = subprocess.run(["bash", str(script), "--samples", "1"],
+                                    env=env2, capture_output=True, text=True)
+            self.assertNotEqual(second.returncode, 0)
+            self.assertNotIn("RUN ", second.stdout)
+        finally:
+            td.cleanup()
+
+
+if __name__ == "__main__":
+    unittest.main()

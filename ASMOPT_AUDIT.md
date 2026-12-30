@@ -428,6 +428,38 @@ In either case, avoid silently ignoring validator failure: make the policy expli
 - `tests/locked/` was not modified by this audit.
 - Only `/home/operator/workspace/asmopt/ASMOPT_AUDIT.md` was created for this audit request.
 
+## Selected Fix Status (2026-12-30)
+
+The approved high-severity fix scope has been implemented with regression coverage in
+`tests/test_audit_fixes.py`:
+
+- **Finding 1 (FP MXCSR soundness):** `verifier.py` now models MXCSR as mutable state
+  updated by all packed/scalar/FMA FP evaluators, keyed by normalized operation,
+  operands, lane width and mask/zeroing state. MXCSR is included in
+  `semantic_signature` and always compared in `verify_window`; `stmxcsr`/`ldmxcsr`
+  remain explicitly unsupported.
+- **Finding 3 (stale benchmark workflow):** `bench/fib_mpz_1s.sh` now rebuilds via a
+  source/script content-hash stamp, supports `--build-only` and argument forwarding,
+  and refuses to run a stale binary when rebuild fails.
+- **Findings 5 and 6 (layout performance and GOT-call alignment):** layout now defers
+  RIP-relative re-encoding until the selected plan is finalized, avoiding per-candidate
+  `as`/`objcopy` subprocesses, and permits only `call`/`callq *slot(%rip)` matching
+  rewrite's GOT exception. Register-indirect calls, RIP-relative indirect jumps, and
+  other indirect transfers remain rejected. The unwind/FDE policy was outside this
+  fix scope and remains unchanged.
+- **Addendum Finding 11 (string effects):** string move mnemonics are conservative
+  memory barriers with implicit `rsi`/`rdi` (and `rcx` for `rep*`) effects; sign-extending
+  moves remain non-conservative, and fusion cannot cross the barrier.
+- **Addendum Finding 12 (shift CF):** SHL/SAL/SHR CF is undefined for counts `>=`
+  operand width, while oversized SAR normalizes to sign-fill with CF equal to the sign
+  bit.
+
+Verification after these changes: **483 tests pass**, `./run_tests.sh` reports
+**`OK: 25 locked test file(s) unchanged.`**, and the benchmark script builds and runs
+against the current `bench/fib_mpz_1s.c`. Out-of-scope findings (including fixed-index
+reporting semantics, FDE policy, scalar FP memory width/ISA/cost issues, palette, and
+`relaxed_fp`) remain open.
+
 ## Recommended Priority Order
 
 1. Fix verifier FP soundness (MXCSR and exception side effects) and add regression tests; this is the highest-risk correctness issue.
